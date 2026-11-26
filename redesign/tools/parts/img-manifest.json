@@ -718,5 +718,46 @@
    720,
    1080
   ]
+ },
+ "local:vd-hand": {
+  "name": "vd-hand",
+  "w": 960,
+  "h": 1637,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:vd-ig-avatar": {
+  "name": "vd-ig-avatar",
+  "w": 96,
+  "h": 96,
+  "sizes": [
+   96
+  ]
+ },
+ "local:vd-story-circle-1": {
+  "name": "vd-story-circle-1",
+  "w": 144,
+  "h": 144,
+  "sizes": [
+   144
+  ]
+ },
+ "local:vd-story-circle-2": {
+  "name": "vd-story-circle-2",
+  "w": 144,
+  "h": 144,
+  "sizes": [
+   144
+  ]
+ },
+ "local:vd-story-circle-3": {
+  "name": "vd-story-circle-3",
+  "w": 144,
+  "h": 144,
+  "sizes": [
+   144
+  ]
  }
 }

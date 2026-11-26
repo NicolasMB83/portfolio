@@ -1051,17 +1051,55 @@ def editions(st):
           </div>'''
 
 
-def phones(names, alt):
-    """Stories on clean, straight phones (HTML, not a stock mockup) over the system's topographic lines."""
-    items = ''.join(f'''<figure class="phone">{pic(n, '(max-width: 760px) 30vw, 280px', alt if k == 0 else '')}</figure>''' for k, n in enumerate(names))
-    return f'<div class="phones">{items}</div>'
+def svg_icon(name):
+    """A Phosphor icon inlined (used only where one page needs it, so the global sprite stays small)."""
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', (PARTS / 'icons' / f'{name}.svg').read_text(), re.S).group(1)
+    return f'<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">{inner}</svg>'
+
+
+def story_player(ig):
+    """The three stories as they were seen: Instagram's story screen (status bar, progress, account, reply bar)
+    on the phone of a hand mockup (Craftwork, cut out by tools/vd_story.py), over the system's topographic lines.
+    Tap left/right, hold or hover to pause, swipe, arrows and space; the circles jump to a story. site.js [data-story].
+    Without JavaScript: the first story, still. Reduced motion: starts paused."""
+    stories = ''.join(pic(f'vd-story-{k}', '(max-width: 760px) 50vw, 220px', ig['alts'][k - 1]).replace('<img', '<img hidden', k > 1)
+                      for k in (1, 2, 3))
+    circles = ''.join(f'''<button type="button" class="story-circle" data-go="{k - 1}" aria-label="{ig['go'].format(n=k)}"><svg class="story-ring" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><circle cx="36" cy="36" r="34"/><circle cx="36" cy="36" r="34" pathLength="100"/></svg>{pic(f'vd-story-circle-{k}', '64px')}</button>''' for k in (1, 2, 3))
+    return f'''{P.format('V16: interfaz de Instagram del reproductor de historias (cuenta, tiempo, respuesta, controles y textos alternativos)')}
+            <div class="story-stage" data-story data-l-pause="{ig['pause']}" data-l-play="{ig['play']}" data-l-live="{ig['live']}" role="region" aria-label="{ig['label']}">
+              <figure class="story-hand">
+                {pic('vd-hand', '(max-width: 760px) 100vw, 480px', '')}
+                <div class="ig">
+                  <div class="ig-status" aria-hidden="true"><span class="ig-time">9:41</span><span></span><span class="ig-sys"><i class="ig-signal"><b></b><b></b><b></b><b></b></i>{svg_icon('wifi-high')}<i class="ig-batt"></i></span></div>
+                  <div class="ig-media">
+                    {stories}
+                    <div class="ig-top">
+                      <div class="ig-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+                      <div class="ig-head">
+                        {pic('vd-ig-avatar', '32px', '', 'ig-avatar')}<span class="ig-user">{ig['user']}</span><span class="ig-ago">{ig['ago']}</span>
+                        <span class="ig-actions">
+                          <button type="button" class="ig-btn ig-pause" aria-pressed="false" aria-label="{ig['pause']}" hidden><span class="i-pause">{svg_icon('pause-fill')}</span><span class="i-play">{svg_icon('play-fill')}</span></button>
+                          <span class="ig-btn" aria-hidden="true">{svg_icon('dots-three')}</span><span class="ig-btn ig-x" aria-hidden="true">{svg_icon('x')}</span>
+                        </span>
+                      </div>
+                    </div>
+                    <button type="button" class="ig-tap ig-prev" data-step="-1" aria-label="{ig['prev']}" hidden></button>
+                    <button type="button" class="ig-tap ig-next" data-step="1" aria-label="{ig['next']}" hidden></button>
+                  </div>
+                  <div class="ig-foot" aria-hidden="true"><span class="ig-reply">{ig['reply']}</span>{svg_icon('heart')}{svg_icon('paper-plane-tilt')}</div>
+                  <span class="ig-home" aria-hidden="true"></span>
+                </div>
+              </figure>
+              <div class="story-circles" role="group" aria-label="{ig['tray']}" hidden>{circles}</div>
+              <p class="sr-only" aria-live="polite" data-live></p>
+            </div>'''
 
 
 def vd_main(t, h):
     c = VD[t['_lang']]; a = c['alts']; st = c['story']
     work = f'''<div class="gallery">
             {jrow([('vd-key-visual', a['key']), ('vd-phone-mockup', a['mockup'])])}
-            {phones(['vd-story-1', 'vd-story-2', 'vd-story-3'], st['stories'])}
+            {story_player(st['ig'])}
             <div class="gallery-label"><h3>{t['c_social']}</h3></div>
             {jrow([('vd-post-catalogo', a['catalogo']), ('vd-post-tiendas', a['tiendas']), ('vd-post-ventas', a['ventas']), ('vd-post-empresas', a['empresas']), ('vd-post-vitrina', a['vitrina'])], 'jrow--posts')}
             {fig('vd-event', '', '(max-width: 760px) 100vw, 1320px', a['event'])}

@@ -21,7 +21,12 @@ VD = {
             ('Redrew', 'The cart as a single line, so it lives with the system’s topographic lines.')],
     editions=(('2020', 'Launch banner', 'Vende Digital 2020 launch banner: the logo in blue and pink gradients with a detailed cart, a smiling woman holding a phone, white background with circles and dots'),
               ('2022', 'The same banner in the new system', 'Vende Digital 2022 key visual: the updated logo in flat blue and fuchsia, a woman carrying boxes, pink background with topographic lines and the Hechos que conectan seal')),
-    stories='Vende Digital stories for social media: why to join, the launch, and a call to merchants'),
+    stories='Vende Digital stories for social media: why to join, the launch, and a call to merchants',
+    # Story player (Instagram interface around the three stories): texts pending approval (V16)
+    ig=dict(user='ministeriotic', ago='2h', reply='Send message', label='Vende Digital stories on Instagram',
+            alts=('Story 1 of 3: why to join Vende Digital', 'Story 2 of 3: the launch', 'Story 3 of 3: a call to merchants'),
+            pause='Pause stories', play='Play stories', prev='Previous story', next='Next story',
+            tray='Stories', go='View story {n} of 3', live='Story {n} of 3')),
   reflect=dict(
     title='Reflection',
     lede='I’m grateful to have helped launch a program that gives small and mid-sized businesses the tools to thrive in a growing, competitive economy.',
@@ -58,7 +63,12 @@ VD = {
             ('Redibujé', 'El carrito como un solo trazo, para que conviva con las líneas topográficas del sistema.')],
     editions=(('2020', 'Banner de lanzamiento', 'Banner de lanzamiento de Vende Digital 2020: el logo en degradados azul y rosa con un carrito detallado, una mujer sonriente con un celular, fondo blanco con círculos y puntos'),
               ('2022', 'El mismo banner en el nuevo sistema', 'Pieza principal de Vende Digital 2022: el logo actualizado en azul y fucsia planos, una mujer cargando cajas, fondo rosado con líneas topográficas y el sello Hechos que conectan')),
-    stories='Historias de Vende Digital para redes sociales: por qué inscribirse, el lanzamiento y una invitación a los comerciantes'),
+    stories='Historias de Vende Digital para redes sociales: por qué inscribirse, el lanzamiento y una invitación a los comerciantes',
+    # Reproductor de historias (interfaz de Instagram alrededor de las tres historias): textos por aprobar (V16)
+    ig=dict(user='ministeriotic', ago='2 h', reply='Enviar mensaje', label='Historias de Vende Digital en Instagram',
+            alts=('Historia 1 de 3: por qué inscribirse en Vende Digital', 'Historia 2 de 3: el lanzamiento', 'Historia 3 de 3: una invitación a los comerciantes'),
+            pause='Pausar historias', play='Reproducir historias', prev='Historia anterior', next='Historia siguiente',
+            tray='Historias', go='Ver historia {n} de 3', live='Historia {n} de 3')),
   reflect=dict(
     title='Reflexión',
     lede='Agradezco haber ayudado a lanzar un programa que les da a las pequeñas y medianas empresas herramientas para prosperar en una economía creciente y competitiva.',

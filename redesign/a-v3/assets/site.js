@@ -284,3 +284,63 @@
   }, { rootMargin: "240px 0px" });
   covers.forEach((el) => io.observe(el));
 })();
+
+/* Story player (Vende Digital): the three stories play like on Instagram. Tap the left third to go back and the rest
+   to go forward, hold (or hover with a mouse) to pause, swipe, arrows and space; the circles jump to a story.
+   Plays only while in view; reduced motion starts paused. Without JavaScript the first story stays, with no controls. */
+(() => {
+  const root = document.querySelector("[data-story]");
+  if (!root) return;
+  const ig = root.querySelector(".ig"), media = root.querySelector(".ig-media");
+  const imgs = [...media.querySelectorAll(":scope > img")], bars = [...root.querySelectorAll(".ig-bars b")];
+  const circles = [...root.querySelectorAll(".story-circle")], pauseBtn = root.querySelector(".ig-pause"), live = root.querySelector("[data-live]");
+  const DUR = 5000, N = imgs.length, d = root.dataset;
+  let i = 0, t = 0, last = 0, user = window.matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, hold = false, inView = false;
+  let x0 = 0, tDown = 0, suppress = false;
+  root.querySelectorAll("[hidden]:not(.ig-media > img)").forEach((el) => el.removeAttribute("hidden"));
+  imgs.forEach((im) => { im.loading = "eager"; });   // the next story is ready when its turn comes
+  const playing = () => !user && !hover && !hold && inView && !document.hidden;
+  const render = () => {
+    const p = t / DUR;
+    imgs.forEach((im, k) => { im.hidden = k !== i; });
+    bars.forEach((b, k) => b.style.setProperty("--p", k < i ? 1 : k === i ? p : 0));
+    circles.forEach((c, k) => {
+      c.classList.toggle("is-active", k === i);
+      c.classList.toggle("is-seen", k < i);
+      if (k === i) c.style.setProperty("--p", p); else c.style.removeProperty("--p");
+      c.setAttribute("aria-current", k === i ? "true" : "false");
+    });
+  };
+  const go = (k, announce) => { i = (k + N) % N; t = 0; render(); if (announce) live.textContent = d.lLive.replace("{n}", i + 1); };
+  const setUser = (v) => { user = v; ig.classList.toggle("is-paused", v); pauseBtn.setAttribute("aria-pressed", String(v)); pauseBtn.setAttribute("aria-label", v ? d.lPlay : d.lPause); };
+  const tick = (now) => {
+    const dt = Math.min(now - last, 100); last = now;
+    if (playing()) { t += dt; if (t >= DUR) go(i + 1); else render(); }
+    requestAnimationFrame(tick);
+  };
+  root.querySelectorAll(".ig-tap").forEach((b) => b.addEventListener("click", () => { if (suppress) { suppress = false; return; } go(i + Number(b.dataset.step), true); }));
+  circles.forEach((c) => c.addEventListener("click", () => go(Number(c.dataset.go), true)));
+  pauseBtn.addEventListener("click", () => setUser(!user));
+  media.addEventListener("pointerdown", (e) => { if (e.target.closest(".ig-btn")) return; x0 = e.clientX; tDown = performance.now(); hold = true; });
+  window.addEventListener("pointerup", (e) => {
+    if (!hold) return;
+    hold = false;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 40) { suppress = true; go(i + (dx < 0 ? 1 : -1), true); }
+    else if (performance.now() - tDown > 280) suppress = true;   // a long press only pauses
+  });
+  window.addEventListener("pointercancel", () => { hold = false; });
+  if (window.matchMedia("(hover: hover)").matches) {
+    media.addEventListener("pointerenter", () => { hover = true; });
+    media.addEventListener("pointerleave", () => { hover = false; hold = false; });
+  }
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { go(i + 1, true); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { go(i - 1, true); e.preventDefault(); }
+    else if (e.key === " " && !e.target.closest("button")) { setUser(!user); e.preventDefault(); }
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { if (en.isIntersecting && !inView) last = performance.now(); inView = en.isIntersecting; }, { threshold: 0.45 }).observe(media);
+  else inView = true;
+  document.addEventListener("visibilitychange", () => { last = performance.now(); });
+  setUser(user); render(); last = performance.now(); requestAnimationFrame(tick);
+})();
