@@ -47,13 +47,13 @@
 
 /* live version */
 .cx.is-live .cx-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.is-live .cx-field { height: 100%; will-change: clip-path; }
+.is-live .cx-field { inset: 0 auto auto 0; width: 900px; height: 900px; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, #ff6600 36%, rgb(252 94 10 / .96) 44%, rgb(240 78 34 / .84) 53%, rgb(214 62 58 / .66) 62%, rgb(176 50 78 / .46) 71%, rgb(130 42 88 / .27) 80%, rgb(84 34 86 / .12) 89%, rgb(40 24 70 / 0)); }
 .is-live :is(.cx-copy, .cx-space, .cx-posts) { position: absolute; }
 .is-live .cx-copy { inset: 0; margin-inline: auto; will-change: transform, opacity; }
 .is-live .cx-space { inset: 0; perspective: 2600px; perspective-origin: 50% 45%; pointer-events: none; }
 .is-live .cx-poster { position: absolute; left: calc(50% - var(--P) / 2); top: calc(50% - var(--P) / 2); transform-style: preserve-3d; }
 .is-live .cx-l { backface-visibility: visible; }
-.is-live .cx-posts { inset: 0; isolation: isolate; }
+.is-live .cx-posts { inset: 0; isolation: isolate; perspective: 2600px; perspective-origin: 50% 45%; }   /* the same camera as .cx-space */
 .cx-g { display: none; }
 .is-live .cx-g { display: block; position: absolute; left: calc(var(--x) / 1240 * 100%); top: calc(var(--y) / 1240 * 100%); width: 2px; height: var(--P); background: var(--bk); transform-origin: 50% 0; }
 .is-live .cx-post:first-child { z-index: 1; }

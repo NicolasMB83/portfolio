@@ -3,13 +3,15 @@
   const cx = document.querySelector(".cx--open"), end = document.querySelector(".cx--end"); if (!cx || !end) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const $ = (s, r = cx) => r.querySelector(s), $$ = (s, r = cx) => [...r.querySelectorAll(s)];
-  const scenes = [{ el: cx, T: 224, from: 0, cur: null }, { el: end, T: 200, from: -100, cur: null }];
+  const scenes = [{ el: cx, T: 188, from: 0, cur: null }, { el: end, T: 200, from: -100, cur: null }];
   scenes.forEach((s) => { s.el.classList.add("is-live"); s.el.style.height = s.T + 100 + "svh"; });
   const field = $(".cx-field"), copy = $(".cx-copy"), poster = $(".cx-poster"), num = $(".cx-n", end), numL = $(".cx-n-l", end), box = $(".cx-box", end), black = $(".cx-black", end), front = $(".cx-front", end), res = $(".cx-res", end);
   const layers = $$(".cx-l").map((el, i) => ({ el, z: +el.dataset.z, i })), posts = $$(".cx-post"), guides = $$(".cx-g").map((el) => ({ el, i: +el.dataset.l }));
   const clamp = (v) => Math.min(1, Math.max(0, v)), seg = (t, a, b) => clamp((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
   const io = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, out = (k) => 1 - Math.pow(1 - k, 4);
   const back = (k) => { const c = 1.25; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  // the edges of the page: orange → the campaign's magenta, darkened → night, so the middle doesn't go brown
+  const DUSK = [[255, 102, 0], [132, 38, 78], [18, 17, 45]], dusk = (k) => { const i = k < .5 ? 0 : 1, q = k * 2 - i; return `rgb(${DUSK[i].map((v, n) => Math.round(mix(v, DUSK[i + 1][n], q))).join()})`; };
   let W, H, P, M, row, fit, last;
   const measure = () => {
     W = cx.clientWidth; H = $(".cx-pin").clientHeight; P = poster.offsetWidth; M = matchMedia("(max-width: 760px), (max-aspect-ratio: 9/10)").matches;
@@ -37,8 +39,8 @@
 
   const draw = (t, now) => {
     const age = (now - born) / 1000, cam = io(seg(t, 4, 100));
-    // 1 · the post, pulled apart → together
-    const k = 1 - cam, rowK = io(seg(t, 150, 200)), s = row.s / P;
+    // 1 · the post, pulled apart → together, with the other two sliding out from under it as it lands
+    const k = 1 - cam, rowK = io(seg(t, 114, 164)), s = row.s / P;
     const rx = (M ? 48 : 46) * k - py * 9 * k, rz = (M ? -30 : -27) * k + px * 10 * k;
     const sc = mix(mix(M ? fit.s : .98, 1, cam), s, rowK);
     const X = mix(M ? W * .05 : W * .272, 0, cam), Y = mix(M ? fit.y : H * .1, 0, cam) + mix(0, row.y, rowK);
@@ -49,18 +51,17 @@
       l.now = l.z * lift * (M ? .8 : 1) * (1 - down) + float * lift;
       l.el.style.transform = `translateZ(${l.now * P + .01 * l.i}px)`;
     }
-    copy.style.transform = `translate3d(0,${-t * H / 100 * 1.05}px,0)`; copy.style.opacity = 1 - (M ? seg(t, 6, 24) : seg(t, 22, 48));
+    copy.style.transform = `translate3d(0,${-t * H / 100 * 1.05}px,0)`; copy.style.opacity = 1 - (M ? seg(t, 6, 24) : seg(t, 14, 34));
     guides.forEach((g) => { const L = layers[g.i]; g.el.style.transform = `rotateX(90deg) scaleY(${Math.max(0, L.now)})`; g.el.style.opacity = 1 - seg(t, 60, 90); });
-    // 2 · the field shrinks to the post; the other two slide out from behind it, like the sheets in the design
-    const f = io(seg(t, 138, 184)), pw = P * sc, cxp = W / 2 + X, cyp = H / 2 + Y;
-    const l = mix(0, cxp - pw / 2, f), r = mix(0, W - cxp - pw / 2, f), tp = mix(0, cyp - pw / 2, f), b = mix(0, H - cyp - pw / 2, f);
-    cx.style.backgroundColor = f ? "" : "var(--or)";   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
-    field.style.clipPath = `inset(${tp}px ${r}px ${b}px ${l}px)`;
-    const peek = back(seg(t, 104, 124)), sprd = io(seg(t, 156, 206));
+    // 2 · the orange draws in to the post, like light going down, and leaves the night; then the three open into a row
+    const f = seg(t, 24, 92), g = f * (1.25 - .25 * f), far = 2 * Math.hypot(W / 2 + Math.abs(X), H / 2 + Math.abs(Y)) / .36, z = Math.exp(mix(Math.log(far), Math.log(P * .8), g)) / field.offsetWidth;
+    cx.style.backgroundColor = f < 1 ? dusk(seg(t, 33, 56)) : "";   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
+    field.style.transform = `translate3d(${W / 2 + X}px,${H / 2 + Y}px,0) translate(-50%,-50%) scale(${z})`; field.style.visibility = f > 0 && f < 1 ? "visible" : "hidden";
+    const peek = back(seg(t, 54, 98)), sprd = io(seg(t, 120, 170));
     posts.forEach((p, i) => {
       const o = P * .028 * (i + 1) * peek, at = row.at[i ? 2 : 0];
-      p.style.transform = `translate3d(${mix(o, at[0], sprd)}px,${mix(o, row.y + at[1], sprd)}px,0) scale(${sc})`;
-      p.style.visibility = t > 103 ? "visible" : "hidden";
+      p.style.transform = `translate3d(${X + at[0] * sprd}px,${Y + at[1] * sprd}px,0) rotateX(${rx}deg) rotateZ(${rz}deg) translate(${o * (1 - sprd)}px,${o * (1 - sprd)}px) scale(${sc})`;   // on the same plane as the post
+      p.style.visibility = t > 54 ? "visible" : "hidden";
     });
   };
   const drawEnd = (t) => {
