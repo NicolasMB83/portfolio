@@ -81,12 +81,12 @@ T = {
   now='Bogotá, Colombia', ai_title='AI in my workflow',
   contact_facts='GMT−5 · English and Spanish · Open to full-time roles and freelance projects',
   desc='Nicolás Mogollón Barbosa, visual and brand designer. Campaigns, identities and digital products for MinTIC, Invest in Bogotá, Radio a Domicilio and more.',
-  nav_work='WORK', nav_about='ABOUT', nav_exp='EXPERIENCE', cta='Let’s talk', menu='Menu',
+  nav_work='WORK', nav_about='SERVICES', services='Services', nav_exp='EXPERIENCE', cta='Let’s talk', menu='Menu',
   other_lang='es', other_short='ES', other_name='Español',
   hint_text='¿Prefieres ver el sitio en español?', hint_btn='Ver en español', hint_close='Cerrar',
   h1a='I LOVE DESIGN', h1b='and I turn that passion into results',
-  intro='I’m Nicolás, a visual and AI designer. For nine years I’ve turned public programs, universities and brands into identities, campaigns and websites, for MinTIC, Invest in Bogotá and ReloQuest.',
-  work='WORK', view='SEE THE FULL DECK',
+  intro='I’m Nicolás, a visual and AI designer. For nine years I’ve designed identities, campaigns and websites for public programs, universities and brands, including MinTIC, Invest in Bogotá and ReloQuest.',
+  work='WORK', view='See the full deck',
   r_art='Art Director', r_vai='Visual and AI Designer', r_dgd='Digital Graphic Designer', r_vec='Visual Experience Coordinator', r_ad='Art Direction',
   s1='Digital Graphic Design', s1t='Developing design concepts that encompass visual identity, color palettes, typography, and visual guidelines.',
   s2='Web Design', s2t='Navigation structure strategies, visual design, mobile device optimization, and style guides.',
@@ -135,7 +135,8 @@ T = {
         'MICE tourism post: En Bogotá, cada evento es una oportunidad', 'Post: Bogotá se vive con propósito, over the Santamaría bullring at night',
         'Convention Bureau call for unique tourism experiences, yellow isometric map', 'ScaleUpBog presentation slide',
         'Economic data slide comparing Colombia with Latin American markets', 'ABC Works for Taxes guide cover on a red circle',
-        'Editorial spread with Bogotá cathedral and red circle device'],
+        'Editorial spread with Bogotá cathedral and red circle device',
+        'Panoramic view of Bogotá: Monserrate and the eastern hills behind the downtown towers'],
   # case study: Radio a Domicilio (content from the site's CMS; chapter labels are proposals)
   r_title='Radio a Domicilio - Nicolas MB',
   r_desc='Radio a Domicilio: art direction for a radio brand, its website, campaigns and social media.',
@@ -173,12 +174,12 @@ T = {
   now='Bogotá, Colombia', ai_title='La IA en mi flujo de trabajo',
   contact_facts='GMT−5 · Español e inglés · Disponible para empleo de tiempo completo y proyectos independientes',
   desc='Nicolás Mogollón Barbosa, diseñador visual y de marca. Campañas, identidades y productos digitales para MinTIC, Invest in Bogotá, Radio a Domicilio y más.',
-  nav_work='PROYECTOS', nav_about='SOBRE MÍ', nav_exp='EXPERIENCIA', cta='Hablemos', menu='Menú',
+  nav_work='PROYECTOS', nav_about='SERVICIOS', services='Servicios', nav_exp='EXPERIENCIA', cta='Hablemos', menu='Menú',
   other_lang='en', other_short='EN', other_name='English',
   hint_text='Prefer to read this site in English?', hint_btn='View in English', hint_close='Close',
   h1a='AMO EL DISEÑO', h1b='y convierto esa pasión en resultados',
-  intro='Soy Nicolás, diseñador visual y de IA. Desde hace nueve años convierto programas públicos, universidades y marcas en identidades, campañas y sitios web, para MinTIC, Invest in Bogotá y ReloQuest.',
-  work='PROYECTOS', view='VER LA PRESENTACIÓN COMPLETA',
+  intro='Soy Nicolás, diseñador visual y de IA. Llevo nueve años diseñando identidades, campañas y sitios web para programas públicos, universidades y marcas, entre ellos MinTIC, Invest in Bogotá y ReloQuest.',
+  work='PROYECTOS', view='Ver la presentación completa',
   r_art='Director de arte', r_vai='Diseñador visual y de IA', r_dgd='Diseñador gráfico digital', r_vec='Coordinador de experiencia visual', r_ad='Dirección de arte',
   s1='Diseño gráfico digital', s1t='Desarrollo de conceptos de diseño que abarcan identidad visual, paletas de color, tipografía y lineamientos visuales.',
   s2='Diseño web', s2t='Estrategias de estructura de navegación, diseño visual, optimización para dispositivos móviles y guías de estilo.',
@@ -226,7 +227,8 @@ T = {
         'Post de turismo MICE: En Bogotá, cada evento es una oportunidad', 'Post: Bogotá se vive con propósito, sobre la plaza de toros La Santamaría de noche',
         'Convocatoria del Convention Bureau para experiencias turísticas únicas, mapa isométrico amarillo', 'Diapositiva de la presentación de ScaleUpBog',
         'Diapositiva con datos económicos que compara a Colombia con mercados latinoamericanos', 'Portada de la guía ABC Obras por Impuestos sobre un círculo rojo',
-        'Doble página editorial con la catedral de Bogotá y el círculo rojo'],
+        'Doble página editorial con la catedral de Bogotá y el círculo rojo',
+        'Panorámica de Bogotá: Monserrate y los cerros orientales detrás de las torres del centro'],
   r_title='Radio a Domicilio - Nicolas MB',
   r_desc='Radio a Domicilio: dirección de arte para una marca de radio, su sitio web, campañas y redes sociales.',
   r_summary='Bajo el lema “Radio a Domicilio”, buscamos crear una experiencia auténtica y acogedora.',
@@ -269,6 +271,9 @@ PROJECTS = [
     dict(slug='pro-surge-ja', title='Pro Surge JA', role='r_ad', img='prosurge-cover', client='#4a63ff', shape='band'),
 ]
 PJ = {p['slug']: p for p in PROJECTS}
+# Own products live in their own home section ("Product design"), not in the client grid.
+PJ['deck-randomizer'] = dict(slug='deck-randomizer', title='Deck Text Randomizer', img='dtr-still', client='#e5b100')
+PJ['mirror-os'] = dict(slug='mirror-os', title='MirrorOS', img='mir-card-sky', img_small='mir-card-duo', client='#ff7a45')
 
 
 # ------------------------------------------------------------------ images (self-hosted WebP, responsive)
@@ -385,7 +390,6 @@ def socials(t):
     return f'''<ul class="socials">
           <li><a href="https://www.linkedin.com/in/nicolasmb" target="_blank" rel="noopener" aria-label="LinkedIn {nt}">{ic('i-linkedin')}</a></li>
           <li><a href="https://www.behance.net/NicolasMB" target="_blank" rel="noopener" aria-label="Behance {nt}">{ic('i-behance')}</a></li>
-          <li><a href="mailto:{EMAIL}" aria-label="Email">{ic('i-mail')}</a></li>
         </ul>'''
 
 
@@ -450,6 +454,8 @@ CARD_SHAPES = {   # projects with a case study (the shapes are kept for referenc
     'vende-digital': ('#ff00bc', '<path class="s s--thin" d="M30 106L120 32L210 106"/><circle cx="30" cy="106" r="13"/><circle cx="120" cy="32" r="18"/><circle cx="210" cy="106" r="13"/>'),
     'infinited': ('#2ccfc7', '<circle class="s" cx="84" cy="74" r="36"/><circle class="s" cx="156" cy="74" r="36"/>'),
     'pro-surge-ja': ('#ff4848', '<path d="M54 120L118 0H158L94 120Z"/><path d="M124 120L188 0H228L164 120Z"/>'),
+    'deck-randomizer': ('#e5b100', ''),
+    'mirror-os': ('#ff7a45', ''),
     'col40-2018': ('#ff66f0', '<path d="M36 120A84 84 0 0 1 204 120H168A48 48 0 0 0 72 120Z"/><circle cx="120" cy="104" r="16"/>'),
 }
 
@@ -459,11 +465,13 @@ def card_kind(t, slug):
     lang = 'es' if t['other_lang'] == 'en' else 'en'
     return {'radio-a-domicilio': f"{t['work_rad']} · 2023–2024", 'invest-in-bogota': f"{t['work_iib']} · 2025",
             'vende-digital': f"{VD[lang]['work']} · 2022", 'infinited': f"{INF[lang]['work']} · 2021–2022",
-            'pro-surge-ja': f"{PS[lang]['work']} · 2023", 'col40-2018': f"{COL[lang]['work']} · 2018"}[slug]
+            'pro-surge-ja': f"{PS[lang]['work']} · 2023", 'col40-2018': f"{COL[lang]['work']} · 2018",
+            'deck-randomizer': DTR[lang]['card'], 'mirror-os': MIR[lang]['card']}[slug]
 
 
-def project(t, home, slug, cls='', sizes='(max-width: 760px) 100vw, 58vw'):
+def project(t, home, slug, cls='', sizes='(max-width: 760px) 100vw, 58vw', small=False):
     p = PJ[slug]
+    if small and p.get('img_small'): p = {**p, 'img': p['img_small']}
     attrs, media = cover(p, sizes)
     shape = ''   # the client's shape no longer rises on hover (owner, 2026-11-26): the arrow is enough
     live = slug in CARD_SHAPES
@@ -562,7 +570,7 @@ def work_tiles(t, home):
 
 
 from review import REVIEW, APPLIED
-from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL
+from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_BANKS, DTR_LOREM_CLICHES, MIR
 
 
 def mark_review(html):
@@ -643,11 +651,10 @@ def home(lang, variant='grid'):
           <span class="horizon horizon--sun" aria-hidden="true"></span>
         </h1>
         <div class="hero-below">
-          {P.format('a-v3: texto de apoyo nuevo (sin la ciudad, 2026-11-26) y tres cifras (9 años, 5 organizaciones, 2 idiomas). Ver redesign/a-v3/CAMBIOS.md')}
+          {P.format('a-v3: texto de apoyo nuevo (sin la ciudad, 2026-11-26). Las tres cifras pasaron a Experiencia (27-nov). Ver redesign/a-v3/CAMBIOS.md')}
           <div class="hero-lead">
             <p class="hero-intro body-lg">{t['intro']}</p>
           </div>
-          <dl class="hero-facts">{''.join(f'<div><dt>{lab}</dt><dd>{num}</dd></div>' for num, lab in t['facts'])}</dl>
         </div>
       </div>
     </section>
@@ -668,28 +675,22 @@ def home(lang, variant='grid'):
       </div>
     </section>
 
+    {products_section(lang, t, h)}
+
     <section id="about" class="about">
       <div class="wrap">
-        <h2 class="sr-only">{t['nav_about']}</h2>
+        <div class="titled">
+          <div class="sky"><h2 class="rise display-2">{t['services']}</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </div>
         <ul class="svc">''' + ''.join(f'''
-          <li class="svc-item" style="--i: {i}">
-            <div class="svc-sky"><span class="svc-plate"><img src="@A/img/{f}.svg" width="{w}" height="{hh}" alt="" loading="lazy" decoding="async"></span></div>
+          <li class="svc-item">
             <h3 class="svc-title">{t[k]}</h3>
             <p class="svc-text">{t[k + 't']}</p>
-            <p class="svc-work">{' · '.join(f'<a href="{h}{slug}/">{PJ[slug]["title"]}</a>' for slug in work)}</p>
-          </li>''' for i, (k, f, w, hh, work) in enumerate([('s1', 'service-graphic', 1024, 1024, ('invest-in-bogota', 'vende-digital')), ('s2', 'service-web', 797, 813, ('radio-a-domicilio', 'infinited')), ('s3', 'service-ui', 1024, 1024, ('infinited', 'radio-a-domicilio')), ('s4', 'service-brand', 1024, 1024, ('pro-surge-ja', 'radio-a-domicilio'))])) + f'''
+          </li>''' for k in ('s1', 's2', 's3', 's4')) + f'''
         </ul>
       </div>
-      <!-- La IA, con frases que ya están aprobadas en el sitio. Falta un ejemplo real: encargo, resultado de la IA y pieza final. -->
-      {P.format('a-v3: bloque nuevo "AI in my workflow"; las tres frases ya estaban aprobadas en el sitio, el título es nuevo')}
-      <div class="wrap ai" role="group" aria-labelledby="ai-title">
-        <h2 id="ai-title" class="ai-title"><span class="ai-dot" aria-hidden="true"></span>{t['ai_title']}</h2>
-        <ul class="ai-list">
-          <li><p class="ai-where">{t['roles'][0][2]}</p><p class="ai-what">{t['roles'][0][3][1]}</p></li>
-          <li><p class="ai-where">{t['roles'][1][2]}</p><p class="ai-what">{t['roles'][1][3][2]}</p></li>
-          <li><p class="ai-where">{t['roles'][1][2]}</p><p class="ai-what">{t['c_ch'][2][1]}</p></li>
-        </ul>
-      </div>
+      {P.format('27-nov: el dueño quitó el bloque "AI in my workflow" / "La IA en mi flujo de trabajo" del inicio')}
       <div class="clients is-night">
         <div class="wrap">
           <h2 class="clients-title">{t['clients']}</h2>
@@ -709,6 +710,8 @@ def home(lang, variant='grid'):
         <div class="exp-head titled">
           <div class="sky"><h2 id="exp-title" class="rise display-2" style="padding-bottom:.16em">{t['career']}</h2></div>
           <span class="horizon" style="margin-inline:0" aria-hidden="true"></span>
+          {P.format('Las tres cifras (9 años, 5 organizaciones, 2 idiomas) vienen del hero: se muestran cuando el visitante ya vio el trabajo y quiere saber de él (dueño, 27-nov)')}
+          <dl class="me-facts">{''.join(f'<div><dt>{lab}</dt><dd>{num}</dd></div>' for num, lab in t['facts'])}</dl>
         </div>
         {P.format('a-v3: rótulo nuevo "What I did" / "Qué hice" para abrir las viñetas de cada cargo')}
         <ol class="roles">{roles_html(t)}
@@ -716,7 +719,6 @@ def home(lang, variant='grid'):
       </div>
     </section>
   </main>
-  <span class="day-sun" aria-hidden="true"></span>
 ''' + footer(t, other)
     alts = [('en', BASE), ('es', BASE + 'es/'), ('x-default', BASE)]
     if variant != 'grid':
@@ -732,12 +734,6 @@ def home(lang, variant='grid'):
 # ------------------------------------------------------------------ CASE STUDIES
 # Each project has its own structure (each project is different), but they share a family:
 # the same cover (title on the horizon + short description + Year / Company / Role), type, horizon and frames.
-WAVES = '''<svg class="waves cover-shape" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
-            <path class="w w1" d="M96 120a24 24 0 0 1 48 0"/>
-            <path class="w w2" d="M66 120a54 54 0 0 1 108 0"/>
-            <path class="w w3" d="M36 120a84 84 0 0 1 168 0"/>
-            <path class="w w4" d="M6 120a114 114 0 0 1 228 0"/>
-          </svg>'''
 BANNERS = [('300x600', 300, 600), ('160x600', 160, 600), ('300x250', 300, 250), ('320x50', 320, 50), ('930x180', 930, 180)]
 BEHANCE = {'radio-a-domicilio': 'https://www.behance.net/gallery/190745145/Radio-a-Domicilio',
            'invest-in-bogota': 'https://www.behance.net/gallery/230400817/Invest-in-Bogota'}
@@ -790,8 +786,14 @@ def case_cover(t, h, title, shape, desc, facts, media, sun=False, stage=''):
     <div class="cover-stage{(" cover-stage--" + stage) if stage else ""} is-night tone-night"><div class="wrap cover-wrap">{media}</div></div>'''
 
 
-def other_work(t, h, items):
-    others = ''.join(project(t, h, s, c, z) for s, c, z in items)
+# "Other work" links to the next two projects in this order, so every project appears exactly twice.
+WORK_ORDER = ['radio-a-domicilio', 'invest-in-bogota', 'vende-digital', 'infinited', 'col40-2018', 'pro-surge-ja', 'deck-randomizer', 'mirror-os']
+
+
+def other_work(t, h, slug):
+    i = WORK_ORDER.index(slug)
+    nxt = [WORK_ORDER[(i + k) % len(WORK_ORDER)] for k in (1, 2)]
+    others = ''.join(project(t, h, s, 'project--square' if s in ('infinited', 'col40-2018') else '', '(max-width: 760px) 100vw, 50vw', small=True) for s in nxt)
     return f'''
     <section class="other-work is-night" aria-labelledby="other-title">
       <div class="wrap">
@@ -805,7 +807,8 @@ def other_work(t, h, items):
     </section>'''
 
 
-def case_shell(lang, slug, meta, client, client_ink, main_html):
+def case_shell(lang, slug, meta, client, client_ink, main_html, own=None):
+    """`own`: name of the stylesheet and script that only this case loads (assets/<own>.css and .js)."""
     t = dict(T[lang], _lang=lang)
     depth = 1 if lang == 'en' else 2
     h = '@H/' if lang == 'en' else '@H/es/'
@@ -825,6 +828,13 @@ def case_shell(lang, slug, meta, client, client_ink, main_html):
             {'@type': 'ListItem', 'position': 1, 'name': t['work_title'], 'item': BASE + ('' if lang == 'en' else 'es/')},
             {'@type': 'ListItem', 'position': 2, 'name': PJ[slug]['title'], 'item': url}]}]}, ensure_ascii=False)
     html = page(lang, depth, body, meta(t)[0], meta(t)[1], alts, 'page-chapters')
+    if own:
+        up = '../' * depth + 'assets/'
+        v = lambda f: hashlib.sha1((OUT / 'assets' / f).read_bytes()).hexdigest()[:10]
+        html = html.replace('</head>', f'''  <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}fonts/clash-display-700.woff2">
+  <link rel="stylesheet" href="{up}{own}.css?v={v(own + '.css')}">
+  <script src="{up}{own}.js?v={v(own + '.js')}" defer></script>
+</head>''', 1)
     return html.replace('</head>', f'  <script type="application/ld+json">{ld}</script>\n</head>', 1)
 
 
@@ -836,7 +846,11 @@ def chapter_head(n, label, hid):
         </header>'''
 
 
+RAD = json.loads((PARTS / 'rad-shapes.json').read_text())   # the brand's own vectors: lettering, logo, microphone and its rings
+
+
 def rad_main(t, h):
+    """Own structure (owner, 2026-12-25): inside the banner, back to the brand board, three numbered chapters, and one closing frame with the results."""
     ra = t['r_alts']
     phases = '<ol class="phases">' + ''.join(f'''
             <li class="phase">
@@ -861,37 +875,55 @@ def rad_main(t, h):
           </div>'''
     nxt = ''.join(f'''
                 <li><h4>{hd}</h4><p>{p}</p></li>''' for hd, p in t['r_next'])
-    results = f'''<div class="chapter-body grid">
-            <p class="results lede">{t['r_results']}</p>
-            <div class="next">
-              <h3>{t['r_next_label']}</h3>
-              <ul>{nxt}
-              </ul>
-              {behance_link(t, 'radio-a-domicilio')}
-            </div>
-          </div>'''
-    chs = [('objectives', t['ch_obj'], objectives_html(t['r_obj']), False),
-           ('process', t['ch_proc'], phases, False),
-           ('work', t['work_rad'], work, True),
-           ('results', t['ch_res'], results, False)]
-    rail = ''.join(f'\n          <li><a href="#ch-{k}"><span class="cn-no">{n:02d}</span> <span class="cn-label">{lab}</span></a></li>' for n, (k, lab, _, _) in enumerate(chs, 1))
+    # The banner is drawn live in its own pixels (1406 x 790) and sits on the brand board (3146 x 1835), turned 12 degrees. rad.js moves the camera.
+    rings = ''.join(f'<path class="rd-ring" style="--o:{o};--i:{i}" d="{d}"/>' for i, (d, o) in enumerate(RAD['rings']))
+    shell = lambda n: f'<path d="{RAD["shell"]}"/>' * n
+    opening = f'''
+    <section class="rd rd--open"><div class="rd-pin">
+      <div class="rd-stage">
+        {pic('rad-board', '(max-aspect-ratio: 9/10) 138vh, 115vw', ra['brand'], 'rd-board', eager=True)}
+        <div class="rd-live" aria-hidden="true"><div class="rd-field"></div>
+          <svg class="rd-rings" viewBox="0 0 613.95 1009.39" focusable="false">{rings}<path class="rd-cap" d="{RAD['cap']}"/></svg>
+          <svg class="rd-word" viewBox="0 0 1255.06 166.71" focusable="false">{RAD['word']}</svg><div class="rd-band"></div>
+          <svg class="rd-logo" viewBox="0 0 115.11 88.22" focusable="false">{RAD['logo']}</svg>
+          {pic('rad-voice', '1023px', '', 'rd-voice', eager=True)}</div>
+      </div>
+      <span class="rd-shade" aria-hidden="true"></span>
+      <div class="rd-copy wrap">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1><span>Radio a</span> <span>Domicilio</span></h1>
+        <p class="case-desc">{t['r_summary']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{t['r_year_v']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{t['r_company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_art']}</dd></div>
+        </dl>
+      </div>
+    </div></section>'''
+    closing = f'''
+
+    <section class="rd rd--end" aria-label="{t['ch_res']}"><div class="rd-pin">
+      <svg class="rd-sig" aria-hidden="true" focusable="false"><g class="rd-out">{shell(3)}</g><path class="rd-fill" d="{RAD['shell']}"/><g class="rd-in">{shell(4)}</g><path class="rd-mic" d="{RAD['glyph']}"/></svg>
+      <div class="rd-say wrap"><p class="results lede">{t['r_results']}</p></div>
+    </div></section>
+    <section class="rd-next" aria-label="{t['r_next_label']}"><div class="wrap">
+      <div class="next">
+        <h3>{t['r_next_label']}</h3>
+        <ul>{nxt}
+        </ul>
+        {behance_link(t, 'radio-a-domicilio')}
+      </div>
+    </div></section>'''
+    chs = [('objectives', t['ch_obj'], objectives_html(t['r_obj']), ''), ('process', t['ch_proc'], phases, ''), ('work', t['work_rad'], work, 'rd-before ')]
     sections = ''.join(f'''
 
-      <section id="ch-{k}" class="chapter{' is-night tone-night' if night else ''}{' chapter--last' if n == len(chs) else ''}" aria-labelledby="ch-{k}-t">
+      <section id="ch-{k}" class="{cls}chapter{' is-night tone-night' if cls else ''}" aria-labelledby="ch-{k}-t">
         <div class="wrap">
           {chapter_head(n, lab, f'ch-{k}-t')}
           {html}
         </div>
-      </section>''' for n, (k, lab, html, night) in enumerate(chs, 1))
-    cover_img = f'<figure class="cover-shot">{pic("rad-brand", "(max-width: 760px) 100vw, 1320px", ra["brand"], eager=True)}</figure>'
-    return case_cover(t, h, 'Radio a Domicilio', WAVES, t['r_summary'], (t['r_year_v'], t['r_company'], t['r_art']), cover_img, stage='curtain') + f'''
-
-    <div class="chapters">
-      <nav class="chapter-nav" aria-label="{t['chapters_label']}">
-        <ol class="wrap">{rail}
-        </ol>
-      </nav>{sections}
-    </div>''' + other_work(t, h, [('invest-in-bogota', 'project--narrow', '(max-width: 760px) 100vw, 42vw'), ('pro-surge-ja', '', '(max-width: 760px) 100vw, 58vw')])
+      </section>''' for n, (k, lab, html, cls) in enumerate(chs, 1))
+    return opening + sections + closing + other_work(t, h, 'radio-a-domicilio')
 
 
 # ---------- Invest in Bogotá: a brand-system showcase, marked by the agency's own red dot (no numbers)
@@ -902,29 +934,53 @@ def dot_head(label, hid):
         </header>'''
 
 
+# Circle inside each piece: centre and radius, in the pixels of its layout box (width, height). iib.js lines them all up with the dot.
+# MICE and Bureau are drawn cut by an edge, so a smaller whole circle inside each is used.
+IIB_PIECES = [('iib-abc-guide', 9, 799.6, 602, 550, 1600, 1200), ('iib-editorial-spread', 10, 1027, 526, 190, 1600, 1148),
+              ('iib-mice', 4, 539.8, 215, 205, 1080, 1440), ('iib-convention-bureau', 6, 865.3, 1091.9, 178, 1081, 1401)]
+
+
 def iib_main(t, h):
+    """Own structure (owner, 2026-12-25): the red dot splits into four pieces, objectives, gallery, and one closing frame (dot, Bogotá, the agency)."""
     a = t['alts']
-    reel = f'''<figure class="cover-shot cover-shot--reel" style="--reel-bg: rgb(235 62 27)">
-          <video src="@R/case-studies/invest-in-bogota/presentations/sigo.webm" poster="@A/sigo-poster.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="576" aria-label="{t['c_reel']}"></video>
-        </figure>'''
+    pieces = ''.join(f'''
+        <div class="ib-l" data-c="{x},{y},{r},{w},{ht}" style="--w:{w}px">{pic(n, '(max-width: 760px) 120vw, 62vw', a[i]).replace(' loading="lazy"', '')}<i class="ib-tint" aria-hidden="true"></i></div>''' for n, i, x, y, r, w, ht in IIB_PIECES)
+    opening = f'''
+    <section class="ib ib--open"><div class="ib-pin">
+      <div class="ib-copy wrap">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1><span>Invest in</span> <span>Bogotá</span></h1>
+        <span class="ib-line" aria-hidden="true"></span>
+        <p class="case-desc">{t['c_summary']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{t['c_year_v']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>Invest in Bogotá</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_vai']}</dd></div>
+        </dl>
+      </div>
+      <div class="ib-red" aria-hidden="true"><i class="ib-lit"></i></div>
+      <div class="ib-pieces">{pieces}
+      </div>
+    </div></section>'''
+    reel = f'''<figure><div class="cover-shot cover-shot--reel" style="--reel-bg: rgb(235 62 27)">
+              <video src="@R/case-studies/invest-in-bogota/presentations/sigo.webm" poster="@A/sigo-poster-wide.jpg" autoplay muted loop playsinline preload="metadata" width="1024" height="576" aria-label="{t['c_reel']}"></video>
+            </div></figure>'''
     work = f'''<div class="gallery">
             {fig('iib-web', 'settle', '(max-width: 760px) 100vw, 1320px', a[2])}
-            {fig('iib-social-grid', '', '(max-width: 760px) 100vw, 1320px', a[0])}
             <div class="gallery-label"><h3>{t['c_social']}</h3></div>
-            {jrow([('iib-mice', a[4]), ('iib-semana-emprendedor', a[1]), ('iib-convention-bureau', a[6]), ('iib-bogota-proposito', a[5])])}
+            {jrow([('iib-semana-emprendedor', a[1]), ('iib-bogota-proposito', a[5]), ('iib-social-grid', a[0])])}
             <div class="gallery-label"><h3>{t['c_slides']}</h3></div>
+            {reel}
             {fig('iib-slide-aliado', '', '(max-width: 760px) 100vw, 1320px', a[3])}
             {jrow([('iib-scaleup', a[7]), ('iib-data-slide', a[8])])}
-            {jrow([('iib-abc-guide', a[9]), ('iib-editorial-spread', a[10])])}
             <div class="gallery-label"><h3 class="sr-only">Behance</h3>{behance_link(t, 'invest-in-bogota')}</div>
           </div>'''
-    return case_cover(t, h, 'Invest in Bogotá', '<span class="sun" aria-hidden="true"></span>', t['c_summary'], (t['c_year_v'], 'Invest in Bogotá', t['r_vai']), reel, sun=True) + f'''
-
-    <section class="statement" aria-label="{t['c_aim_label']}">
-      <div class="wrap">
-        <p class="statement-text"><span class="dot-mark dot-mark--inline" aria-hidden="true"></span>{t['c_aim']}</p>
-      </div>
-    </section>
+    closing = f'''
+    <section class="ib ib--end" aria-label="{t['c_aim_label']}"><div class="ib-pin">
+      <div class="ib-sky">{pic('iib-bogota-cerros', '(max-aspect-ratio: 9/10) 70vh, 105vw', a[11])}</div><span class="ib-shade" aria-hidden="true"></span><span class="ib-dot" aria-hidden="true"></span>
+      <div class="ib-say wrap"><p class="statement-text"><span class="dot-mark dot-mark--inline" aria-hidden="true"></span>{t['c_aim']}</p></div>
+    </div></section>'''
+    return P.format('Invest in Bogotá: texto alternativo nuevo de la foto de Bogotá (Unsplash t-vlEanyMaE)') + opening + f'''
 
     <section class="case-section" aria-labelledby="iib-challenges">
       <div class="wrap">
@@ -933,37 +989,25 @@ def iib_main(t, h):
       </div>
     </section>
 
-    <section class="case-section is-night tone-night" aria-labelledby="iib-work">
+    <section class="ib-before case-section is-night tone-night" aria-labelledby="iib-work">
       <div class="wrap">
         {dot_head(t['work_iib'], 'iib-work')}
         {work}
       </div>
-    </section>''' + other_work(t, h, [('vende-digital', '', '(max-width: 760px) 100vw, 58vw'), ('infinited', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw')])
+    </section>''' + closing + other_work(t, h, 'invest-in-bogota')
 
 
 def case_rad(lang):
-    return case_shell(lang, 'radio-a-domicilio', lambda t: (t['r_title'], t['r_desc']), '#ffc845', '#4a3fc8', rad_main)
+    return case_shell(lang, 'radio-a-domicilio', lambda t: (t['r_title'], t['r_desc']), '#ffc845', '#4a3fc8', rad_main, own='rad')
 
 
 def case_iib(lang):
-    return case_shell(lang, 'invest-in-bogota', lambda t: (t['c_title'], t['c_desc']), '#ef491f', '#c8361a', iib_main)
+    return case_shell(lang, 'invest-in-bogota', lambda t: (t['c_title'], t['c_desc']), '#ef491f', '#c8361a', iib_main, own='iib')
 
 
 # ---------- Shapes for the other covers (geometric, from the logo's vocabulary: dot, line, stem)
-SHAPE_VD = '''<svg class="cover-shape links" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
-            <path class="link-line" d="M30 106L120 32L210 106"/><circle class="w w1" cx="30" cy="106" r="13"/><circle class="w w2" cx="120" cy="32" r="18"/><circle class="w w3" cx="210" cy="106" r="13"/>
-          </svg>'''
-SHAPE_INF = '''<svg class="cover-shape rings" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
-            <circle class="w w1" cx="84" cy="74" r="36"/><circle class="w w2" cx="156" cy="74" r="36"/>
-          </svg>'''
-SHAPE_PS = '''<svg class="cover-shape bars" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
-            <path class="w w1" d="M54 120L118 0H158L94 120Z"/><path class="w w2" d="M124 120L188 0H228L164 120Z"/>
-          </svg>'''
 MARK_VD = '<svg class="mark mark--links" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M6 20L20 6L34 20"/><circle cx="6" cy="20" r="4"/><circle cx="20" cy="6" r="5"/><circle cx="34" cy="20" r="4"/></svg>'
 MARK_INF = '<svg class="mark mark--rings" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><circle cx="13" cy="14" r="7"/><circle cx="27" cy="14" r="7"/></svg>'
-SHAPE_COL = '''<svg class="cover-shape gate" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
-            <path class="w w1" d="M36 120A84 84 0 0 1 204 120H168A48 48 0 0 0 72 120Z"/><circle class="w w2" cx="120" cy="104" r="16"/>
-          </svg>'''
 MARK_COL = '<svg class="mark mark--gate" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 24A16 16 0 0 1 36 24H29A9 9 0 0 0 11 24Z"/><circle cx="20" cy="21" r="3.2"/></svg>'
 MARK_PS = '<svg class="mark mark--bars" viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M6 24L17 0H24L13 24Z"/><path d="M19 24L30 0H37L26 24Z"/></svg>'
 
@@ -986,20 +1030,6 @@ def section(cls, hid, head, inner):
         {inner}
       </div>
     </section>'''
-
-
-def results_block(t, text, nxt=None, slug=None):
-    items = ''.join(f'''
-                <li><h4>{hd}</h4><p>{p}</p></li>''' for hd, p in (nxt or []))
-    side = f'''
-            <div class="next">
-              <h3>{t['r_next_label']}</h3>
-              <ul>{items}
-              </ul>
-            </div>''' if nxt else ''
-    return f'''<div class="chapter-body grid">
-            <p class="results lede{' results--wide' if not nxt else ''}">{text}</p>{side}
-          </div>'''
 
 
 def vd_chart(t):
@@ -1095,14 +1125,17 @@ def story_player(ig):
             </div>'''
 
 
+VD_LOGO = json.loads((PARTS / 'vd-shapes.json').read_text())   # the logo as vectors, from the owner's home animation
+
+
 def vd_main(t, h):
+    """Own structure (owner, 2026-12-25): in through the phone and out among the stories; the change, what was kept, the campaign; and one closing frame (logo, billboard on the street, results)."""
     c = VD[t['_lang']]; a = c['alts']; st = c['story']
     work = f'''<div class="gallery">
-            {jrow([('vd-key-visual', a['key']), ('vd-phone-mockup', a['mockup'])])}
+            {jrow([('vd-key-visual', a['key']), ('vd-event', a['event'])])}
             {story_player(st['ig'])}
             <div class="gallery-label"><h3>{t['c_social']}</h3></div>
             {jrow([('vd-post-catalogo', a['catalogo']), ('vd-post-tiendas', a['tiendas']), ('vd-post-ventas', a['ventas']), ('vd-post-empresas', a['empresas']), ('vd-post-vitrina', a['vitrina'])], 'jrow--posts')}
-            {fig('vd-event', '', '(max-width: 760px) 100vw, 1320px', a['event'])}
           </div>'''
     r = c['reflect']
     reflect = f'''{P.format('Reflexión nueva: lo que aporté y lo que me llevo (textos por aprobar)')}
@@ -1112,22 +1145,55 @@ def vd_main(t, h):
               <li><h3>{hd}</h3><p>{tx}</p></li>''' for hd, tx in r['items']) + '''
             </ul>
           </div>'''
-    cover = f'<figure class="cover-shot">{pic("vd-billboard", "(max-width: 760px) 100vw, 1320px", a["billboard"], eager=True)}</figure>'
+    story = lambda k, cls='': pic(f'vd-story-{k}', '(max-aspect-ratio: 9/10) 80vw, 40vw', '', cls, eager=k == 2).replace(' fetchpriority="high"', '')
+    # vd.js lays the sharp story over the screen in the photo (same place, four corners) and takes the camera in.
+    opening = f'''
+    <section class="vp vp--open"><div class="vp-pin">
+      {pic('vd-in-hand', '(max-aspect-ratio: 9/10) 130vh, 130vw', a['mockup'], 'vp-photo', eager=True)}<span class="vp-dim" aria-hidden="true"></span>
+      <div class="vp-screen" aria-hidden="true">{story(1, 'vp-side')}<div class="ig">
+        <div class="ig-status"><span class="ig-time">9:41</span><span></span><span class="ig-sys"><i class="ig-signal"><b></b><b></b><b></b><b></b></i>{svg_icon('wifi-high')}<i class="ig-batt"></i></span></div>
+        <div class="ig-media">{story(2)}<div class="ig-top"><div class="ig-bars"><i><b></b></i><i><b></b></i><i><b></b></i></div></div></div>
+        <div class="ig-foot"><span class="ig-reply">{st['ig']['reply']}</span>{svg_icon('heart')}{svg_icon('paper-plane-tilt')}</div><span class="ig-home"></span>
+      </div>{story(3, 'vp-side vp-side--r')}</div>
+      <div class="vp-copy wrap">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1><span>Vende</span> <span>Digital</span></h1>
+        <p class="case-desc">{c['desc']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_dgd']}</dd></div>
+        </dl>
+      </div>
+    </div></section>'''
+    logo = ''.join(f'<path d="{g["d"]}"' + (' class="f"' if g['c'] == '#ff00bd' else '') + '/>' for g in VD_LOGO['letters']) + \
+        f'<path d="{VD_LOGO["cart"]}"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="9.4"/>' for x, y in VD_LOGO['wheels'])
+    closing = f'''
+    <section class="vp vp--end" aria-label="{t['ch_res']}"><div class="vp-pin">
+      {pic('vd-billboard', '(max-aspect-ratio: 9/10) 130vw, 100vw', a['billboard'], 'vp-photo')}<span class="vp-pink" aria-hidden="true"></span>
+      <svg class="vp-logo" viewBox="0 0 489 231" aria-hidden="true" focusable="false"><g>{logo}</g></svg>
+      <span class="vp-shade" aria-hidden="true"></span><div class="vp-say wrap"><p class="results lede">{c['results']}</p></div>
+    </div></section>'''
     change = f'''{P.format('Vende Digital en cuatro actos (2026-11-26): textos nuevos de El cambio, Qué conservé y qué cambié, y el comparador')}
           <p class="statement-text">{st['change']}</p>'''
     update = editions(st) + '<ol class="objectives">' + ''.join(f'''
             <li class="objective"><h3>{hd}</h3><p>{tx}</p></li>''' for hd, tx in st['update']) + '\n          </ol>'
-    return case_cover(t, h, 'Vende Digital', SHAPE_VD, c['desc'], (c['year'], c['company'], t['r_dgd']), cover) + \
+    return opening + \
         section('', 'vd-change', mark_head(st['change_title'], 'vd-change', MARK_VD), change) + \
         section('', 'vd-update', mark_head(st['update_title'], 'vd-update', MARK_VD), update) + \
-        section('is-night tone-night', 'vd-work', mark_head(c['work'], 'vd-work', MARK_VD), work) + \
-        section('', 'vd-res', mark_head(t['ch_res'], 'vd-res', MARK_VD), results_block(t, c['results'])) + \
+        section('vp-before is-night tone-night', 'vd-work', mark_head(c['work'], 'vd-work', MARK_VD), work) + \
+        closing + \
         section('case-section--last', 'vd-ref', mark_head(r['title'], 'vd-ref', MARK_VD), reflect) + \
-        other_work(t, h, [('infinited', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw'), ('pro-surge-ja', '', '(max-width: 760px) 100vw, 58vw')])
+        other_work(t, h, 'vende-digital')
 
 
-# ---------- Infinited: learning as a climb; the three phases are steps that rise
+# ---------- Infinited: a wall of pieces that never ends
+# Every piece once, in three rows that repeat (light and dark take turns). inf.js lays them on one plane.
+INF_ROWS = [['post-4', 'post-7', 'key-visual', 'post-5', 'computer'], ['escalo', 'post-6', 'post-crecer', 'logo', 'post-3'], ['post-1', 'post-2', 'post-legal', 'post-growth', 'post-8']]
+
+
 def inf_main(t, h):
+    """Own structure (owner, 2026-12-25): the wall straightens into a grid; process, gallery; and one closing frame (the wall goes dark, one piece stays lit next to the results)."""
     c = INF[t['_lang']]; a = c['alts']
     steps = '<ol class="steps">' + ''.join(f'''
             <li class="step">
@@ -1136,26 +1202,55 @@ def inf_main(t, h):
               <h4>{ih}</h4>
               <p>{ip}</p>''' for ih, ip in items) + '''
             </li>''' for ph, items in c['phases']) + '\n          </ol>'
-    posts = ''.join(fig(f'inf-post-{i}', 'g-3', '(max-width: 760px) 50vw, 25vw', alt) for i, alt in enumerate(a['posts'], 1))
+    small = '(max-width: 760px) 33vw, (max-width: 1000px) 25vw, 16vw'
+    posts = fig('inf-post-crecer', '', '(max-width: 760px) 66vw, (max-width: 1000px) 50vw, 33vw', a['crecer']) + ''.join(fig(f'inf-post-{i}', '', small, alt) for i, alt in enumerate(a['posts'], 1))
     work = f'''<div class="gallery">
-            {fig('inf-overview', '', '(max-width: 760px) 100vw, 1320px', a['overview'])}
             {jrow([('inf-key-visual', a['key']), ('inf-logo', a['logo'])])}
             {fig('inf-escalo', '', '(max-width: 760px) 100vw, 1320px', a['escalo'])}
             <div class="gallery-label"><h3>{t['c_social']}</h3></div>
-            {posts}
-            {jrow([('inf-post-crecer', a['crecer']), ('inf-post-growth', a['growth'])])}
-            {jrow([('inf-post-legal', a['legal']), ('inf-computer', a['computer'])])}
+            <div class="posts-grid">{posts}</div>
+            {jrow([('inf-post-growth', a['growth']), ('inf-post-legal', a['legal']), ('inf-computer', a['computer'])])}
           </div>'''
-    cover = f'<figure class="cover-shot">{pic("inf-key-visual", "(max-width: 760px) 100vw, 1320px", a["key"], eager=True)}</figure>'
-    return case_cover(t, h, 'Infinited', SHAPE_INF, c['desc'], (c['year'], c['company'], t['r_vec']), cover) + \
+
+    def tile(n, eager):
+        m = MANIFEST['inf-' + n]; ar = m['w'] / m['h']
+        return pic('inf-' + n, f'(max-aspect-ratio: 9/10) {23 * ar:.0f}vh, {31 * ar:.0f}vh', eager=eager).replace(' fetchpriority="high"', '').replace('<img', f'<img style="--ar:{ar:.4f}"', 1)
+    wall = lambda eager: '<div class="wl-wall" aria-hidden="true">' + ''.join('\n        <div class="wl-row">' + ''.join(tile(n, eager) for n in r) + '</div>' for r in INF_ROWS) + '</div>'
+    opening = f'''
+    <section class="wl wl--open"><div class="wl-pin">
+      {wall(True)}<span class="wl-fog" aria-hidden="true"></span>
+      <div class="wl-copy wrap"><div class="wl-in">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1>Infinited</h1>
+        <div class="wl-under"><p class="case-desc">{c['desc']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_vec']}</dd></div>
+        </dl></div>
+      </div></div>
+    </div></section>'''
+    closing = f'''
+    <section class="wl wl--end" aria-label="{t['ch_res']}"><div class="wl-pin">
+      {wall(False)}<span class="wl-shade" aria-hidden="true"></span>
+      <div class="wl-last wrap"><div class="wl-spot">{pic('inf-escalo', '(max-aspect-ratio: 9/10) 100vw, 47vw')}</div><div class="wl-say"><p class="results lede">{c['results']}</p></div></div>
+    </div></section>'''
+    return opening + \
         section('', 'inf-proc', mark_head(t['ch_proc'], 'inf-proc', MARK_INF), steps) + \
-        section('is-night tone-night', 'inf-work', mark_head(c['work'], 'inf-work', MARK_INF), work) + \
-        section('case-section--last', 'inf-res', mark_head(t['ch_res'], 'inf-res', MARK_INF), results_block(t, c['results'])) + \
-        other_work(t, h, [('vende-digital', '', '(max-width: 760px) 100vw, 58vw'), ('pro-surge-ja', 'project--narrow', '(max-width: 760px) 100vw, 42vw')])
+        section('wl-before is-night tone-night', 'inf-work', mark_head(c['work'], 'inf-work', MARK_INF), work) + \
+        closing + \
+        other_work(t, h, 'infinited')
 
 
 # ---------- Pro Surge JA: an identity built like its packaging: spec labels, the approach, the reveal, the verdict
+# The outline of the logo's S, tip to tip, in the logo's own units: upper left side and lower right side. It is the bolt of this case.
+PS_UP = 'L 62.773 0 C 59.74 0 57.158 2.207 56.694 5.193 L 55.992 9.607 C 55.781 10.968 55.953 12.369 56.602 13.584 C 57.668 15.598 59.762 16.858 62.045 16.861 L 68.07 16.861 C 68.441 16.861 68.666 17.06 68.772 17.179 C 68.878 17.297 69.05 17.549 68.997 17.905 L 68.348 23.099 C 68.295 23.561 67.898 23.918 67.421 23.918 L 54.099 23.918 C 53.344 23.918 52.589 23.997 51.834 24.143 L 21.772 29.138'
+PS_LOW = 'L 67.408 29.138 C 70.52 29.138 73.142 26.825 73.526 23.746 L 74.149 18.672 C 74.268 17.668 74.189 16.637 73.831 15.685 C 72.935 13.268 70.627 11.661 68.044 11.655 L 62.018 11.655 C 61.743 11.655 61.482 11.535 61.304 11.327 C 61.125 11.118 61.048 10.842 61.091 10.571 L 61.806 6.013 C 61.872 5.563 62.27 5.233 62.733 5.233 L 73.288 5.233 C 74.122 5.233 74.97 5.154 75.791 4.969 L 98.477 0'
+PS_S = f'M 98.477 0 {PS_UP} {PS_LOW} Z'
+
+
 def ps_main(t, h):
+    """Own structure (owner, 2026-12-25): the two boxes on the tail of the S, back to the brand board, objectives, approach, gallery, and one closing frame (bolt, storm, results)."""
     c = PS[t['_lang']]; a = c['alts']
     specs = '<ol class="specs">' + ''.join(f'''
             <li class="spec"><h3>{hd}</h3><p>{p}</p></li>''' for hd, p in c['obj']) + '\n          </ol>'
@@ -1173,20 +1268,69 @@ def ps_main(t, h):
             <div class="gallery-label"><h3>{t['c_social']}</h3></div>
             {jrow([('ps-post-surge', a['post_surge']), ('ps-post-fridge', a['post_fridge']), ('ps-post-monitor', a['post_monitor'])])}
           </div>'''
-    concl = f'''<p class="statement-text">{c['conclusions']}</p>'''
-    cover = f'<figure class="cover-shot">{pic("ps-overview", "(max-width: 760px) 100vw, 1320px", a["overview"], eager=True)}</figure>'
-    return case_cover(t, h, 'Pro Surge JA', SHAPE_PS, c['desc'], (c['year'], c['company'], t['r_ad']), cover) + \
+    box = lambda n: f'<span class="sg-box sg-box--{n}" aria-hidden="true">{pic("ps-stand-" + n, "(max-aspect-ratio: 9/10) 36vw, 20vw", "", eager=True)}</span>'
+    # The two halves of the page meet along the bolt; ps.js parts them, lays the shelf and lights the storm.
+    opening = f'''
+    <section class="sg sg--open"><div class="sg-pin">
+      {pic('ps-board', '(max-aspect-ratio: 9/10) 138vh, 115vw', a['overview'], 'sg-board', eager=True)}
+      <svg class="sg-art" aria-hidden="true" focusable="false">
+        <g class="sg-navy"><path d="M -900 29.138 L 21.772 29.138 {PS_LOW} L 900 0 L 900 900 L -900 900 Z"/></g><g class="sg-red"><path d="M 900 0 L 98.477 0 {PS_UP} L -900 29.138 L -900 -900 L 900 -900 Z"/></g><g class="sg-bolt"><g><path d="{PS_S}"/><path class="sg-shelf" d=""/></g></g></svg>
+      {box('blue')}{box('red')}
+      <div class="sg-copy wrap">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1><span>Pro Surge</span> <span>JA</span></h1>
+        <div class="sg-under"><p class="case-desc">{c['desc']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_ad']}</dd></div>
+        </dl></div>
+      </div>
+    </div></section>'''
+    nxt = ''.join(f'''
+            <li><h4>{hd}</h4><p>{p}</p></li>''' for hd, p in c['next'])
+    closing = f'''
+    <section class="sg sg--end" aria-label="{t['ch_res']}"><div class="sg-pin">
+      <div class="sg-storm">{pic('ps-storm', '(max-aspect-ratio: 9/10) 134vh, 100vw', a['billboard'])}</div>
+      <span class="sg-dark" aria-hidden="true"></span><span class="sg-shade" aria-hidden="true"></span><svg class="sg-hit" aria-hidden="true" focusable="false"><path d="{PS_S}"/></svg>
+      <div class="sg-say wrap"><p class="results lede">{c['results']}</p></div>
+    </div></section>
+    <section class="sg-next is-night tone-night" aria-label="{t['r_next_label']}"><div class="wrap">
+      <div class="next">
+        <h3>{t['r_next_label']}</h3>
+        <ul>{nxt}
+        </ul>
+      </div>
+      <div class="next sg-last"><h3>{c['conclusions_label']}</h3><p class="statement-text">{c['conclusions']}</p></div>
+    </div></section>'''
+    return opening + \
         section('', 'ps-obj', mark_head(t['c_obj'], 'ps-obj', MARK_PS), specs) + \
         section('', 'ps-app', mark_head(c['approach'], 'ps-app', MARK_PS), approach) + \
-        section('is-night tone-night', 'ps-work', mark_head(c['work'], 'ps-work', MARK_PS), work) + \
-        section('', 'ps-res', mark_head(t['ch_res'], 'ps-res', MARK_PS), results_block(t, c['results'], c['next'])) + \
-        section('case-section--last', 'ps-concl', mark_head(c['conclusions_label'], 'ps-concl', MARK_PS), concl) + \
-        other_work(t, h, [('vende-digital', '', '(max-width: 760px) 100vw, 58vw'), ('infinited', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw')])
+        section('sg-before is-night tone-night', 'ps-work', mark_head(c['work'], 'ps-work', MARK_PS), work) + \
+        closing + other_work(t, h, 'pro-surge-ja')
 
 
 # ---------- Colombia 4.0: the event as a gate where the creative industry meets technology; the arch
 # of the logo (and of Corferias, where it happened) frames it. Objectives, approach, the pieces, the crowd.
+COL_PK, COL_WH = '#ff6eff', '#ffffff'
+COL_LAYERS = [  # the "Video juegos" post in layers: image, box in the 1240 px original, height above the ground, sheet colour
+    ('logo', 45, 85, 431, 284, .05, ''), ('tag', 815, 60, 336, 53, .05, ''), ('gov', 620, 1104, 561, 71, .05, ''), ('url', 360, 1144, 193, 47, .05, ''),
+    ('left', 77, 481, 551, 341, .17, ''), ('s', 550, 194, 680, 347, .26, COL_PK), ('s', 531, 169, 675, 353, .38, COL_WH), ('vj', 498, 157, 680, 345, .50, ''),
+    ('s', 649, 581, 527, 137, .23, COL_PK), ('luis', 666, 570, 521, 132, .33, ''), ('s', 645, 749, 450, 107, .30, COL_PK), ('mario', 559, 725, 519, 114, .42, ''),
+    ('s', 585, 955, 495, 99, .24, COL_PK), ('johnny', 603, 870, 524, 169, .36, ''), ('date', 275, 905, 188, 140, .16, ''), ('reg', 65, 1040, 491, 102, .26, ''), ('tile', 89, 980, 93, 88, .38, '')]
+COL_GUIDES = ((7, 499, 158), (7, 1176, 158), (7, 499, 500), (7, 1176, 500), (4, 78, 482), (4, 78, 820), (13, 604, 1037), (13, 1125, 1037))   # layer, x, y
+
+
+def col_poster(alt):
+    """The real post, rebuilt from its layers. col40.js pulls them apart and assembles them with the scroll; without it the post is whole."""
+    layers = ''.join(f'<span class="cx-l{" cx-sheet" if c else ""}" data-z="{z}" style="--x:{x};--y:{y};--w:{w};--h:{ht}{";--c:" + c if c else ""}">'
+                     + ('' if c else f'<img src="@A/img/col40-l-{n}.webp" alt="" decoding="async">') + '</span>' for n, x, y, w, ht, z, c in COL_LAYERS)
+    guides = ''.join(f'<span class="cx-g" data-l="{l}" style="--x:{x};--y:{y}"></span>' for l, x, y in COL_GUIDES)
+    return f'<div class="cx-poster" role="img" aria-label="{alt}">{layers}{guides}</div>'
+
+
 def col_main(t, h):
+    """Own structure (owner, 2026-12-25): opening with the work, objectives, approach, gallery, and one closing frame with the figure and the results."""
     c = COL[t['_lang']]; a = c['alts']
     approach = '<div class="approach">' + ''.join(f'''
             <div class="approach-row">
@@ -1195,39 +1339,390 @@ def col_main(t, h):
                 <li><h4>{ih}</h4><p>{ip}</p></li>''' for ih, ip in items) + '''
               </ul>
             </div>''' for ph, items in c['phases']) + '\n          </div>'
+    post = lambda n, alt: pic(n, '(max-width: 760px) 90vw, 46vw', alt, 'cx-post').replace(' loading="lazy"', '')
+    opening = f'''
+    <section class="cx cx--open"><div class="cx-pin">
+      <div class="cx-field"></div>
+      <div class="cx-copy wrap">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1><span>Colombia</span> <span>4.0</span></h1>
+        <span class="cx-line" aria-hidden="true"></span>
+        <p class="case-desc">{c['desc']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_dgd']}</dd></div>
+        </dl>
+      </div>
+      <div class="cx-posts">{post('col40-post-regions', a['regions'])}{post('col40-post-security', a['security'])}</div>
+      <div class="cx-space">{col_poster(a['videogames'])}</div>
+    </div></section>'''
     work = f'''<div class="gallery">
             {fig('col40-phones', '', '(max-width: 760px) 100vw, 1320px', a['phones'])}
-            {jrow([('col40-post-videogames', a['videogames']), ('col40-post-regions', a['regions']), ('col40-post-security', a['security'])])}
             {jrow([('col40-badge', a['badge']), ('col40-stage', a['stage'])])}
             {jrow([('col40-talk', a['talk']), ('col40-venue', a['venue'])])}
           </div>'''
     n = '62.000' if t['_lang'] == 'es' else '62,000'
-    figure = f'''{P.format('Colombia 4.0: cifra destacada tomada del texto publicado; "attendees" / "asistentes" es un rótulo nuevo')}
-          <p class="big-figure"><span class="big-figure-n">+{n}</span> <span class="big-figure-l">{c['attendees']}</span></p>'''
-    cover = f'<figure class="cover-shot">{pic("col40-night-arch", "(max-width: 760px) 100vw, 1320px", a["arch"], eager=True)}</figure>'
+    closing = f'''
+    <section class="cx cx--end"><div class="cx-pin">
+      <div class="cx-shot"><div class="cx-box">{pic('col40-night-arch', '(max-width: 760px) 160vh, 110vw', a['arch'])}<span class="cx-black" aria-hidden="true"></span><p class="cx-n">+{n}</p><img class="cx-front" src="@A/img/col40-night-front.webp" alt="" loading="lazy" decoding="async"><p class="cx-n-l">{c['attendees']}</p></div></div>
+      <div class="cx-res"><p class="results lede results--wide">{c['results']}</p></div>
+    </div></section>'''
     return f"{P.format('Colombia 4.0: textos en inglés tal como están publicados en Framer; español traducido; títulos de sección y textos alternativos nuevos')}" + \
-        case_cover(t, h, 'Colombia 4.0', SHAPE_COL, c['desc'], (c['year'], c['company'], t['r_dgd']), cover) + \
+        opening + \
         section('', 'col-obj', mark_head(t['c_obj'], 'col-obj', MARK_COL), objectives_html(c['obj'])) + \
         section('', 'col-app', mark_head(c['approach'], 'col-app', MARK_COL), approach) + \
-        section('is-night tone-night', 'col-work', mark_head(c['work'], 'col-work', MARK_COL), work) + \
-        section('case-section--last', 'col-res', mark_head(t['ch_res'], 'col-res', MARK_COL), figure + results_block(t, c['results'])) + \
-        other_work(t, h, [('vende-digital', '', '(max-width: 760px) 100vw, 58vw'), ('infinited', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw')])
+        section('cx-before is-night tone-night', 'col-work', mark_head(c['work'], 'col-work', MARK_COL), work) + \
+        closing + other_work(t, h, 'col40-2018')
 
 
 def case_col(lang):
-    return case_shell(lang, 'col40-2018', lambda t: (COL[lang]['title'], COL[lang]['meta']), '#ff6a00', '#b34400', col_main)
+    return case_shell(lang, 'col40-2018', lambda t: (COL[lang]['title'], COL[lang]['meta']), '#ff6a00', '#b34400', col_main, own='col40')
 
 
 def case_vd(lang):
-    return case_shell(lang, 'vende-digital', lambda t: (VD[lang]['title'], VD[lang]['meta']), '#ff00bc', '#2836d9', vd_main)
+    return case_shell(lang, 'vende-digital', lambda t: (VD[lang]['title'], VD[lang]['meta']), '#ff00bc', '#2836d9', vd_main, own='vd')
 
 
 def case_inf(lang):
-    return case_shell(lang, 'infinited', lambda t: (INF[lang]['title'], INF[lang]['meta']), '#2ccfc7', '#0b6f7a', inf_main)
+    return case_shell(lang, 'infinited', lambda t: (INF[lang]['title'], INF[lang]['meta']), '#2ccfc7', '#0b6f7a', inf_main, own='inf')
 
 
 def case_ps(lang):
-    return case_shell(lang, 'pro-surge-ja', lambda t: (PS[lang]['title'], PS[lang]['meta']), '#ff4848', '#b3121b', ps_main)
+    return case_shell(lang, 'pro-surge-ja', lambda t: (PS[lang]['title'], PS[lang]['meta']), '#ff4848', '#b3121b', ps_main, own='ps')
+
+
+# ---------- Deck Text Randomizer: own product. Problem, how it works (live demo), design path, shipping.
+def dtr_icon(name):
+    """One of the app's own mode icons (exported from Illustrator, recoloured to currentColor)."""
+    src = (PARTS / 'icons' / f'{name}.svg').read_text()
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    inner = re.search(r'<svg[^>]*>(.*)</svg>', src, re.S).group(1)
+    return f'<svg viewBox="{vb}" fill="currentColor" aria-hidden="true" focusable="false">{inner}</svg>'
+
+
+# The app icon's idea, drawn in the site's line: an A turning inside its arrows; the first arrow is the client's yellow.
+DTR_SHAPE = '<svg class="cover-shape dtr-shape" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="arc arc--sun" d="M15.6 50.1A46 46 0 0 1 71.9 17.6M63.4 6.8L71.9 17.6L59.1 22.7"/><path class="arc" d="M92.5 29.5A46 46 0 0 1 97.7 88.4M110.7 84.1L97.7 88.4L97.2 74.6"/><path class="arc" d="M71.9 106.4A46 46 0 0 1 15.6 73.9M10.4 86.7L15.6 73.9L26.4 82.4"/><text class="a" x="60" y="80" text-anchor="middle" font-size="54">A</text></svg>'
+
+
+AI_DTR = {'en': 'Designed a macOS app for designers and directed AI to write most of its code, from the first script to the store.',
+          'es': 'Diseñé una app para macOS para diseñadores y dirigí a la IA para que escribiera la mayor parte del código, desde el primer script hasta la tienda.'}
+
+
+PRODUCTS_TITLE = {'en': 'Product design', 'es': 'Diseño de producto'}
+PRODUCTS_LEDE = {'en': 'My own products, each one born from a real problem. I design and build them.',
+                 'es': 'Productos propios que nacen de un problema real. Los diseño y los construyo.'}
+
+
+def products_section(lang, t, h):
+    c = DTR[lang]
+    icons = ''.join(f'<li title="{title}">{dtr_icon(icon)}<span class="sr-only">{title}</span></li>' for _, icon, title, _, _ in DTR_MODES)
+    return f'''<section id="products" class="products" aria-labelledby="products-title">
+      <div class="wrap">
+        {P.format('a-v3: sección nueva "Product design" / "Diseño de producto" y la tarjeta de Deck Text Randomizer (V17); la frase de la sección quedó aprobada el 24-dic')}
+        <div class="titled">
+          <div class="sky"><h2 id="products-title" class="rise display-2">{PRODUCTS_TITLE[lang]}</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+          <p class="product-lede">{PRODUCTS_LEDE[lang]}</p>
+        </div>
+        <div class="product-feature grid">
+          <ul class="grid projects">{project(t, h, 'deck-randomizer', 'project--feature', '(max-width: 760px) 100vw, 58vw')}
+          </ul>
+          <div class="product-side">
+            <p class="product-desc">{c['desc']}</p>
+            <ul class="dtr-icons" aria-label="{c['demo_mode']}">{icons}</ul>
+          </div>
+        </div>
+        {P.format('MirrorOS (V18): tarjeta nueva en "Product design" con su frase')}
+        <div class="product-feature product-feature--flip grid">
+          <ul class="grid projects">{project(t, h, 'mirror-os', 'project--feature', '(max-width: 760px) 100vw, 58vw')}
+          </ul>
+          <div class="product-side">
+            <p class="product-desc">{MIR[lang]['side']}</p>
+          </div>
+        </div>
+      </div>
+    </section>'''
+
+
+def dtr_demo(c):
+    s = c['slide']
+    modes = ''.join(f'''
+                <button type="button" class="dtr-mode" role="radio" aria-checked="{'true' if i == 0 else 'false'}" tabindex="{0 if i == 0 else -1}" data-mode="{k}" data-title="{title}" data-blurb="{blurb}" data-btn="{btn}" title="{title}">{dtr_icon(icon)}<span class="sr-only">{title}</span></button>''' for i, (k, icon, title, blurb, btn) in enumerate(DTR_MODES))
+    first = DTR_MODES[0]
+    opts = ''.join(f'''
+                <button type="button" class="dtr-opt dtr-opt--{k}" data-opt="{k}" aria-pressed="{'true' if k == 'single' else 'false'}"{' data-lorem-only' if k == 'cliche' else ''}>{f"<span class=\"dtr-opt-glyph\" aria-hidden=\"true\">{glyph}</span>" if glyph else ""}<span class="dtr-opt-label">{label}</span>{f'<span class="dtr-opt-note">{c["demo_only"]}</span>' if k == 'cliche' else ''}</button>''' for k, glyph, label in c['opts'])
+    banks = json.dumps(dict(DTR_BANKS, cliches=' '.join(DTR_LOREM_CLICHES)), ensure_ascii=False)
+    pts = ''.join(f'<li data-p>{pt}</li>' for pt in s['points'])
+    # The chart's figures change too (owner, 27-nov); only the number in each label is text the engine
+    # touches, and the bar heights follow the new figures (site.js).
+    top = max(v for _, v, _ in s['chart'])
+    def val(lab):
+        m = re.match(r'^(\D*)([\d.,]+)(.*)$', lab)
+        return f'{m[1]}<span data-p data-num>{m[2]}</span>{m[3]}'
+    bars = ''.join(f'<li style="--v: {v / top:.3f}"><span class="dtr-bar-val">{val(lab)}</span><i></i><span class="dtr-bar-cat">{cat}</span></li>' for cat, v, lab in s['chart'])
+    return f'''<div class="dtr-demo" data-dtr>
+            <script type="application/json" data-dtr-banks>{banks}</script>
+            <figure class="dtr-slide" data-l-orig="{c['demo_orig']}" data-l-rand="{c['demo_rand']}">
+              <figcaption class="dtr-slide-cap"><span class="dtr-chip" data-dtr-state>{c['demo_orig']}</span><span class="dtr-hint" data-dtr-hint hidden>{c['demo_hint']}</span></figcaption>
+              <div class="dtr-slide-page">
+                <p class="dtr-slide-kicker" data-p>{s['kicker']}</p>
+                <p class="dtr-slide-title" data-p>{s['title']}</p>
+                <div class="dtr-slide-body">
+                  <div class="dtr-slide-text">
+                    <p class="dtr-slide-para" data-p>{s['para']}</p>
+                    <ul class="dtr-slide-points">{pts}</ul>
+                  </div>
+                  <div class="dtr-slide-chart">
+                    <p class="dtr-chart-title" data-p>{s['chart_title']}</p>
+                    <ol class="dtr-bars" aria-hidden="true">{bars}</ol>
+                    <p class="dtr-chart-note">{s['chart_note']}</p>
+                  </div>
+                </div>
+                <p class="dtr-slide-foot" data-p>{s['foot']}</p>
+              </div>
+            </figure>
+            <div class="dtr-app" data-dtr-controls hidden>
+              <p class="dtr-label" id="dtr-mode-label">{c['demo_mode']}</p>
+              <div class="dtr-modes" role="radiogroup" aria-labelledby="dtr-mode-label">{modes}
+              </div>
+              <div class="dtr-mode-info">
+                <p class="dtr-mode-title" data-dtr-title>{first[2]}</p>
+                <p class="dtr-mode-blurb" data-dtr-blurb>{first[3]}</p>
+              </div>
+              <p class="dtr-label">{c['demo_opts']}</p>
+              <div class="dtr-opts">{opts}
+              </div>
+              <div class="dtr-actions">
+                <button type="button" class="dtr-go" data-dtr-go>{first[4]}</button>
+                <button type="button" class="dtr-reset" data-dtr-reset>{c['demo_reset']}</button>
+              </div>
+              <p class="dtr-note">{c['demo_note']}</p>
+              <p class="sr-only" aria-live="polite" data-dtr-live></p>
+            </div>
+          </div>'''
+
+
+DTR_FILE_SVG = '<svg viewBox="0 0 44 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 14V5a2 2 0 0 1 2-2h9M3 24v8M3 42v3a2 2 0 0 0 2 2h7M20 47h8M36 47h3a2 2 0 0 0 2-2v-6M41 31v-8M41 16 28 3h-6"/><path d="M28 3v11a2 2 0 0 0 2 2h11"/></svg>'
+
+
+def dtr_film(c):
+    """The app rebuilt in HTML at its real size (402 x 902) and filmed part by part: on scroll the camera
+    moves close to one part at a time and the rest falls into focus blur. Without JavaScript, or with
+    reduced motion, it is one still picture of the app with the five steps listed beside it."""
+    modes = ''.join(f'<span{" class=on" if k == "bacon" else ""}>{dtr_icon(icon)}</span>' for k, icon, *_ in DTR_MODES)
+    app = f'''<div class="film-app" aria-hidden="true">
+              <div class="fl fl-body" data-l="body"></div>
+              <div class="fl fl-bar" data-l="bar"><i></i><i></i><i></i>Deck Text Randomizer</div>
+              <div class="fl fl-drop" data-l="drop"><b>LOADED</b><span>Northwind-Q3.pptx</span>{DTR_FILE_SVG}</div>
+              <div class="fl fl-modes" data-l="modes">{modes}</div>
+              <div class="fl fl-preview" data-l="preview"><p>Bacon ipsum dolor amet pork belly flank ribeye salami ham hock sausage beef brisket meatloaf sirloin strip steak t-bone short ribs. 2732, 6285.</p><p>1. item one &nbsp; 2. item two &nbsp; 3. item three</p><b>BACON IPSUM</b><em>A sizzle of ‘meat-filled’ text, definitely not for vegetarians.</em></div>
+              <div class="fl fl-tiles" data-l="tiles"><span><strong>a → A</strong>Force capitalize<br>first letter</span><span class="on"><strong>3 → 8</strong>Randomize<br>numbers</span><span class="on"><strong>1 - 1</strong>Preserve single<br>digits</span></div>
+              <div class="fl fl-chart" data-l="chart">Randomize charts number (this will likely break your charts)<i></i></div>
+              <div class="fl fl-run" data-l="run">BACONIZE</div>
+            </div>'''
+    steps = ''.join(f'''
+            <li data-shot="{n}"><b>{hd}</b><span>{tx}</span></li>''' for n, (hd, tx) in enumerate(c['film'][1:], 1))
+    # Frame and steps side by side (owner, 27-nov): the steps are always readable; with JS each one becomes
+    # a button that moves the camera, and the one on screen is marked while the tour runs.
+    return f'''
+    <section class="case-section dtr-film" data-film aria-label="{c['film_label']}">
+      <div class="wrap film-grid">
+        <figure class="film-frame">
+          <span class="film-grain" aria-hidden="true"></span>
+          <div class="film-view"><div class="film-cam">{app}</div></div>
+        </figure>
+        <div class="film-side">
+          <p class="film-intro">{c['film'][0][1]}</p>
+          <ol class="film-steps" data-film-steps>{steps}
+          </ol>
+        </div>
+      </div>
+    </section>'''
+
+
+def dtr_main(t, h):
+    c = DTR[t['_lang']]
+    names = ['dtr-step-wire', 'dtr-step-bw', 'dtr-step-lime', 'dtr-step-loaded', 'dtr-step-final']
+    steps = f'<ol class="dtr-steps" tabindex="0" aria-label="{c["path_title"]}">' + ''.join(f'''
+            <li>
+              <figure>{pic(n, '(max-width: 760px) 62vw, 240px', alt)}</figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">{i:02d}</span> {hd}</h3>
+              <p>{tx}</p>
+            </li>''' for i, (n, (hd, tx), alt) in enumerate(zip(names, c['steps'], c['step_alts']), 1)) + '\n          </ol>'
+    icons = [('dtr-icon-study-1', c['icon_alts'][0]), ('dtr-icon-study-2', c['icon_alts'][1]), ('dtr-icon-study-3', c['icon_alts'][2]), ('dtr-app-icon', c['icon_alts'][3])]
+    icon_row = '<ul class="dtr-icon-row">' + ''.join(f'''
+            <li{' class="is-final"' if n == 'dtr-app-icon' else ''}>{pic(n, '(max-width: 760px) 40vw, 220px', alt)}</li>''' for n, alt in icons) + '\n          </ul>'
+    path = f'''<p class="statement-text">{c['path_lede']}</p>
+          {steps}
+          <div class="dtr-icon-block">
+            <div class="dtr-icon-text"><h3>{c['icon_title']}</h3><p>{c['icon_lede']}</p></div>
+            {icon_row}
+          </div>'''
+    problem = f'''{P.format('Deck Text Randomizer (V17): caso nuevo, todos los textos por aprobar. Hechos tomados del README de la app, la página de Gumroad, el código y el archivo de Figma "Randomizer"')}
+          <p class="statement-text">{c['problem']}</p>
+          {objectives_html(c['problem_items'])}'''
+    why = f'''<p class="statement-text">{c['why']}</p>
+          {objectives_html(c['why_items'])}'''
+    how = f'''<p class="statement-text">{c['how_lede']}</p>
+          {dtr_demo(c)}
+          {objectives_html(c['rules'])}'''
+    ship = f'''<p class="statement-text">{c['ship']}</p>
+          {objectives_html(c['ship_items'])}
+          <a class="btn btn--sun btn--lg dtr-buy" href="{DTR_URL}" target="_blank" rel="noopener">{c['buy']}<span class="sr-only"> {t['new_tab']}</span> {go()}</a>'''
+    reflect = f'''<div class="chapter-body grid">
+            <p class="reflect-lede">{c['reflect_lede']}</p>
+            <ul class="reflect-list">''' + ''.join(f'''
+              <li><h3>{hd}</h3><p>{tx}</p></li>''' for hd, tx in c['reflect']) + '''
+            </ul>
+          </div>'''
+    cover = f'<figure class="cover-shot">{pic("dtr-still", "(max-width: 760px) 100vw, 92vw", c["cover_alt"], eager=True)}</figure>'
+    shape = DTR_SHAPE
+    return case_cover(t, h, 'Deck Text Randomizer', shape, c['desc'], (c['year'], c['company'], c['role']), cover, stage='dtr') + \
+        section('', 'dtr-problem', mark_head(c['problem_title'], 'dtr-problem', ''), problem) + \
+        section('', 'dtr-why', mark_head(c['why_title'], 'dtr-why', ''), why) + \
+        dtr_film(c) + \
+        section('', 'dtr-how', mark_head(c['how_title'], 'dtr-how', ''), how) + \
+        section('is-night tone-night', 'dtr-path', mark_head(c['path_title'], 'dtr-path', ''), path) + \
+        section('', 'dtr-ship', mark_head(c['ship_title'], 'dtr-ship', ''), ship) + \
+        section('case-section--last', 'dtr-ref', mark_head(c['reflect_title'], 'dtr-ref', ''), reflect) + \
+        other_work(t, h, 'deck-randomizer')
+
+
+def case_dtr(lang):
+    return case_shell(lang, 'deck-randomizer', lambda t: (DTR[lang]['title'], DTR[lang]['meta']), '#e5b100', '#7a5a00', dtr_main)
+
+
+# ---------- MirrorOS: own project told as a story in numbered chapters (getting in, first versions, features,
+# interface, testing, today), each chapter a run of beats: a short text beside the pictures that prove it.
+MIR_SHAPE = '<svg class="cover-shape mir-shape" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="r1" cx="60" cy="60" r="50" pathLength="1"/><circle class="r2" cx="60" cy="60" r="38" pathLength="1"/><circle class="dot" cx="60" cy="10" r="6"/></svg>'
+MIR_WORDS = {'en': dict(before='Before', after='Now', stats='Measured on the mirror', strip='Spellcast, version by version'),
+             'es': dict(before='Antes', after='Ahora', stats='Medido en el espejo', strip='Spellcast, versión por versión')}
+
+
+def ar(n):
+    return MANIFEST[n]['w'] / MANIFEST[n]['h']
+
+
+def solo_screen(b):
+    """A beat with a single tall screen: on its own it would leave most of the row empty."""
+    return b[0] == 'beat' and len(b[3]) == 1 and ar(b[3][0][0]) < 0.7
+
+
+def mir_row(items, cap=520):
+    """A justified row capped in height: tall mirror and phone screens never grow past `cap` px.
+    On phones: two tall screens side by side, three in one row, five as two and three; no empty slots."""
+    ars = [ar(n) for n, _ in items]
+    tall = all(x < 0.7 for x in ars)
+    cls = {2: 'jrow--posts' if tall or all(x < 1 for x in ars) else '', 3: 'jrow--posts ' + ('jrow--tall3' if tall else 'jrow--mix3'), 5: 'jrow--posts jrow--five'}.get(len(items), '')
+    solo = ' mir-row--solo' if len(items) == 1 and tall else ''
+    return f'<div class="mir-row{solo}" style="--tar: {sum(ars):.4f}; --cap: {cap}px">{jrow(items, cls)}</div>'
+
+
+def mir_duo(b, nxt):
+    """One tall screen, with its own text and the text-only beat that follows, stacked beside it."""
+    texts = [f'<div class="mir-beat-text"><h3>{x[1]}</h3><p>{x[2]}</p></div>' for x in (b, nxt)]
+    return f'''
+          <div class="mir-duo grid">
+            {texts[0]}
+            <div class="mir-beat-media">{mir_row(b[3])}</div>
+            {texts[1]}
+          </div>'''
+
+
+def mir_halves(pair):
+    """Two beats with one tall screen each share a row."""
+    return '\n          <div class="mir-halves">' + ''.join(f'''
+            <div class="mir-half"><div class="mir-beat-text"><h3>{b[1]}</h3><p>{b[2]}</p></div><div class="mir-beat-media">{mir_row(b[3])}</div></div>''' for b in pair) + '\n          </div>'
+
+
+def mir_block(b, i, w):
+    kind = b[0]
+    if kind == 'beat':
+        _, hd, tx, imgs = b
+        if not imgs:
+            return f'''
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>{hd}</h3><p>{tx}</p></div></div>'''
+        return f'''
+          <div class="mir-beat grid{' mir-beat--flip' if i % 2 else ''}">
+            <div class="mir-beat-text"><h3>{hd}</h3><p>{tx}</p></div>
+            <div class="mir-beat-media">{mir_row(imgs)}</div>
+          </div>'''
+    if kind == 'strip':
+        items = ''.join(f'''
+            <li><figure>{pic(n, '(max-width: 760px) 44vw, 200px', alt)}</figure><h4>{lab}</h4><p>{cap}</p></li>''' for n, lab, cap, alt in b[1])
+        return f'''
+          <ol class="mir-strip" tabindex="0" aria-label="{w['strip']}">{items}
+          </ol>'''
+    if kind == 'stats':
+        rows = ''.join(f'''
+            <div><dt>{what}</dt><dd class="mir-before"><span class="sr-only">{w['before']}: </span>{bef}</dd><dd class="mir-after"><span class="sr-only">{w['after']}: </span>{aft}</dd></div>''' for what, bef, aft in b[1])
+        return f'''
+          <div class="mir-stats-wrap"><h3 class="mir-stats-title">{w['stats']}</h3><dl class="mir-stats">{rows}
+          </dl></div>'''
+    if kind == 'wide':
+        return '\n          <div class="mir-wide">' + ''.join(fig(n, '', '(max-width: 760px) 100vw, 1320px', alt) for n, alt in b[1]) + '</div>'
+    if kind == 'gallery':
+        return '\n          <div class="mir-gallery">' + ''.join(mir_row(row, 640) for row in b[1]) + '</div>'
+    raise ValueError(kind)
+
+
+def mir_main(t, h):
+    c = MIR[t['_lang']]; w = MIR_WORDS[t['_lang']]
+    cover = f'<div class="mir-cover">{mir_row(list(zip(["mir-room", "mir-dual-ring", "mir-ring-light", "mir-live-sunrise"], c["cover_alts"])), 620)}</div>'
+    idea = f'''{P.format('MirrorOS (V18): caso nuevo, todos los textos por aprobar. Hechos tomados de story_archive/PORTFOLIO_STORY.md del proyecto. Sin fechas ni días: no se publica la velocidad personal (RUMBO)')}
+          <p class="statement-text">{c['prologue']}</p>
+          {objectives_html(c['rules'])}'''
+    chs = []
+    for k, lab, lede, blocks in c['chapters']:
+        beats = 0
+        body = ''
+        skip = False
+        for b, nxt in zip(blocks, blocks[1:] + [None]):
+            if skip:
+                skip = False
+                continue
+            if solo_screen(b) and nxt and nxt[0] == 'beat' and (not nxt[3] or solo_screen(nxt)):
+                body += mir_halves((b, nxt)) if nxt[3] else mir_duo(b, nxt)
+                beats += 2 if nxt[3] else 1
+                skip = True
+                continue
+            body += mir_block(b, beats, w)
+            if b[0] == 'beat' and b[3]:
+                beats += 1
+        chs.append((k, lab, f'<p class="statement-text mir-lede">{lede}</p>{body}', k == 'today'))
+    rail = ''.join(f'\n          <li><a href="#ch-{k}"><span class="cn-no">{n:02d}</span> <span class="cn-label">{lab}</span></a></li>' for n, (k, lab, _, _) in enumerate(chs, 1))
+    sections = ''.join(f'''
+
+      <section id="ch-{k}" class="chapter mir-chapter{' is-night tone-night' if night else ''}" aria-labelledby="ch-{k}-t">
+        <div class="wrap">
+          {chapter_head(n, lab, f'ch-{k}-t')}
+          {html}
+        </div>
+      </section>''' for n, (k, lab, html, night) in enumerate(chs, 1))
+    refl = ''.join(f'''
+              <li><h3>{hd}</h3><p>{tx}</p></li>''' for hd, tx in c['reflect'])
+    reflect = f'''<div class="chapter-body grid">
+            <p class="reflect-lede">{c['reflect_lede']}</p>
+            <ul class="reflect-list">{refl}
+            </ul>
+          </div>'''
+    chapters = f'''
+
+    <div class="chapters">
+      <nav class="chapter-nav" aria-label="{t['chapters_label']}">
+        <ol class="wrap">{rail}
+        </ol>
+      </nav>{sections}
+    </div>'''
+    return case_cover(t, h, 'MirrorOS', MIR_SHAPE, c['desc'], (c['year'], c['company'], c['role']), cover, stage='mir') + \
+        section('', 'mir-idea', mark_head(c['prologue_title'], 'mir-idea', ''), idea) + chapters + \
+        section('case-section--last', 'mir-ref', mark_head(c['reflect_title'], 'mir-ref', ''), reflect) + \
+        other_work(t, h, 'mirror-os')
+
+
+def case_mir(lang):
+    return case_shell(lang, 'mirror-os', lambda t: (MIR[lang]['title'], MIR[lang]['meta']), '#ff7a45', '#b23f14', mir_main)
 
 
 # ------------------------------------------------------------------ 404 (one file, both languages)
@@ -1283,19 +1778,19 @@ write('invest-in-bogota/index.html', case_iib('en'))
 write('es/invest-in-bogota/index.html', case_iib('es'))
 write('radio-a-domicilio/index.html', case_rad('en'))
 write('es/radio-a-domicilio/index.html', case_rad('es'))
-for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surge-ja', case_ps), ('col40-2018', case_col)):
+for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surge-ja', case_ps), ('col40-2018', case_col), ('deck-randomizer', case_dtr), ('mirror-os', case_mir)):
     write(f'{slug}/index.html', fn('en'))
     write(f'es/{slug}/index.html', fn('es'))
 write('404.html', lost())
 print('built', ASSET_V, sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*.html')))
 
-SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/']
+SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/', 'deck-randomizer/', 'mirror-os/']
 urls = ''.join(f'''
   <url><loc>{BASE}{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>
   <url><loc>{BASE}es/{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>''' for sl in SLUGS)
 write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-write('_headers', '''# Netlify headers. Assets never change under the same URL: site.css and site.js carry ?v=<hash>;
+write('_headers', '''# Netlify headers. Assets never change under the same URL: the .css and .js files carry ?v=<hash>;
 # an image or font that changes must get a new file name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

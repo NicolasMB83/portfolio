@@ -202,13 +202,6 @@
     }
   });
 
-  /* Services: the four plates rise from their horizon one after another, once, when the row comes into view */
-  const svc = document.querySelector(".svc");
-  if (svc && !reduceMotion.matches && "IntersectionObserver" in window) {
-    svc.classList.add("is-armed");
-    new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { svc.classList.add("is-in"); obs.disconnect(); } }, { threshold: 0.35 }).observe(svc);
-  }
-
   /* Footer logotype: its letters rise from the bottom edge, one after another, when it comes into view */
   const endMark = document.querySelector(".end-mark[data-reveal]");
   if (endMark) {
@@ -343,4 +336,214 @@
   else inView = true;
   document.addEventListener("visibilitychange", () => { last = performance.now(); });
   setUser(user); render(); last = performance.now(); requestAnimationFrame(tick);
+})();
+
+/* Deck Text Randomizer: the app's algorithm, ported from core_logic.py, on a sample slide.
+   Each word becomes a word of about the same length from the chosen bank; case and punctuation
+   come back from the original; numbers are shuffled or replaced. Without JavaScript the slide
+   shows its original text and the controls stay hidden. */
+(() => {
+  const root = document.querySelector("[data-dtr]");
+  if (!root) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const raw = JSON.parse(root.querySelector("[data-dtr-banks]").textContent);
+  const bank = {};
+  for (const k of ["lorem", "bacon", "pirate", "painter", "corpo"]) bank[k] = raw[k].split(" ");
+  const cliches = new Set(raw.cliches.split(" "));
+  const paras = [...root.querySelectorAll("[data-p]")];
+  // chart bars follow their (possibly randomized) figures: the tallest one fills the chart
+  const bars = [...root.querySelectorAll(".dtr-bars li")];
+  const fitBars = () => {
+    const v = bars.map((li) => parseFloat(li.querySelector("[data-num]").textContent.replace(",", ".")) || 0);
+    const top = Math.max(...v) || 1;
+    bars.forEach((li, i) => li.style.setProperty("--v", (v[i] / top).toFixed(3)));
+  };
+  if (bars.length) new MutationObserver(fitBars).observe(root.querySelector(".dtr-bars"), { subtree: true, childList: true, characterData: true });
+  const original = paras.map((p) => p.textContent);
+  const controls = root.querySelector("[data-dtr-controls]");
+  const modes = [...root.querySelectorAll(".dtr-mode")];
+  const opts = Object.fromEntries([...root.querySelectorAll("[data-opt]")].map((b) => [b.dataset.opt, b]));
+  const goBtn = root.querySelector("[data-dtr-go]"), resetBtn = root.querySelector("[data-dtr-reset]");
+  const titleEl = root.querySelector("[data-dtr-title]"), blurbEl = root.querySelector("[data-dtr-blurb]");
+  const live = root.querySelector("[data-dtr-live]"), state = root.querySelector("[data-dtr-state]"), hint = root.querySelector("[data-dtr-hint]");
+  const fig = root.querySelector(".dtr-slide"), L = { orig: fig.dataset.lOrig, rand: fig.dataset.lRand };
+  const alnum = /[\p{L}\p{N}]/u, digit = /\d/;
+  const on = (k) => opts[k] && opts[k].getAttribute("aria-pressed") === "true";
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  let mode = modes[0].dataset.mode;
+
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const scramble = (w) => { const c = [...w]; if (c.length > 1) { shuffle(c); if (c.join("") === w) shuffle(c); } return c.join(""); };
+  const themeWord = (len) => {
+    let words = bank[mode];
+    if (mode === "lorem" && on("cliche")) words = words.filter((w) => !cliches.has(w));
+    const safe = len > 5 ? len - 1 : len;
+    let c = words.filter((w) => w.length === safe);
+    if (!c.length) c = words.filter((w) => Math.abs(w.length - safe) <= 1);
+    if (c.length) return pick(c);
+    let w = pick(words);
+    while (w.length < safe) w += pick("aeiou");
+    return w;
+  };
+  const isUpper = (w) => w === w.toUpperCase() && w !== w.toLowerCase();
+  const isTitle = (w) => /^\P{L}*\p{Lu}/u.test(w) && w.slice(1) === w.slice(1).toLowerCase();
+  const toTitle = (w) => w.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+
+  const token = (tk) => {
+    if (digit.test(tk)) {
+      const n = [...tk].filter((c) => digit.test(c)).length;
+      if (on("single") && n === 1) return tk;
+      const c = [...tk];
+      if (on("nums")) {
+        return c.map((ch, i) => {
+          if (!digit.test(ch)) return ch;
+          if (ch === "0" && c[i + 1] === "." && (i === 0 || !digit.test(c[i - 1]))) return ch;   // keep the 0 in 0.5
+          return String(Math.floor(Math.random() * 10));
+        }).join("");
+      }
+      const d = c.filter((ch) => digit.test(ch)), s = shuffle([...d]);
+      if (s.length > 1 && s.join("") === d.join("")) shuffle(s);
+      let k = 0;
+      return c.map((ch) => (digit.test(ch) ? s[k++] : ch)).join("");
+    }
+    if (!alnum.test(tk)) return tk;
+    const m = tk.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);
+    const word = m[2];
+    let out = mode === "scramble" ? scramble(word) : themeWord([...word].length);
+    if (isTitle(word) && word.length > 1 || (word.length === 1 && isUpper(word))) out = toTitle(out);
+    else if (isUpper(word)) out = out.toUpperCase();
+    else out = out.toLowerCase();
+    return m[1] + out + m[3];
+  };
+
+  const paint = (p, text) => {
+    const words = text.split(" ");
+    p.textContent = "";
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "dtr-w";
+      s.style.setProperty("--i", Math.min(i, 24));
+      s.textContent = w;
+      p.append(s, i < words.length - 1 ? " " : "");
+    });
+    if (!reduce.matches) { p.classList.remove("is-swapping"); void p.offsetWidth; p.classList.add("is-swapping"); }
+  };
+
+  const run = () => {
+    paras.forEach((p, i) => {
+      const words = original[i].split(" ").map((w, j) => {
+        let out = w ? token(w) : w;
+        if (on("caps") && j === 0 && out && /\p{L}/u.test(out[0])) out = out[0].toUpperCase() + out.slice(1);
+        return out;
+      });
+      paint(p, words.join(" "));
+    });
+    root.classList.add("is-random");
+    resetBtn.setAttribute("aria-pressed", "false");
+    state.textContent = L.rand + " · ";
+    const strong = document.createElement("b"); strong.textContent = titleEl.textContent; state.append(strong);
+    hint.hidden = true;
+    live.textContent = state.textContent;
+  };
+  const reset = () => {
+    paras.forEach((p, i) => paint(p, original[i]));
+    root.classList.remove("is-random");
+    resetBtn.setAttribute("aria-pressed", "true");
+    state.textContent = L.orig;
+    live.textContent = L.orig;
+  };
+  const select = (b, focus) => {
+    modes.forEach((m) => { const sel = m === b; m.setAttribute("aria-checked", sel); m.tabIndex = sel ? 0 : -1; });
+    mode = b.dataset.mode;
+    titleEl.textContent = b.dataset.title;
+    blurbEl.textContent = b.dataset.blurb;
+    goBtn.textContent = b.dataset.btn;
+    root.querySelectorAll("[data-lorem-only]").forEach((o) => { o.disabled = mode !== "lorem"; });
+    if (focus) b.focus();
+    run();
+  };
+
+  modes.forEach((b, i) => {
+    b.addEventListener("click", () => select(b));
+    b.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); select(modes[(i + d + modes.length) % modes.length], true); }
+      else if (e.key === "Home" || e.key === "End") { e.preventDefault(); select(modes[e.key === "Home" ? 0 : modes.length - 1], true); }
+    });
+  });
+  Object.values(opts).forEach((b) => b.addEventListener("click", () => {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    if (root.classList.contains("is-random")) run();
+  }));
+  goBtn.addEventListener("click", run);
+  resetBtn.addEventListener("click", reset);
+  resetBtn.setAttribute("aria-pressed", "true");
+  root.querySelectorAll("[data-lorem-only]").forEach((o) => { o.disabled = mode !== "lorem"; });
+  hint.hidden = false;
+  controls.hidden = false;
+})();
+
+/* Deck Text Randomizer: the app filmed part by part, in a frame. The camera eases between six shots; the part
+   in focus stays sharp and the rest blurs by its distance from it. It plays the five close-ups once when the
+   frame comes into view (only while in view), then rests on the whole app; the step list moves it by hand.
+   Reduced motion: no tour and no tween, the steps cut straight to each shot. */
+(() => {
+  const film = document.querySelector("[data-film]");
+  if (!film) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame = film.querySelector(".film-frame"), cam = film.querySelector(".film-cam");
+  const layers = Object.fromEntries([...film.querySelectorAll(".fl")].map((l) => [l.dataset.l, l]));
+  // each step becomes a button that moves the camera (without JS it stays a plain list)
+  const chips = [...film.querySelectorAll("[data-film-steps] li")].map((li) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "film-step"; b.setAttribute("aria-pressed", "false");
+    b.append(...li.childNodes); li.append(b);
+    return b;
+  });
+  const SHOTS = [
+    { y: 451, z: 1, ry: -22, rx: 6 }, { y: 128, z: 2.5, ry: -30, rx: 9 }, { y: 239, z: 3.1, ry: -18, rx: 4 },
+    { y: 440, z: 2.1, ry: -24, rx: 7 }, { y: 680, z: 2.7, ry: -20, rx: -4 }, { y: 841, z: 3.2, ry: -30, rx: -7 },
+  ];
+  const CENTER = { bar: 14, drop: 128, modes: 239, preview: 440, tiles: 670, chart: 747, run: 841 };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let pose = { ...SHOTS[0] }, from = pose, to = pose, t0 = 0, dur = 1100, raf = 0, shot = 0, timer = 0, toured = false, inView = false;
+
+  const render = (p) => {
+    const fit = frame.clientHeight * 0.88 / 902;
+    const z = p.z, fy = p.y;
+    cam.style.transform = `translate(-50%, -50%) scale(${fit}) translateZ(${(z - 1) * 430}px) rotateY(${p.ry}deg) rotateX(${p.rx}deg) translateY(${(451 - fy) * Math.min(1, (z - 1) * 1.2)}px)`;
+    const depth = clamp((z - 1) / 2);
+    for (const [key, el] of Object.entries(layers)) {
+      const blur = key === "body" ? depth * 1.2 : (Math.abs(CENTER[key] - fy) / 902) * 28 * depth;
+      el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "";
+    }
+  };
+  const step = (now) => {
+    const k = io(clamp((now - t0) / dur));
+    pose = Object.fromEntries(Object.keys(to).map((key) => [key, from[key] + (to[key] - from[key]) * k]));
+    render(pose);
+    raf = k < 1 ? requestAnimationFrame(step) : 0;
+  };
+  const go = (n) => {
+    shot = n;
+    chips.forEach((c, j) => c.setAttribute("aria-pressed", j + 1 === n));
+    from = { ...pose }; to = SHOTS[n]; t0 = performance.now();
+    cancelAnimationFrame(raf);
+    if (reduce) { pose = { ...to }; render(pose); } else raf = requestAnimationFrame(step);
+  };
+  const stopTour = () => { clearTimeout(timer); timer = 0; };
+  const tour = (n) => {
+    if (!inView) return;
+    go(n);
+    timer = setTimeout(() => (n < SHOTS.length - 1 ? tour(n + 1) : (go(0), (toured = true), (timer = 0))), n ? 2300 : 900);
+  };
+  chips.forEach((c, j) => c.addEventListener("click", () => { stopTour(); toured = true; go(shot === j + 1 ? 0 : j + 1); }));
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
+    inView = en.isIntersecting;
+    if (!inView) stopTour();
+    else if (!toured && !reduce && !timer) timer = setTimeout(() => tour(1), 500);
+  }, { threshold: 0.6 }).observe(frame);
+  addEventListener("resize", () => render(pose));
+  render(pose);
 })();

@@ -1,0 +1,78 @@
+/* Invest in Bogotá: one red dot carries the page. Only this case loads this file. */
+.ib { --rd: #e93e1a; --bk: #050304; position: relative; background: var(--bk); color: #fff; }
+.ib-pin { position: relative; }
+
+/* copy */
+.ib-copy { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(28px, 5svh, 56px); }
+.ib-copy > * { width: min(47%, 620px); }
+.ib-copy a { width: max-content; }
+.ib-copy h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.025em; line-height: .9; word-spacing: var(--ws-display); font-size: clamp(3.5rem, min(8.2vw, 17svh), 7.8rem); width: max-content; padding-bottom: .1em; }
+.ib-copy h1 span { display: block; }
+.ib-line { height: 2px; background: #fff; width: 100vw; margin-left: calc((100% - 100vw) / 2); }
+.ib-copy .case-desc { color: inherit; margin-top: clamp(16px, 2.4svh, 26px); max-width: none; font-weight: 500; font-size: clamp(1.0625rem, .9rem + .55vw, 1.375rem); }
+.ib-copy .facts { margin-top: clamp(18px, 3.2svh, 34px); border-top: 0; grid-template-columns: 1fr 1.1fr 1.2fr; column-gap: 20px; }
+.ib-copy .facts > div { display: block; border: 0; padding: 0; }
+.ib-copy .facts dt { color: inherit; } .ib-copy .facts dd { font-size: .9375rem; line-height: 1.3; font-weight: 600; margin-top: 4px; }
+
+/* the dot, lit like the sphere in the "Su mejor aliado estratégico" slide */
+.ib-red { --x: 74vw; --y: 47svh; --r: min(34svh, 20vw); position: absolute; inset: 0; background: var(--rd); clip-path: circle(var(--r) at var(--x) var(--y)); pointer-events: none; }
+.ib-lit { position: absolute; inset: 0; background: radial-gradient(circle calc(var(--r) * 1.9) at calc(var(--x) + var(--r) * .42) calc(var(--y) - var(--r) * .3), #ff6a3f 0, #ee4720 34%, #a92b0f 68%, #3d0d04 100%); }
+
+/* pieces */
+.ib-tint { display: none; }
+.is-live .ib-tint { display: block; position: absolute; inset: 0; background: #b8310f; }
+.is-live .ib-l:nth-child(1) .ib-tint { display: none; }
+.ib-l img { display: block; }
+
+/* closing text */
+.ib-say .statement-text { color: inherit; max-width: 60ch; }
+.ib-sky img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 100%; }
+
+/* static version: no script, or reduced motion */
+.ib:not(.is-live) .ib-red { height: 100svh; }
+.ib:not(.is-live) .ib-pieces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: var(--section-sm); }
+.ib:not(.is-live) .ib-l img { width: 100%; height: auto; }
+
+
+.ib:not(.is-live) :is(.ib-dot, .ib-shade) { display: none; }
+.ib:not(.is-live) .ib-sky { height: min(78svh, 66vw); }
+.ib:not(.is-live) .ib-say { padding-block: clamp(32px, 5vw, 64px) var(--section-sm); }
+
+/* live version */
+.ib.is-live .ib-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.is-live .ib-copy { position: absolute; inset: 0; margin-inline: auto; }
+.is-live .ib-pieces { position: static; }
+.is-live .ib-l { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.is-live .ib-l:nth-child(1) { z-index: 2; } .is-live .ib-red { z-index: 3; } .is-live .ib-l:nth-child(n+2) { z-index: 1; }
+.is-live .ib-l img { position: absolute; left: 0; top: 0; width: var(--w); max-width: none; height: auto; transform-origin: 0 0; }
+.is-live .ib-sky { position: absolute; inset: 0 0 auto; }
+.is-live .ib-sky img { transform-origin: 50% 40%; }
+.is-live .ib-shade { position: absolute; inset: 0; background: linear-gradient(rgb(5 3 4 / 0) var(--a), rgb(5 3 4 / .55) calc((var(--a) + var(--b)) / 2), rgb(5 3 4 / .9) var(--b), #050304 calc(var(--b) + 60px)); }
+.is-live .ib-say { position: absolute; inset: 0 0 auto; margin-inline: auto; opacity: 0; }
+.is-live .ib-dot { --x: 50vw; --y: 50svh; --r: 0px; position: absolute; inset: 0; background: var(--rd); clip-path: circle(var(--r) at var(--x) var(--y)); }
+
+.ib-before.is-night { margin-bottom: 0; background: linear-gradient(var(--night) calc(100% - 45svh), #050304); }
+.ib--end + .other-work { background: linear-gradient(#050304, var(--night) 45svh); }
+
+/* the opener video already has its own colour: the site's loading pattern must not sit on it */
+.ib-before .gallery > figure:has(> .cover-shot)::before { display: none; }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .ib-copy > * { width: 100%; }
+  .ib-copy h1 { font-size: clamp(3rem, 17.5vw, 6rem); width: max-content; }
+  .ib-copy { padding-bottom: 40px; }
+  .ib-copy .back-link { margin-bottom: 0; }
+  .ib-copy .case-desc { font-size: 1rem; line-height: 1.32; }
+  .ib-copy .facts { column-gap: 14px; margin-top: 16px; } .ib-copy .facts dd { font-size: .8125rem; }
+  .ib-red { --x: 50vw; --y: calc(74px + 21svh); --r: min(19svh, 40vw); }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .ib-red { --y: calc(70px + 15svh); --r: 14svh; }
+  .ib-copy h1 { font-size: 15vw; } .ib-copy { padding-bottom: 28px; } .ib-copy .facts { margin-top: 12px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) {
+  .ib-copy { padding-bottom: 16px; }
+  .ib-copy h1 { font-size: min(5.8vw, 13svh); line-height: 1; } .ib-copy h1 span { display: inline; }
+  .ib-copy .case-desc { font-size: .9375rem; line-height: 1.32; margin-top: 10px; } .ib-copy .facts { margin-top: 10px; } .ib-copy .facts dd { font-size: .8125rem; }
+  .ib-red { --y: 57svh; }
+}

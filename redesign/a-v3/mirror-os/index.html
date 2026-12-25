@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MirrorOS - Nicolas MB</title>
+  <meta name="description" content="MirrorOS: a smart mirror its maker abandoned, turned into a personal display with its own system, on-device AI and a phone remote.">
+  <meta name="theme-color" content="#f6f7fd">
+  <link rel="canonical" href="https://nicolasmb.com/mirror-os/">
+  <link rel="alternate" hreflang="en" href="https://nicolasmb.com/mirror-os/">
+  <link rel="alternate" hreflang="es" href="https://nicolasmb.com/es/mirror-os/">
+  <link rel="alternate" hreflang="x-default" href="https://nicolasmb.com/mirror-os/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="MirrorOS - Nicolas MB">
+  <meta property="og:description" content="MirrorOS: a smart mirror its maker abandoned, turned into a personal display with its own system, on-device AI and a phone remote.">
+  <meta property="og:url" content="https://nicolasmb.com/mirror-os/">
+  <meta property="og:image" content="https://nicolasmb.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nicolás Mogollón Barbosa, Visual and AI Designer">
+  <meta name="twitter:image" content="https://nicolasmb.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MirrorOS - Nicolas MB">
+  <meta name="twitter:description" content="MirrorOS: a smart mirror its maker abandoned, turned into a personal display with its own system, on-device AI and a phone remote.">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/clash-display-600.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/albert-sans-400.woff2">
+  <link rel="stylesheet" href="../assets/site.css?v=e212508bc3">
+  <script src="../assets/site.js?v=e212508bc3" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "MirrorOS", "description": "MirrorOS: a smart mirror its maker abandoned, turned into a personal display with its own system, on-device AI and a phone remote.", "url": "https://nicolasmb.com/mirror-os/", "inLanguage": "en", "author": {"@type": "Person", "name": "Nicolás Mogollón Barbosa", "url": "https://nicolasmb.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Work", "item": "https://nicolasmb.com/"}, {"@type": "ListItem", "position": 2, "name": "MirrorOS", "item": "https://nicolasmb.com/mirror-os/"}]}]}</script>
+</head>
+<body class="page-chapters">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-go" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-back" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-close" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-linkedin" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol><symbol id="i-behance" viewBox="0 0 256 256"><path d="M160,80a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H168A8,8,0,0,1,160,80Zm-24,78a42,42,0,0,1-42,42H32a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H90a38,38,0,0,1,25.65,66A42,42,0,0,1,136,158ZM40,116H90a22,22,0,0,0,0-44H40Zm80,42a26,26,0,0,0-26-26H40v52H94A26,26,0,0,0,120,158Zm128-6a8,8,0,0,1-8,8H169a32,32,0,0,0,56.59,11.2,8,8,0,0,1,12.8,9.61A48,48,0,1,1,248,152Zm-17-8a32,32,0,0,0-62,0Z"/></symbol><symbol id="i-download" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="logo-shape" viewBox="0 0 119.912 22"><g><path d="M 70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z M 81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z M 18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z M 98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z M 106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z M 35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z M 24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z" fill="currentColor"/></g></symbol></svg>
+  <div class="lang-hint" lang="es" data-lang-hint="es" role="region" aria-label="Español" hidden>
+    <span>¿Prefieres ver el sitio en español?</span>
+    <a class="btn btn--sun" href="../es/mirror-os/index.html" hreflang="es" data-lang-switch>Ver en español</a>
+    <button class="x" type="button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Nicolas MB"><svg class="brand-halo" viewBox="0 0 119.912 22" aria-hidden="true" focusable="false"><use href="#logo-shape"/></svg><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119.912 22"><g><path d="M 70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z M 81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z M 18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z M 98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z M 106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z M 35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z M 24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z" fill="currentColor"/></g></svg></a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html#work">WORK</a></li>
+          <li><a href="../index.html#about">SERVICES</a></li>
+          <li><a href="../index.html#experience">EXPERIENCE</a></li>
+        </ul>
+        <a class="lang-switch" href="../es/mirror-os/index.html" hreflang="es" lang="es" aria-label="Español" data-lang-switch>ES</a>
+        <a class="btn btn--sun" href="../index.html#contact" data-contact>Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+      </nav>
+      <div class="header-tools">
+        <a class="lang-switch" href="../es/mirror-os/index.html" hreflang="es" lang="es" aria-label="Español" data-lang-switch>ES</a>
+        <button class="menu-toggle" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" class="menu" popover>
+    <ul>
+      <li><a href="../index.html#work">WORK</a></li>
+      <li><a href="../index.html#about">SERVICES</a></li>
+      <li><a href="../index.html#experience">EXPERIENCE</a></li>
+    </ul>
+    <a class="btn btn--sun btn--lg" href="../index.html#contact" data-contact>Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+  </div>
+  <dialog id="contact-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <button class="sheet-close" type="button" data-close aria-label="Close"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      <div class="sky"><span class="sun" aria-hidden="true"></span><h2 id="sheet-title" class="rise sheet-title">Let’s make magic!</h2></div>
+      <span class="horizon horizon--night horizon--sun" style="margin-inline:0" aria-hidden="true"></span>
+      <p class="contact-sub">Working together to achieve greatness</p>
+      <div class="email-row">
+          <span class="email-address">nicolasbarbosa.us@gmail.com</span>
+          <button class="btn copy-btn" type="button" data-copy="nicolasbarbosa.us@gmail.com" aria-label="Copy email address">
+            <span class="when-idle"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-copy"/></svg> Copy</span>
+            <span class="when-done"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Copied</span>
+          </button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      <div class="sheet-actions">
+        <a class="btn btn--sun btn--lg" href="mailto:nicolasbarbosa.us@gmail.com">Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+        <a class="btn btn--line btn--lg" href="../../../assets/cv/NMB%202025%20CV%20EN%20v3.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span> <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+      </div>
+      <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/nicolasmb" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://www.behance.net/NicolasMB" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a></li>
+        </ul>
+    </div>
+  </dialog>
+
+  <main style="--client: #ff7a45; --client-ink: #b23f14">
+    <section class="case-hero chapter-cover is-night tone-night">
+      <div class="wrap">
+        <a class="back-link" href="../index.html#work"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-back"/></svg> WORK</a>
+        <h1 class="title-lg">
+          <span class="sky"><svg class="cover-shape mir-shape" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="r1" cx="60" cy="60" r="50" pathLength="1"/><circle class="r2" cx="60" cy="60" r="38" pathLength="1"/><circle class="dot" cx="60" cy="10" r="6"/></svg><span class="rise">MirrorOS</span></span>
+        </h1>
+        <span class="horizon horizon--sun" aria-hidden="true"></span>
+        <p class="case-desc">A 43-inch smart mirror its maker stopped supporting, turned into a personal display: its own system, AI that runs on the mirror itself, a phone remote, a ring of light that draws itself and a sky that follows the one outside.</p>
+        
+        <dl class="facts">
+          <div><dt>YEAR</dt><dd>2026</dd></div>
+          <div><dt>COMPANY</dt><dd>Own project</dd></div>
+          <div><dt>ROLE</dt><dd>Product and interface design, hardware and real-time graphics</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="cover-stage cover-stage--mir is-night tone-night"><div class="wrap cover-wrap"><div class="mir-cover"><div class="mir-row" style="--tar: 2.2609; --cap: 620px"><div class="jrow jrow--posts"><figure style="--ar: 0.5713"><img src="../assets/img/mir-room-585.webp" srcset="../assets/img/mir-room-480.webp 480w, ../assets/img/mir-room-585.webp 585w" sizes="(max-width: 760px) 50vw, 25vw" width="585" height="1024" alt="The mirror in a room, lit on black glass" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-dual-ring-640.webp" srcset="../assets/img/mir-dual-ring-360.webp 360w, ../assets/img/mir-dual-ring-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Spellcast: a double ring of amber glyphs inside a frame of runes" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-ring-light-640.webp" srcset="../assets/img/mir-ring-light-360.webp 360w, ../assets/img/mir-ring-light-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Ring Light: a ring of white light with LED dots" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5639"><img src="../assets/img/mir-live-sunrise-640.webp" srcset="../assets/img/mir-live-sunrise-360.webp 360w, ../assets/img/mir-live-sunrise-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1135" alt="The Live scene at sunrise: the time over a sky with orange clouds" loading="lazy" decoding="async"></figure></div></div></div></div></div>
+
+    <section class="case-section" aria-labelledby="mir-idea">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="mir-idea" class="rise chapter-title">The idea</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <!-- PROPUESTA DE TEXTO: MirrorOS (V18): caso nuevo, todos los textos por aprobar. Hechos tomados de story_archive/PORTFOLIO_STORY.md del proyecto. Sin fechas ni días: no se publica la velocidad personal (RUMBO) -->
+          <p class="statement-text">FITURE shut down its servers, and what was left was a 1080 × 1920 screen behind two-way glass, a camera, four microphones and two speakers, all locked inside a fitness app that no longer worked. The idea was to take that hardware back without breaking it and turn it into something worth having on a wall: a mirror first, and then a clock, a light or the weather when you want them.</p>
+          <ol class="objectives">
+            <li class="objective"><h3>Never risk the mirror</h3><p>Before writing anything, every partition was copied and checked. Every change to the system can be undone.</p></li>
+            <li class="objective"><h3>Measure, then claim</h3><p>Frame rates, CPU and GPU use and AI accuracy were measured on the real mirror.</p></li>
+            <li class="objective"><h3>One visual language</h3><p>The mirror, the phone remote and the boot animation share the same glyphs and the same warm light.</p></li>
+          </ol>
+      </div>
+    </section>
+
+    <div class="chapters">
+      <nav class="chapter-nav" aria-label="Chapters">
+        <ol class="wrap">
+          <li><a href="#ch-getting-in"><span class="cn-no">01</span> <span class="cn-label">Getting into the mirror</span></a></li>
+          <li><a href="#ch-first"><span class="cn-no">02</span> <span class="cn-label">First iterations</span></a></li>
+          <li><a href="#ch-features"><span class="cn-no">03</span> <span class="cn-label">Building the features</span></a></li>
+          <li><a href="#ch-sky"><span class="cn-no">04</span> <span class="cn-label">Weather and sky</span></a></li>
+          <li><a href="#ch-interface"><span class="cn-no">05</span> <span class="cn-label">Improving the interface</span></a></li>
+          <li><a href="#ch-testing"><span class="cn-no">06</span> <span class="cn-label">Testing on the real mirror</span></a></li>
+          <li><a href="#ch-today"><span class="cn-no">07</span> <span class="cn-label">The mirror today</span></a></li>
+        </ol>
+      </nav>
+
+      <section id="ch-getting-in" class="chapter mir-chapter" aria-labelledby="ch-getting-in-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">01</span><h2 id="ch-getting-in-t" class="rise chapter-title"><span class="sr-only">01. </span>Getting into the mirror</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">To do anything with the mirror I first had to get in, and the condition was not to break it on the way.</p>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>Opening the back</h3><p>Behind the panel I found the internal USB service port and the download mode of the chip, an Amlogic A311D. Before changing a single byte I copied the seven important partitions and the five FITURE apps, each with its checksum, so there was always a way back.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 3.1180; --cap: 520px"><div class="jrow jrow--posts jrow--mix3"><figure style="--ar: 0.7676"><img src="../assets/img/mir-board-786.webp" srcset="../assets/img/mir-board-600.webp 600w, ../assets/img/mir-board-786.webp 786w" sizes="(max-width: 760px) 50vw, 25vw" width="786" height="1024" alt="The mirror’s board with the A311D chip under its heatsink" loading="lazy" decoding="async"></figure><figure style="--ar: 1.4862"><img src="../assets/img/mir-soc-1024.webp" srcset="../assets/img/mir-soc-640.webp 640w, ../assets/img/mir-soc-1024.webp 1024w" sizes="(max-width: 760px) 50vw, 48vw" width="1024" height="689" alt="Close-up of the Amlogic chip on the board" loading="lazy" decoding="async"></figure><figure style="--ar: 0.8643"><img src="../assets/img/mir-header-885.webp" srcset="../assets/img/mir-header-600.webp 600w, ../assets/img/mir-header-885.webp 885w" sizes="(max-width: 760px) 50vw, 28vw" width="885" height="1024" alt="The internal service connector next to the clock battery" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-duo grid">
+            <div class="mir-beat-text"><h3>Root from memory</h3><p>The first time, I booted my own recovery straight into RAM over USB. That gave me full access without writing anything to storage. Only when that worked did I install Magisk for good, keeping the kernel’s size and checks intact, and left ADB access to my own keys only.</p></div>
+            <div class="mir-beat-media"><div class="mir-row mir-row--solo" style="--tar: 0.5000; --cap: 520px"><div class="jrow"><figure style="--ar: 0.5000"><img src="../assets/img/mir-recovery-512.webp" srcset="../assets/img/mir-recovery-400.webp 400w, ../assets/img/mir-recovery-512.webp 512w" sizes="(max-width: 760px) 50vw, 100vw" width="512" height="1024" alt="The stock recovery screen on the mirror, first contact" loading="lazy" decoding="async"></figure></div></div></div>
+            <div class="mir-beat-text"><h3>The locked camera</h3><p>FITURE refused every camera app except its own. Disassembling the camera service I found the rule that did it, and the fix ended up being one reversible line, with no binary patched.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ch-first" class="chapter mir-chapter" aria-labelledby="ch-first-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">02</span><h2 id="ch-first-t" class="rise chapter-title"><span class="sr-only">02. </span>First iterations</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">With the mirror open, the idea was that it felt like mine from the moment it turns on. The boot logo came first, and everything else came from it.</p>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>A logo that boots with the mirror</h3><p>I replaced FITURE’s splash with a seven-glyph mark. The boot and shutdown animations draw the logo as a line, with the halation of 35 mm film, that red and amber glow film gets around bright lights. That logo and that halation became the design reference for everything after.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.6958; --cap: 520px"><div class="jrow"><figure style="--ar: 1.6958"><img src="../assets/img/mir-halation-814.webp" srcset="../assets/img/mir-halation-600.webp 600w, ../assets/img/mir-halation-814.webp 814w" sizes="(max-width: 760px) 50vw, 100vw" width="814" height="480" alt="Frames of the boot animation: the logo draws itself with a red and amber glow" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat grid mir-beat--flip">
+            <div class="mir-beat-text"><h3>MirrorOS v1</h3><p>MirrorOS is a native Android service with a full-screen web layer, controlled from a page the mirror itself serves to the phone. The first version brought six clock typefaces, live weather with alerts, a double clap to wake it and a pointer you move from the phone. It worked, but the remote was still a panel full of options.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.0023; --cap: 520px"><div class="jrow jrow--posts"><figure style="--ar: 0.5629"><img src="../assets/img/mir-clock-dec01-640.webp" srcset="../assets/img/mir-clock-dec01-360.webp 360w, ../assets/img/mir-clock-dec01-640.webp 640w" sizes="(max-width: 760px) 50vw, 56vw" width="640" height="1137" alt="The first MirrorOS clock: the time in white on black" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4395"><img src="../assets/img/mir-first-remote-450.webp" srcset="../assets/img/mir-first-remote-360.webp 360w, ../assets/img/mir-first-remote-450.webp 450w" sizes="(max-width: 760px) 50vw, 44vw" width="450" height="1024" alt="The first phone remote: lists of settings, buttons and sliders in one column" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ch-features" class="chapter mir-chapter" aria-labelledby="ch-features-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">03</span><h2 id="ch-features-t" class="rise chapter-title"><span class="sr-only">03. </span>Building the features</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">Every feature came from one question: what do I want to see in a mirror when I walk past it. A clock, a light for your face, the weather when it’s actually happening, and nothing that has to leave the house.</p>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>Colour through the glass</h3><p>Two-way glass makes everything cold and green. I shot eight RAW photos of a colour chart through the glass and worked out a correction the GPU applies to the whole system. The weather moved to a native OpenGL ES engine, with rain that refracts, a dawn and embers at 60 frames per second.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.6872; --cap: 520px"><div class="jrow jrow--posts jrow--tall3"><figure style="--ar: 0.5624"><img src="../assets/img/mir-calibration-640.webp" srcset="../assets/img/mir-calibration-360.webp 360w, ../assets/img/mir-calibration-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1138" alt="Colour calibration chart: greys and colour patches on black" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5624"><img src="../assets/img/mir-rain-640.webp" srcset="../assets/img/mir-rain-360.webp 360w, ../assets/img/mir-rain-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1138" alt="Rain on the glass with the clock on top" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5624"><img src="../assets/img/mir-ember-640.webp" srcset="../assets/img/mir-ember-360.webp 360w, ../assets/img/mir-ember-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1138" alt="Embers rising behind the clock" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>Spellcast, a ring of light that draws itself</h3><p>It’s the mirror’s signature: a ring light for your face made of glyphs that draw themselves stroke by stroke, inside a frame of runes along the edge of the screen. It went through more versions than anything else. Canvas2D couldn’t hold 60 frames per second with the glow, so I rewrote it in WebGL2, and when I saw the mirror’s WebView was blocking WebGL I moved it to native C++, drawn under the web layer.</p></div></div>
+          <ol class="mir-strip" tabindex="0" aria-label="Spellcast, version by version">
+            <li><figure><img src="../assets/img/mir-first-spell-489.webp" srcset="../assets/img/mir-first-spell-360.webp 360w, ../assets/img/mir-first-spell-489.webp 489w" sizes="(max-width: 760px) 44vw, 200px" width="489" height="1024" alt="First Spellcast: a red ring of symbols at the corner of the screen" loading="lazy" decoding="async"></figure><h4>v1</h4><p>Astrological-style symbols on the first ring.</p></li>
+            <li><figure><img src="../assets/img/mir-ring-focus-640.webp" srcset="../assets/img/mir-ring-focus-360.webp 360w, ../assets/img/mir-ring-focus-640.webp 640w" sizes="(max-width: 760px) 44vw, 200px" width="640" height="1137" alt="Ring focus: a double ring of light glyphs in the centre, with runes along the edge" loading="lazy" decoding="async"></figure><h4>Ring focus</h4><p>A tighter ring and frame. This was the approved version.</p></li>
+            <li><figure><img src="../assets/img/mir-35mm-ring-640.webp" srcset="../assets/img/mir-35mm-ring-360.webp 360w, ../assets/img/mir-35mm-ring-640.webp 640w" sizes="(max-width: 760px) 44vw, 200px" width="640" height="1137" alt="Spellcast as a ring light: a warm, bright circle" loading="lazy" decoding="async"></figure><h4>35 mm</h4><p>The ring as a light for your face, with the glow of film.</p></li>
+            <li><figure><img src="../assets/img/mir-organic-640.webp" srcset="../assets/img/mir-organic-360.webp 360w, ../assets/img/mir-organic-640.webp 640w" sizes="(max-width: 760px) 44vw, 200px" width="640" height="1137" alt="Organic: a ring made of golden lines that bend without touching" loading="lazy" decoding="async"></figure><h4>Organic</h4><p>A labyrinth of lines that never touch, with no glyphs.</p></li>
+            <li><figure><img src="../assets/img/mir-dual-ring-640.webp" srcset="../assets/img/mir-dual-ring-360.webp 360w, ../assets/img/mir-dual-ring-640.webp 640w" sizes="(max-width: 760px) 44vw, 200px" width="640" height="1137" alt="Spellcast today: a double ring of amber glyphs" loading="lazy" decoding="async"></figure><h4>Dual</h4><p>Today’s double ring, on the native engine.</p></li>
+            <li><figure><img src="../assets/img/mir-single-ring-640.webp" srcset="../assets/img/mir-single-ring-360.webp 360w, ../assets/img/mir-single-ring-640.webp 640w" sizes="(max-width: 760px) 44vw, 200px" width="640" height="1137" alt="Spellcast today: a thin single ring" loading="lazy" decoding="async"></figure><h4>Single</h4><p>The single ring, for when you only want light.</p></li>
+          </ol>
+          <div class="mir-beat grid mir-beat--flip">
+            <div class="mir-beat-text"><h3>Switching rings</h3><p>Going from the double ring to the single one was a hard cut. I tried a pen that erases one seal and draws the other, and three ways of running both at once, and none of them felt right. What stuck was Scatter: the old seal’s pieces disappear one by one in random order and the new one writes itself in the same way, in about 1.6 seconds. Later I took it to every style change, and each circle starts drawing from a different angle, because when they all started at the top you could see the trick.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 0.9238; --cap: 520px"><div class="jrow"><figure style="--ar: 0.9238"><img src="../assets/img/mir-scatter-800.webp" srcset="../assets/img/mir-scatter-600.webp 600w, ../assets/img/mir-scatter-800.webp 800w" sizes="(max-width: 760px) 50vw, 100vw" width="800" height="866" alt="Frame by frame of the ring switch: the glyphs go out at random and the new seal appears" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>Ring Light, from a gradient to a lamp</h3><p>The ring light for your face was a soft gradient. It has fewer pieces than Spellcast, so there was room to make it realistic: I compared several directions on one page and picked the bi-colour one, with warm and cool LEDs alternating like in real ring lights. You can set how much the LEDs show, the glare, the halation and the chromatic aberration. It also has Influence, a slider just for fun that sends hearts and emoji up the screen like an Instagram live. With random timing it looked fake, so the reactions have quiet moments and busy ones.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.6887; --cap: 520px"><div class="jrow jrow--posts jrow--tall3"><figure style="--ar: 0.5629"><img src="../assets/img/mir-ring-before-640.webp" srcset="../assets/img/mir-ring-before-360.webp 360w, ../assets/img/mir-ring-before-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1137" alt="Before: the ring light as a soft gradient" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-ring-light-640.webp" srcset="../assets/img/mir-ring-light-360.webp 360w, ../assets/img/mir-ring-light-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1137" alt="Now: Ring Light with the LEDs showing behind the diffuser" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-influence-640.webp" srcset="../assets/img/mir-influence-360.webp 360w, ../assets/img/mir-influence-640.webp 640w" sizes="(max-width: 760px) 50vw, 33vw" width="640" height="1137" alt="Influence: hearts and emoji rising along the edge of the mirror" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-halves">
+            <div class="mir-half"><div class="mir-beat-text"><h3>A mirror that sees on its own chip</h3><p>Everything runs on the mirror and nothing leaves the room. Pose, silhouette and hands are worked out on the chip’s NPU, and the screen turns on when someone walks up. A switch on the remote disconnects the camera and the microphones from USB, so the system sees no camera at all until they are connected again.</p></div><div class="mir-beat-media"><div class="mir-row mir-row--solo" style="--tar: 0.5629; --cap: 520px"><div class="jrow"><figure style="--ar: 0.5629"><img src="../assets/img/mir-vision-lab-640.webp" srcset="../assets/img/mir-vision-lab-360.webp 360w, ../assets/img/mir-vision-lab-640.webp 640w" sizes="(max-width: 760px) 50vw, 100vw" width="640" height="1137" alt="Vision Lab: the test page for the vision models on the mirror" loading="lazy" decoding="async"></figure></div></div></div></div>
+            <div class="mir-half"><div class="mir-beat-text"><h3>Talking to it in two languages</h3><p>“Hey Rocco” opens a short listening window, and what you say next is transcribed on the mirror itself, in English, in Spanish or mixed: “apaga la cámara” and “turn off la cámara” do the same thing. If you ask what time it is, the clock shows up for three seconds over any screen. “Focus” takes the light to its brightest point and “make it rain” starts the rain. Privacy mode can be turned on by voice, but only the remote or the power button can turn it off.</p></div><div class="mir-beat-media"><div class="mir-row mir-row--solo" style="--tar: 0.4620; --cap: 520px"><div class="jrow"><figure style="--ar: 0.4620"><img src="../assets/img/mir-voice-560.webp" srcset="../assets/img/mir-voice-300.webp 300w, ../assets/img/mir-voice-560.webp 560w" sizes="(max-width: 760px) 50vw, 100vw" width="560" height="1212" alt="Voice commands on the remote: a switch, a field to try sentences and what the mirror heard" loading="lazy" decoding="async"></figure></div></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ch-sky" class="chapter mir-chapter" aria-labelledby="ch-sky-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">04</span><h2 id="ch-sky-t" class="rise chapter-title"><span class="sr-only">04. </span>Weather and sky</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">The ambient scenes are windows, and the idea is that they look like a real window and not like a screen saver.</p>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>The city across the street</h3><p>At night, the rain has two rows of buildings behind the glass with their windows lit, and a drop that passes in front of a light picks it up and shines. The sky is built in layers from real cloud, visibility and wind data, so the clouds move the way the wind blows outside. In storms, about half of the nearby lightning strikes reach the ground behind the buildings.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.1278; --cap: 520px"><div class="jrow jrow--posts"><figure style="--ar: 0.5639"><img src="../assets/img/mir-rain-city-640.webp" srcset="../assets/img/mir-rain-city-360.webp 360w, ../assets/img/mir-rain-city-640.webp 640w" sizes="(max-width: 760px) 50vw, 50vw" width="640" height="1135" alt="Rain at night: the city lights out of focus behind wet glass" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5639"><img src="../assets/img/mir-mist-640.webp" srcset="../assets/img/mir-mist-360.webp 360w, ../assets/img/mir-mist-640.webp 640w" sizes="(max-width: 760px) 50vw, 50vw" width="640" height="1135" alt="Mist: layers of grey hills under a closed sky" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat grid mir-beat--flip">
+            <div class="mir-beat-text"><h3>Live only shows what’s real</h3><p>The Live scene follows the sky outside and never makes anything up. A card on the remote shows tonight’s moon, with its phase and the times it rises and sets. To see something different there are the other scenes, where you can simulate the moon, the weather and the wind, and the simulation turns itself off after 30 minutes.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.4880; --cap: 520px"><div class="jrow jrow--posts jrow--tall3"><figure style="--ar: 0.5639"><img src="../assets/img/mir-live-sunrise-640.webp" srcset="../assets/img/mir-live-sunrise-360.webp 360w, ../assets/img/mir-live-sunrise-640.webp 640w" sizes="(max-width: 760px) 50vw, 38vw" width="640" height="1135" alt="The Live scene at sunrise, with orange clouds and the sun near the horizon" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4620"><img src="../assets/img/mir-tonight-560.webp" srcset="../assets/img/mir-tonight-300.webp 300w, ../assets/img/mir-tonight-560.webp 560w" sizes="(max-width: 760px) 50vw, 31vw" width="560" height="1212" alt="Tonight’s card on the remote: waxing crescent, 25% lit" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4620"><img src="../assets/img/mir-simulate-560.webp" srcset="../assets/img/mir-simulate-300.webp 300w, ../assets/img/mir-simulate-560.webp 560w" sizes="(max-width: 760px) 50vw, 31vw" width="560" height="1212" alt="The card to simulate moon, weather and wind in the other scenes" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>The real moon</h3><p>The mirror’s first moon was a white dot with a lot of halo, and in the rain the fogged glass swallowed it. I rebuilt it with NASA’s maps, the colour of the surface and the height of the terrain, so the craters catch the light along the edge between day and night. It sits where it is in the sky, in its current phase and with the colour the air gives it, and the clouds and drops pass in front of it. Rain runs at 60 frames per second with the moon on, although sometimes the app starts at 45 and I’m still looking for that cause.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 3.5000; --cap: 520px"><div class="jrow"><figure style="--ar: 2.0000"><img src="../assets/img/mir-moon-maps-512.webp" srcset="../assets/img/mir-moon-maps-512.webp 512w" sizes="(max-width: 760px) 50vw, 57vw" width="512" height="256" alt="The two NASA maps: the colour of the moon and the height of its terrain" loading="lazy" decoding="async"></figure><figure style="--ar: 1.5000"><img src="../assets/img/mir-moon-scenes-1200.webp" srcset="../assets/img/mir-moon-scenes-600.webp 600w, ../assets/img/mir-moon-scenes-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 43vw" width="1200" height="800" alt="The moon on the mirror in dawn, rain, storm and mist, from a thin crescent to past full" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>Rain you can hear</h3><p>The synthesised rain sounded like a video game. I put together a page to listen to each clip and flag what was wrong, and out went very high drips, a helicopter, church bells, a horse and even a meow that had been filed as street noise. The version that stayed uses only real recordings at three distances: rain on the window, the city through the glass and the storm far away.</p></div></div>
+        </div>
+      </section>
+
+      <section id="ch-interface" class="chapter mir-chapter" aria-labelledby="ch-interface-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">05</span><h2 id="ch-interface-t" class="rise chapter-title"><span class="sr-only">05. </span>Improving the interface</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">The phone remote started as an engineering panel: every feature was a control, there were status dots everywhere, and it got to 177 controls across five tabs. It was useful for me, but it wasn’t something anyone else would want to use.</p>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>From panel to system</h3><p>I wrote one design system for the remote and for what the mirror shows on screen, Halation Glyph. Its icons are built only from the four shapes in the boot logo: the arch, the quarter arc, the dot and the bar. One stroke weight, black glass and one warm accent that means on, with AA contrast and targets of at least 44 points.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.3861; --cap: 520px"><div class="jrow jrow--posts jrow--tall3"><figure style="--ar: 0.4620"><img src="../assets/img/mir-remote-dec01-560.webp" srcset="../assets/img/mir-remote-dec01-300.webp 300w, ../assets/img/mir-remote-dec01-560.webp 560w" sizes="(max-width: 760px) 50vw, 33vw" width="560" height="1212" alt="The remote in its first version, Bare Glass: lists of clocks and a light slider" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4620"><img src="../assets/img/mir-remote-dec02-560.webp" srcset="../assets/img/mir-remote-dec02-300.webp 300w, ../assets/img/mir-remote-dec02-560.webp 560w" sizes="(max-width: 760px) 50vw, 33vw" width="560" height="1212" alt="The remote in the Ring focus version: tidier, still with a lot of options" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4620"><img src="../assets/img/mir-remote-clock-560.webp" srcset="../assets/img/mir-remote-clock-300.webp 300w, ../assets/img/mir-remote-clock-560.webp 560w" sizes="(max-width: 760px) 50vw, 33vw" width="560" height="1212" alt="The remote with Halation Glyph: the Clock tab with a preview of the mirror" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>Two layouts, two rounds</h3><p>I built two information architectures as prototypes you can tap through, gave them a round of feedback and picked the second one: Clock, Light, Ambient and Control. Camera and microphone became circles with three states, on, off and unplugged. A tap switches the state and a one-second hold unplugs it. The hold ring shows up after 400 ms, so a quick tap never flashes it.</p></div></div>
+          <div class="mir-beat grid mir-beat--flip">
+            <div class="mir-beat-text"><h3>Fifteen versions of the light</h3><p>The light tab was a small pad where you dragged a dot, and it did something different for each light. I ranked the controls by how often I use them, height first, then Spell → Ring, size, frame and colour, and drew fifteen versions before building one. What stayed is four circles that fill up to their value: a tap moves one step, and holding for 0.4 seconds opens a slider right under your finger.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 2.3105; --cap: 520px"><div class="jrow jrow--posts jrow--five"><figure style="--ar: 0.4621"><img src="../assets/img/mir-draft-p1-390.webp" srcset="../assets/img/mir-draft-p1-300.webp 300w, ../assets/img/mir-draft-p1-390.webp 390w" sizes="(max-width: 760px) 50vw, 20vw" width="390" height="844" alt="Version P1: four big sliders" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4622"><img src="../assets/img/mir-draft-p6-348.webp" srcset="../assets/img/mir-draft-p6-300.webp 300w, ../assets/img/mir-draft-p6-348.webp 348w" sizes="(max-width: 760px) 50vw, 20vw" width="348" height="753" alt="Version P6: four circles that fill up" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4622"><img src="../assets/img/mir-draft-p10-348.webp" srcset="../assets/img/mir-draft-p10-300.webp 300w, ../assets/img/mir-draft-p10-348.webp 348w" sizes="(max-width: 760px) 50vw, 20vw" width="348" height="753" alt="Version P10: pulling height past the top joins it into Follow me" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4621"><img src="../assets/img/mir-draft-s1-390.webp" srcset="../assets/img/mir-draft-s1-300.webp 300w, ../assets/img/mir-draft-s1-390.webp 390w" sizes="(max-width: 760px) 50vw, 20vw" width="390" height="844" alt="Version S1: a strip of seals to pick the ring style" loading="lazy" decoding="async"></figure><figure style="--ar: 0.4620"><img src="../assets/img/mir-light-circles-560.webp" srcset="../assets/img/mir-light-circles-300.webp 300w, ../assets/img/mir-light-circles-560.webp 560w" sizes="(max-width: 760px) 50vw, 20vw" width="560" height="1212" alt="The Light tab as built: four circles, colours and ring styles" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>One way in</h3><p>To protect the remote I built a key, a passphrase and a link to copy. For one household that was more complication than security, so there is now a single way in: a six-digit code the mirror shows on screen. The remote also gets every change the moment it happens, so two phones always see the same thing.</p></div></div>
+          <div class="mir-beat grid">
+            <div class="mir-beat-text"><h3>Proposals that went back</h3><p>I asked for options on two questions: how to show information inside the sky scenes, and what the remote should look like next. Three were built and merged, and when I saw them running they didn’t convince me, so I took them back. The same happened with a stronger glow for Spellcast that looked busier. One good idea stayed from that test: Follow me, the light that tracks your face, got its own button above the height.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.2884; --cap: 520px"><div class="jrow jrow--posts"><figure style="--ar: 0.5532"><img src="../assets/img/mir-proposal-sky-780.webp" srcset="../assets/img/mir-proposal-sky-390.webp 390w, ../assets/img/mir-proposal-sky-780.webp 780w" sizes="(max-width: 760px) 50vw, 43vw" width="780" height="1410" alt="Three ways to put sky information inside the scene" loading="lazy" decoding="async"></figure><figure style="--ar: 0.7352"><img src="../assets/img/mir-proposal-remote-947.webp" srcset="../assets/img/mir-proposal-remote-470.webp 470w, ../assets/img/mir-proposal-remote-947.webp 947w" sizes="(max-width: 760px) 50vw, 57vw" width="947" height="1288" alt="Two proposals for the remote: a more compact one and one that starts from the mirror" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+          <div class="mir-beat grid mir-beat--flip">
+            <div class="mir-beat-text"><h3>What came out</h3><p>Hand gestures came out until they can be rebuilt on the AI models, and so did the music dock and the Spotify button, because the mirror isn’t a music player. With the screen off, the remote greys out only what needs the display, and a tap on something grey pulses the power button so it’s clear what is missing. The header logo draws itself and then fills in when the screen turns on, chosen from six animated proposals.</p></div>
+            <div class="mir-beat-media"><div class="mir-row" style="--tar: 1.3186; --cap: 520px"><div class="jrow jrow--posts"><figure style="--ar: 0.4620"><img src="../assets/img/mir-screen-off-560.webp" srcset="../assets/img/mir-screen-off-300.webp 300w, ../assets/img/mir-screen-off-560.webp 560w" sizes="(max-width: 760px) 50vw, 35vw" width="560" height="1212" alt="The remote with the screen off: what needs the display is greyed out" loading="lazy" decoding="async"></figure><figure style="--ar: 0.8565"><img src="../assets/img/mir-logo-transition-800.webp" srcset="../assets/img/mir-logo-transition-600.webp 600w, ../assets/img/mir-logo-transition-800.webp 800w" sizes="(max-width: 760px) 50vw, 65vw" width="800" height="934" alt="Logo transition proposals: trace, draw then fill, and liquid fill" loading="lazy" decoding="async"></figure></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ch-testing" class="chapter mir-chapter" aria-labelledby="ch-testing-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">06</span><h2 id="ch-testing-t" class="rise chapter-title"><span class="sr-only">06. </span>Testing on the real mirror</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">I made almost every design decision by looking at two screens side by side, and the numbers on the board come from the mirror.</p>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>Two versions side by side</h3><p>Every Spellcast and Organic change has a saved copy and a page to compare them with the same controls. That’s how I saw, for example, that the faster engine had made the glyphs small and thick, and I rebuilt them to the proportions of the 35 mm version. That’s also where the edge got solved: when the ring gets close to the side of the screen, its glyphs pull back and glow in the gap they open, instead of running through the frame. And when dragging the ring felt slow and then overshot, I swapped the bounce for a motion that slows down as it arrives.</p></div></div>
+          <div class="mir-wide"><figure><img src="../assets/img/mir-compare-35mm-1440.webp" srcset="../assets/img/mir-compare-35mm-800.webp 800w, ../assets/img/mir-compare-35mm-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 1320px" width="1440" height="1000" alt="Compare page: the saved 35 mm version and the new engine side by side, with the same controls" loading="lazy" decoding="async"></figure><figure><img src="../assets/img/mir-compare-edge-1440.webp" srcset="../assets/img/mir-compare-edge-800.webp 800w, ../assets/img/mir-compare-edge-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 1320px" width="1440" height="1000" alt="Before and after the edge: the ring runs through the frame, then its glyphs pull back and glow" loading="lazy" decoding="async"></figure></div>
+          <div class="mir-stats-wrap"><h3 class="mir-stats-title">Measured on the mirror</h3><dl class="mir-stats">
+            <div><dt>Spellcast with the AI running</dt><dd class="mir-before"><span class="sr-only">Before: </span>~45 of 240 frames late</dd><dd class="mir-after"><span class="sr-only">Now: </span>0 late, 60 fps</dd></div>
+            <div><dt>Pose error</dt><dd class="mir-before"><span class="sr-only">Before: </span>5.4 px</dd><dd class="mir-after"><span class="sr-only">Now: </span>3.3 px median</dd></div>
+            <div><dt>Camera</dt><dd class="mir-before"><span class="sr-only">Before: </span>76% of a core</dd><dd class="mir-after"><span class="sr-only">Now: </span>34%</dd></div>
+            <div><dt>“Hey Rocco” live</dt><dd class="mir-before"><span class="sr-only">Before: </span>4 of 10</dd><dd class="mir-after"><span class="sr-only">Now: </span>10 of 10</dd></div>
+            <div><dt>Silhouette on the NPU</dt><dd class="mir-before"><span class="sr-only">Before: </span>40 ms</dd><dd class="mir-after"><span class="sr-only">Now: </span>22 ms, and more accurate</dd></div>
+            <div><dt>Flicker in body detection</dt><dd class="mir-before"><span class="sr-only">Before: </span>187 flips in 12 s</dd><dd class="mir-after"><span class="sr-only">Now: </span>7</dd></div>
+            <div><dt>Ring Light while it moves</dt><dd class="mir-before"><span class="sr-only">Before: </span>31 ms per frame</dd><dd class="mir-after"><span class="sr-only">Now: </span>10 ms, 58 fps</dd></div>
+            <div><dt>Rain sound</dt><dd class="mir-before"><span class="sr-only">Before: </span>12.8% of a core</dd><dd class="mir-after"><span class="sr-only">Now: </span>9%</dd></div>
+            <div><dt>Storm sound</dt><dd class="mir-before"><span class="sr-only">Before: </span>19.8% of a core</dd><dd class="mir-after"><span class="sr-only">Now: </span>9.2%</dd></div>
+          </dl></div>
+          <div class="mir-beat mir-beat--text grid"><div class="mir-beat-text"><h3>Testing with a real voice</h3><p>With my voice and 50 commands, recognition got 45 right, ran no wrong action and answered in 0.57 seconds. The tests also showed what was failing: the echo of the listening chime was heard as speech and cut “dimmer” down to “imr”. Now the detector waits half a second before it accepts speech, and the remote shows what the mirror heard so you can teach it how you say things.</p></div></div>
+        </div>
+      </section>
+
+      <section id="ch-today" class="chapter mir-chapter is-night tone-night" aria-labelledby="ch-today-t">
+        <div class="wrap">
+          <header class="chapter-head">
+          <div class="sky"><span class="rise chapter-no" aria-hidden="true">07</span><h2 id="ch-today-t" class="rise chapter-title"><span class="sr-only">07. </span>The mirror today</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text mir-lede">Today it’s a mirror before it’s a screen: it shows the clock, a light or the weather when you ask for them, and every screen is made to look right on black glass.</p>
+          <div class="mir-gallery"><div class="mir-row" style="--tar: 2.2515; --cap: 640px"><div class="jrow jrow--posts"><figure style="--ar: 0.5629"><img src="../assets/img/mir-clock-editorial-640.webp" srcset="../assets/img/mir-clock-editorial-360.webp 360w, ../assets/img/mir-clock-editorial-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Editorial clock" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-clock-monolith-640.webp" srcset="../assets/img/mir-clock-monolith-360.webp 360w, ../assets/img/mir-clock-monolith-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Monolith clock" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-clock-didone-640.webp" srcset="../assets/img/mir-clock-didone-360.webp 360w, ../assets/img/mir-clock-didone-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Didone clock" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-clock-nerv-640.webp" srcset="../assets/img/mir-clock-nerv-360.webp 360w, ../assets/img/mir-clock-nerv-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="NERV clock, in orange with data in columns" loading="lazy" decoding="async"></figure></div></div><div class="mir-row" style="--tar: 2.2535; --cap: 640px"><div class="jrow jrow--posts"><figure style="--ar: 0.5629"><img src="../assets/img/mir-ring-light-640.webp" srcset="../assets/img/mir-ring-light-360.webp 360w, ../assets/img/mir-ring-light-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Ring Light" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5639"><img src="../assets/img/mir-dawn-sky-640.webp" srcset="../assets/img/mir-dawn-sky-360.webp 360w, ../assets/img/mir-dawn-sky-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1135" alt="Dawn" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5639"><img src="../assets/img/mir-rain-city-640.webp" srcset="../assets/img/mir-rain-city-360.webp 360w, ../assets/img/mir-rain-city-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1135" alt="Rain at night" loading="lazy" decoding="async"></figure><figure style="--ar: 0.5629"><img src="../assets/img/mir-dual-ring-640.webp" srcset="../assets/img/mir-dual-ring-360.webp 360w, ../assets/img/mir-dual-ring-640.webp 640w" sizes="(max-width: 760px) 50vw, 25vw" width="640" height="1137" alt="Spellcast" loading="lazy" decoding="async"></figure></div></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="case-section case-section--last" aria-labelledby="mir-ref">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="mir-ref" class="rise chapter-title">Reflection</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <div class="chapter-body grid">
+            <p class="reflect-lede">I defined what the mirror had to be, designed its screens, the remote and the visual system, and decided what stayed and what came out by looking at each version running. What I take away most is that always having a copy to go back to let me try ideas I wouldn’t have tried otherwise.</p>
+            <ul class="reflect-list">
+              <li><h3>Back up before you get curious</h3><p>Rooting from memory meant every risky experiment had a way back.</p></li>
+              <li><h3>Check what you take for granted</h3><p>Two things I believed were wrong: the camera was USB, not on the board, and WebGL was blocked by a setting, not the hardware. Checking them changed the architecture.</p></li>
+              <li><h3>Keep the old version running</h3><p>Having the old and the new version side by side let me decide by looking at both, without relying on memory.</p></li>
+              <li><h3>Take back what doesn’t work</h3><p>Gestures, the music dock and three proposals that were already merged came out because they made the mirror worse. The proposals are kept under a tag in the code, in case one is useful again.</p></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+    <section class="other-work is-night" aria-labelledby="other-title">
+      <div class="wrap">
+        <div class="titled">
+          <div class="sky"><h2 id="other-title" class="rise display-2" style="padding-bottom:.16em">Other work</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </div>
+        <ul class="grid projects">
+          <li class="project ">
+            <a class="project-link" href="../radio-a-domicilio/index.html">
+              <div class="project-media" data-lottie="https://framerusercontent.com/assets/LzoOJsiAnZTMUyRsHiyCzTp4XY.json"><img class="poster" src="../assets/img/rad-brand-960.webp" srcset="../assets/img/rad-brand-480.webp 480w, ../assets/img/rad-brand-960.webp 960w, ../assets/img/rad-brand-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="933" alt="" loading="lazy" decoding="async"><span class="card-go"><span class="go go--sun" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></span></div>
+              <div class="project-meta">
+                <h3 class="project-title">Radio a Domicilio</h3>
+                <p class="project-role">Brand, web and campaigns · 2023–2024</p>
+              </div>
+            </a>
+          </li>
+          <li class="project ">
+            <a class="project-link" href="../invest-in-bogota/index.html">
+              <div class="project-media" data-lottie="https://framerusercontent.com/assets/xMkFo0SEeC5T5e9mvolD6PBvXW8.json"><img class="poster" src="../assets/img/iib-social-grid-960.webp" srcset="../assets/img/iib-social-grid-480.webp 480w, ../assets/img/iib-social-grid-960.webp 960w, ../assets/img/iib-social-grid-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="940" alt="" loading="lazy" decoding="async"><span class="card-go"><span class="go go--sun" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></span></div>
+              <div class="project-meta">
+                <h3 class="project-title">Invest in Bogotá</h3>
+                <p class="project-role">Campaigns, presentations and web · 2025</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact is-night">
+    <div class="wrap">
+      <div class="sky"><h2 class="rise contact-title">Let’s make magic!</h2></div>
+      <span class="horizon" aria-hidden="true"></span>
+      <p class="contact-sub">Working together to achieve greatness</p>
+      <!-- PROPUESTA DE TEXTO: a-v3: zona horaria, idiomas y disponibilidad (sin la ciudad, 2026-11-26; confirmar la disponibilidad) -->
+      <p class="contact-facts">GMT−5 · English and Spanish · Open to full-time roles and freelance projects</p>
+      <div class="email-row">
+          <span class="email-address">nicolasbarbosa.us@gmail.com</span>
+          <button class="btn copy-btn" type="button" data-copy="nicolasbarbosa.us@gmail.com" aria-label="Copy email address">
+            <span class="when-idle"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-copy"/></svg> Copy</span>
+            <span class="when-done"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Copied</span>
+          </button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      <div class="contact-actions">
+        <div class="cta-group">
+          <a class="btn btn--sun btn--lg" href="mailto:nicolasbarbosa.us@gmail.com">Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+          <a class="btn btn--line btn--lg" href="../../../assets/cv/NMB%202025%20CV%20EN%20v3.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span> <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/nicolasmb" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://www.behance.net/NicolasMB" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-bar">
+        <p>Created with passion, love, and design <span class="heart">♥</span></p>
+        <div class="footer-end">
+          <a class="lang-switch" href="../es/mirror-os/index.html" hreflang="es" lang="es" data-lang-switch>Español</a>
+          <a href="https://www.be.net/nicolasmb">© 2026 Nicolás Mogollón Barbosa</a>
+        </div>
+      </div>
+    </div>
+    <div class="end-mark" aria-hidden="true" data-reveal><svg class="end-logo" viewBox="0 0 119.912 22" focusable="false"><path style="--i: 0" d="M18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z"/><path style="--i: 1" d="M24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z"/><path style="--i: 2" d="M35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z"/><path style="--i: 3" d="M70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z"/><path style="--i: 4" d="M81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z"/><path style="--i: 5" d="M98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z"/><path style="--i: 6" d="M106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z"/></svg></div>
+  </footer>
+  <div class="vt-horizon" aria-hidden="true"></div>
+</body>
+</html>

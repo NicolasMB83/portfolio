@@ -1,4 +1,4 @@
-# Netlify headers. Assets never change under the same URL: site.css and site.js carry ?v=<hash>;
+# Netlify headers. Assets never change under the same URL: the .css and .js files carry ?v=<hash>;
 # an image or font that changes must get a new file name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
