@@ -54,6 +54,7 @@
     // 2 · the field shrinks to the post; the other two slide out from behind it, like the sheets in the design
     const f = io(seg(t, 138, 184)), pw = P * sc, cxp = W / 2 + X, cyp = H / 2 + Y;
     const l = mix(0, cxp - pw / 2, f), r = mix(0, W - cxp - pw / 2, f), tp = mix(0, cyp - pw / 2, f), b = mix(0, H - cyp - pw / 2, f);
+    cx.style.backgroundColor = f ? "" : "var(--or)";   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
     field.style.clipPath = `inset(${tp}px ${r}px ${b}px ${l}px)`;
     const peek = back(seg(t, 104, 124)), sprd = io(seg(t, 156, 206));
     posts.forEach((p, i) => {

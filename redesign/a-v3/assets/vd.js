@@ -69,6 +69,7 @@
     const k = ease(seg(t, 0, 44)), s = Math.exp(mix(Math.log(fin.a.s), Math.log(fin.b.s), k)), q = between(fin.a, fin.b, k, s, (s - fin.a.s) / (fin.b.s - fin.a.s)), w = ease(seg(t, 34, 52));
     lay(street, F.sign, q); lay(logo, F.logo, q); pink.style.opacity = 1 - seg(k, .02, .24);
     const l = ease(seg(k, .02, .5)); Object.entries(INK).forEach(([n, [a, b]]) => en.style.setProperty(n, `rgb(${a.map((v, i) => Math.round(mix(v, b[i], l))).join()})`));
+    en.style.backgroundColor = `rgb(${[[236, 13], [223, 18], [238, 22]].map(([a, b]) => Math.round(mix(a, b, seg(k, .02, .24)))).join()})`;   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
     shade.style.opacity = ease(seg(t, 22, 42)); say.style.opacity = w; say.style.transform = `translateY(${(1 - w) * 28}px)`;
   };
   const loop = () => {

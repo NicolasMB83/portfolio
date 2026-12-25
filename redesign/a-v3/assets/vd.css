@@ -1,4 +1,5 @@
 /* Vende Digital: in through the phone, out to the street. Only this case loads this file. */
+.page-chapters:not(.is-past-opening) { background: #0d1216; }   /* behind the iPhone's clock */
 .vp { --dk: #0d1216; --pink: #ecdfee; position: relative; background: var(--dk); color: #fff; }
 .vp-pin { position: relative; }
 .vp img { max-width: none; }

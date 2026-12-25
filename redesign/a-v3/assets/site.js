@@ -20,6 +20,15 @@
     new IntersectionObserver(([entry]) => header.toggleAttribute("data-scrolled", !entry.isIntersecting)).observe(sentinel);
   }
 
+  /* Case pages: the body leaves the opening's colour once the opening is gone (Safari shows it behind the clock; see site.css) */
+  const opening = document.querySelector(".page-chapters main > :first-child");
+  if (opening && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => document.body.classList.toggle("is-past-opening", !entry.isIntersecting), { rootMargin: "0px 0px -99% 0px" }).observe(opening);
+    // the same while a closing scene is on screen
+    const closing = document.querySelector('.page-chapters main > [class*="--end"]');
+    if (closing) new IntersectionObserver(([entry]) => { document.body.style.backgroundColor = entry.isIntersecting ? getComputedStyle(closing).backgroundColor : ""; }, { rootMargin: "0px 0px 25% 0px" }).observe(closing);
+  }
+
   /* Mobile menu: native popover; sync aria-expanded and close on navigation */
   const menu = document.getElementById("menu");
 

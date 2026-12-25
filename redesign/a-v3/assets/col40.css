@@ -1,4 +1,5 @@
 /* Colombia 4.0 only: the opening (.cx--open) and the closing frame (.cx--end). Loaded by col40-2018/ (build.py, case_col); script in col40.js. */
+.page-chapters:not(.is-past-opening) { background: #ff6600; }   /* behind the iPhone's clock */
 .cx { --or: #ff6600; --pk: #ff6eff; --yl: #fad628; --cy: #3db2c8; --bk: #080406; --bw: max(2px, calc(var(--P) * .004));
   --P: min(78svh, 46vw, 720px); position: relative; color: var(--on-night); background: var(--night); }
 .cx-pin { position: relative; }

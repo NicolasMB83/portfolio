@@ -12,6 +12,7 @@
   const TIP = 21.772, END = 98.477, TALL = 29.138, MID = 65;   // the S in the logo's own units: tips, height, middle of its body
   const LAMP = { x: .169, y: .646 }, FLASH = .42;              // the display and the lightning, in the photo
   const BOX = 1153 / 2233;                                     // width of a box for its height
+  const tint = (a, b, k) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k))).join()})`;
   let W, H, M, u, sx, sy, B, fin;
 
   const measure = () => {
@@ -48,6 +49,7 @@
     bolt.style.transform = `translate3d(${(W + 34 * u) * f}px,${-H * .12 * f}px,0)`; bolt.style.visibility = f < 1 ? "visible" : "hidden";
     const z = B.z * mix(1.16, 1, k); board.style.transform = `translate(${W / 2 - (W / 2 - B.x) * z / B.z}px,${H / 2 - (H / 2 - B.y) * z / B.z}px) scale(${z})`;
     copy.style.transform = `translateY(${-t * H / 100}px)`; copy.style.opacity = 1 - seg(t, 2, 10);
+    op.style.backgroundColor = tint([1, 16, 97], [21, 25, 58], seg(t, 22, 42));   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
   };
   const drawEnd = (t) => {
     if (!fin) return;

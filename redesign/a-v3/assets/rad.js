@@ -58,6 +58,7 @@
     at(fill, a.x, a.y, mix(a.s, all, open * open)); at(mic, x, y, s);
     out.forEach((p, i) => { const q = 1.32 + i * .36 + seg(t, -70, 20) * (i + 1) * .3; p.setAttribute("transform", `translate(${a.x - CW / 2 * a.s * q} ${a.y - CH / 2 * a.s * (1 + (q - 1) * .55)}) scale(${a.s * q} ${a.s * (1 + (q - 1) * .55)})`); p.style.strokeWidth = a.s * 30; p.style.opacity = [.5, .32, .16][i] * seg(t, -70 + i * 10, -30 + i * 10) * (1 - seg(t, 0, 9)); });
     inn.forEach((p, i) => { const g = ease(seg(t, 12 + i * 7, 30 + i * 7)), q = mix(.86, 1, g) * (1 + i * .5), v = mix(.86, 1, g) * (1 + i * .25); p.setAttribute("transform", `translate(${x - CW / 2 * s * q} ${y - CH / 2 * s * v}) scale(${s * q} ${s * v})`); p.style.strokeWidth = s * (i ? 30 : 16); p.style.opacity = g * [1, .42, .26, .14][i]; });
+    en.style.backgroundColor = mix(a.s, all, open * open) >= all / 1.7 ? "var(--ye)" : "";   // Safari on the iPhone paints the strips behind the clock and the toolbar with the section's own colour
     say.style.opacity = k; say.style.transform = `translateY(${(1 - k) * 28}px)`;
   };
   const loop = () => {
