@@ -574,7 +574,7 @@ def work_tiles(t, home):
 
 
 from review import REVIEW, APPLIED
-from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_BANKS, DTR_LOREM_CLICHES, MIR, SCRIPTS, SCRIPT_KIND
+from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_PREVIEW, DTR_TITLES, DTR_BANKS, DTR_LOREM_CLICHES, MIR, SCRIPTS, SCRIPT_KIND
 
 
 def mark_review(html):
@@ -1469,6 +1469,21 @@ def products_section(lang, t, h):
     </section>'''
 
 
+# The app icon in vectors (traced from app_icon.png), and the A, B and C that take turns inside its arrows.
+DTR_ICON = json.loads((PARTS / 'dtr-icon.json').read_text())
+DTR_ARROWS = ''.join(f'<path class="ar {cls}" stroke-width="{a["w"]}" d="{a["arc"]}"/><path class="ar {cls}" stroke-width="{a["hw"]}" d="{a["head"]}"/>' for cls, a in (('y', DTR_ICON['y']), ('w', DTR_ICON['w'][0]), ('w', DTR_ICON['w'][1])))
+
+
+def dtr_letter(ch):
+    x0, y0, x1, y1 = DTR_ICON['Abox']
+    if ch == 'A':
+        gx0, gy0, gx1, gy1 = 0, .33, 36, 35.2
+        return f'<path class="l l--A" d="{DTR_ICON["A"]}" transform="translate({x0:.1f} {y0 - gy0 * (y1 - y0) / (gy1 - gy0):.1f}) scale({(x1 - x0) / 36:.4f} {(y1 - y0) / (gy1 - gy0):.4f})"/>'
+    bx0, by0, bx1, by1 = DTR_ICON[ch + 'box']
+    k = (y1 - y0) / (by1 - by0)
+    return f'<path class="l l--{ch}" d="{DTR_ICON[ch]}" transform="translate({(x0 + x1) / 2 - (bx0 + bx1) / 2 * k:.1f} {y1 + by0 * k:.1f}) scale({k:.4f} {-k:.4f})"/>'
+
+
 def dtr_demo(c):
     s = c['slide']
     modes = ''.join(f'''
@@ -1530,12 +1545,10 @@ def dtr_demo(c):
 DTR_FILE_SVG = '<svg viewBox="0 0 44 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 14V5a2 2 0 0 1 2-2h9M3 24v8M3 42v3a2 2 0 0 0 2 2h7M20 47h8M36 47h3a2 2 0 0 0 2-2v-6M41 31v-8M41 16 28 3h-6"/><path d="M28 3v11a2 2 0 0 0 2 2h11"/></svg>'
 
 
-def dtr_film(c):
-    """The app rebuilt in HTML at its real size (402 x 902) and filmed part by part: on scroll the camera
-    moves close to one part at a time and the rest falls into focus blur. Without JavaScript, or with
-    reduced motion, it is one still picture of the app with the five steps listed beside it."""
+def dtr_app():
+    """The app rebuilt in HTML at its real size (402 x 902)."""
     modes = ''.join(f'<span{" class=on" if k == "bacon" else ""}>{dtr_icon(icon)}</span>' for k, icon, *_ in DTR_MODES)
-    app = f'''<div class="film-app" aria-hidden="true">
+    return f'''<div class="film-app" aria-hidden="true">
               <div class="fl fl-body" data-l="body"></div>
               <div class="fl fl-bar" data-l="bar"><i></i><i></i><i></i>Deck Text Randomizer</div>
               <div class="fl fl-drop" data-l="drop"><b>LOADED</b><span>Northwind-Q3.pptx</span>{DTR_FILE_SVG}</div>
@@ -1545,6 +1558,13 @@ def dtr_film(c):
               <div class="fl fl-chart" data-l="chart">Randomize charts number (this will likely break your charts)<i></i></div>
               <div class="fl fl-run" data-l="run">BACONIZE</div>
             </div>'''
+
+
+def dtr_film(c):
+    """The app rebuilt in HTML at its real size (402 x 902) and filmed part by part: on scroll the camera
+    moves close to one part at a time and the rest falls into focus blur. Without JavaScript, or with
+    reduced motion, it is one still picture of the app with the five steps listed beside it."""
+    app = dtr_app()
     steps = ''.join(f'''
             <li data-shot="{n}"><b>{hd}</b><span>{tx}</span></li>''' for n, (hd, tx) in enumerate(c['film'][1:], 1))
     # Frame and steps side by side (owner, 27-nov): the steps are always readable; with JS each one becomes
@@ -1591,30 +1611,60 @@ def dtr_main(t, h):
     how = f'''<p class="statement-text">{c['how_lede']}</p>
           {dtr_demo(c)}
           {objectives_html(c['rules'])}'''
-    ship = f'''<p class="statement-text">{c['ship']}</p>
-          {objectives_html(c['ship_items'])}
-          <a class="btn btn--sun btn--lg dtr-buy" href="{DTR_URL}" target="_blank" rel="noopener">{c['buy']}<span class="sr-only"> {t['new_tab']}</span> {go()}</a>'''
     reflect = f'''<div class="chapter-body grid">
             <p class="reflect-lede">{c['reflect_lede']}</p>
             <ul class="reflect-list">''' + ''.join(f'''
               <li><h3>{hd}</h3><p>{tx}</p></li>''' for hd, tx in c['reflect']) + '''
             </ul>
           </div>'''
-    cover = f'<figure class="cover-shot">{pic("dtr-still", "(max-width: 760px) 100vw, 92vw", c["cover_alt"], eager=True)}</figure>'
-    shape = DTR_SHAPE
-    return case_cover(t, h, 'Deck Text Randomizer', shape, c['desc'], (c['year'], c['company'], c['role']), cover, stage='dtr') + \
+    # The page is a slide: dtr.js pulls the camera back while the app changes every word on it, and no box moves.
+    scene = json.dumps(dict(title=DTR_TITLES, app=[dict(k=k, title=title, blurb=blurb, btn=btn.upper(), preview=DTR_PREVIEW[k]) for k, _, title, blurb, btn in DTR_MODES if k in DTR_PREVIEW]), ensure_ascii=False)
+    opening = f'''
+    <section class="dk dk--open"><script type="application/json" data-dk>{scene}</script><div class="dk-pin">
+      <div class="dk-slide">
+        <svg class="dk-mark" viewBox="50 50 924 924" aria-hidden="true" focusable="false"><g class="dk-turn">{DTR_ARROWS}</g>{dtr_letter('A')}</svg>
+        <div class="dk-copy wrap">
+          <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+          <h1><span>Deck Text</span> <span>Randomizer</span></h1>
+        </div>
+      </div>
+      <div class="dk-under wrap"><p class="case-desc">{c['desc']}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{c['role']}</dd></div>
+        </dl></div>
+      <div class="dk-app" aria-hidden="true">{dtr_app()}</div>
+    </div></section>'''
+    closing = f'''
+    <section class="dk dk--end" aria-labelledby="dtr-ship"><div class="dk-pin">
+      <svg class="dk-icon" data-hub="{' '.join(map(str, DTR_ICON['hub']))}" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><g class="dk-cam"><path class="sq" d="{DTR_ICON['sq']}"/><g class="dk-turn">{DTR_ARROWS}</g>{dtr_letter('A')}{dtr_letter('B')}{dtr_letter('C')}</g></svg>
+      <div class="dk-last wrap"><div class="dk-spot"></div><div class="dk-say">
+        <h2 id="dtr-ship">{c['ship_title']}</h2>
+        <p class="results lede">{c['ship']}</p>
+        <a class="btn btn--lg dk-buy" href="{DTR_URL}" target="_blank" rel="noopener">{c['buy']}<span class="sr-only"> {t['new_tab']}</span> {go()}</a>
+      </div></div>
+    </div></section>'''
+    details = f'''
+
+    <section class="case-section">
+      <div class="wrap">
+        {objectives_html(c['ship_items'])}
+      </div>
+    </section>'''
+    return opening + \
         section('', 'dtr-problem', mark_head(c['problem_title'], 'dtr-problem', ''), problem) + \
         section('', 'dtr-why', mark_head(c['why_title'], 'dtr-why', ''), why) + \
         dtr_film(c) + \
         section('', 'dtr-how', mark_head(c['how_title'], 'dtr-how', ''), how) + \
-        section('is-night tone-night', 'dtr-path', mark_head(c['path_title'], 'dtr-path', ''), path) + \
-        section('', 'dtr-ship', mark_head(c['ship_title'], 'dtr-ship', ''), ship) + \
+        section('dk-before is-night tone-night', 'dtr-path', mark_head(c['path_title'], 'dtr-path', ''), path) + \
+        closing + details + \
         section('case-section--last', 'dtr-ref', mark_head(c['reflect_title'], 'dtr-ref', ''), reflect) + \
         other_work(t, h, 'deck-randomizer')
 
 
 def case_dtr(lang):
-    return case_shell(lang, 'deck-randomizer', lambda t: (DTR[lang]['title'], DTR[lang]['meta']), '#e5b100', '#7a5a00', dtr_main)
+    return case_shell(lang, 'deck-randomizer', lambda t: (DTR[lang]['title'], DTR[lang]['meta']), '#e5b100', '#7a5a00', dtr_main, own='dtr')
 
 
 # ---------- MirrorOS: own project told as a story in numbered chapters (getting in, first versions, features,

@@ -327,6 +327,13 @@ DTR_MODES = [  # key, icon, title, blurb, button: as in the shipped app
     ('painter', 'dtr-painter', 'Happy Painter', 'A soothing landscape of ‘happy little words’ and friendly trees.', 'Add happy trees'),
     ('corpo', 'dtr-corpo', 'Corpo Ipsum', 'Office buzzwords like ‘synergy’, ‘paradigm shift’ and ‘deliverables’.', 'Disrupt'),
 ]
+# The opening of the case: the same preview texts the app shows, and the title with words from each of its banks.
+DTR_PREVIEW = {
+    'lorem': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 1234, 5678.',
+    'bacon': 'Bacon ipsum dolor amet pork belly flank ribeye salami ham hock sausage beef brisket meatloaf sirloin strip steak t-bone short ribs. 1234, 5678.',
+    'pirate': 'Ahoy matey! Arrr booty rum yo-ho plank sail ship treasure gold doubloons parrot captain sea ocean kraken scallywag. 1234, 5678.',
+}
+DTR_TITLES = [['Elit', 'Amet', 'Excepteur'], ['Beef', 'Loin', 'Drumstick'], ['Ahoy', 'Loot', 'Buccaneer']]
 # Word banks: a sample of the app's own banks (core_logic.py), enough for the demo on the page.
 DTR_BANKS = dict(
     lorem='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo aspernatur aut odit fugit consequuntur magni dolores eos ratione sequi nesciunt neque porro quisquam modi tempora magnam aliquam quaerat minima nostrum ullam corporis suscipit laboriosam aliquid commodi autem vel eum iure quam nihil molestiae illum quo voluptas at vero accusamus iusto odio dignissimos ducimus blanditiis praesentium deleniti atque corrupti quos quas molestias excepturi similique mollitia animi dolorum fuga',
