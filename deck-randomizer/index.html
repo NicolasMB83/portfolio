@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck Text Randomizer - Nicolas MB</title>
+  <meta name="description" content="Deck Text Randomizer: a macOS app that changes the text of a PowerPoint deck without moving the layout, so designers can show work under NDA.">
+  <meta name="theme-color" content="#f6f7fd">
+  <link rel="canonical" href="https://nicolasmb.com/deck-randomizer/">
+  <link rel="alternate" hreflang="en" href="https://nicolasmb.com/deck-randomizer/">
+  <link rel="alternate" hreflang="es" href="https://nicolasmb.com/es/deck-randomizer/">
+  <link rel="alternate" hreflang="x-default" href="https://nicolasmb.com/deck-randomizer/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Deck Text Randomizer - Nicolas MB">
+  <meta property="og:description" content="Deck Text Randomizer: a macOS app that changes the text of a PowerPoint deck without moving the layout, so designers can show work under NDA.">
+  <meta property="og:url" content="https://nicolasmb.com/deck-randomizer/">
+  <meta property="og:image" content="https://nicolasmb.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nicolás Mogollón Barbosa, Visual and AI Designer">
+  <meta name="twitter:image" content="https://nicolasmb.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deck Text Randomizer - Nicolas MB">
+  <meta name="twitter:description" content="Deck Text Randomizer: a macOS app that changes the text of a PowerPoint deck without moving the layout, so designers can show work under NDA.">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/clash-display-600.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/albert-sans-400.woff2">
+  <link rel="stylesheet" href="../assets/site.css?v=c24b163b4f">
+  <script src="../assets/site.js?v=c24b163b4f" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Deck Text Randomizer", "description": "Deck Text Randomizer: a macOS app that changes the text of a PowerPoint deck without moving the layout, so designers can show work under NDA.", "url": "https://nicolasmb.com/deck-randomizer/", "inLanguage": "en", "author": {"@type": "Person", "name": "Nicolás Mogollón Barbosa", "url": "https://nicolasmb.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Work", "item": "https://nicolasmb.com/"}, {"@type": "ListItem", "position": 2, "name": "Deck Text Randomizer", "item": "https://nicolasmb.com/deck-randomizer/"}]}]}</script>
+</head>
+<body class="page-chapters">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-go" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-back" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-close" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-linkedin" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol><symbol id="i-behance" viewBox="0 0 256 256"><path d="M160,80a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H168A8,8,0,0,1,160,80Zm-24,78a42,42,0,0,1-42,42H32a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H90a38,38,0,0,1,25.65,66A42,42,0,0,1,136,158ZM40,116H90a22,22,0,0,0,0-44H40Zm80,42a26,26,0,0,0-26-26H40v52H94A26,26,0,0,0,120,158Zm128-6a8,8,0,0,1-8,8H169a32,32,0,0,0,56.59,11.2,8,8,0,0,1,12.8,9.61A48,48,0,1,1,248,152Zm-17-8a32,32,0,0,0-62,0Z"/></symbol><symbol id="i-download" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="logo-shape" viewBox="0 0 119.912 22"><g><path d="M 70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z M 81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z M 18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z M 98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z M 106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z M 35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z M 24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z" fill="currentColor"/></g></symbol></svg>
+  <div class="lang-hint" lang="es" data-lang-hint="es" role="region" aria-label="Español" hidden>
+    <span>¿Prefieres ver el sitio en español?</span>
+    <a class="btn btn--sun" href="../es/deck-randomizer/" hreflang="es" data-lang-switch>Ver en español</a>
+    <button class="x" type="button" data-dismiss aria-label="Cerrar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Nicolas MB"><svg class="brand-halo" viewBox="0 0 119.912 22" aria-hidden="true" focusable="false"><use href="#logo-shape"/></svg><svg class="brand-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119.912 22"><g><path d="M 70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z M 81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z M 18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z M 98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z M 106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z M 35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z M 24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z" fill="currentColor"/></g></svg></a>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../#work">WORK</a></li>
+          <li><a href="../#about">SERVICES</a></li>
+          <li><a href="../#experience">EXPERIENCE</a></li>
+        </ul>
+        <a class="lang-switch" href="../es/deck-randomizer/" hreflang="es" lang="es" aria-label="Español" data-lang-switch>ES</a>
+        <a class="btn btn--sun" href="../#contact" data-contact>Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+      </nav>
+      <div class="header-tools">
+        <a class="lang-switch" href="../es/deck-randomizer/" hreflang="es" lang="es" aria-label="Español" data-lang-switch>ES</a>
+        <button class="menu-toggle" type="button" popovertarget="menu" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menu" class="menu" popover>
+    <ul>
+      <li><a href="../#work">WORK</a></li>
+      <li><a href="../#about">SERVICES</a></li>
+      <li><a href="../#experience">EXPERIENCE</a></li>
+    </ul>
+    <a class="btn btn--sun btn--lg" href="../#contact" data-contact>Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+  </div>
+  <dialog id="contact-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <button class="sheet-close" type="button" data-close aria-label="Close"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      <div class="sky"><span class="sun" aria-hidden="true"></span><h2 id="sheet-title" class="rise sheet-title">Let’s make magic!</h2></div>
+      <span class="horizon horizon--night horizon--sun" style="margin-inline:0" aria-hidden="true"></span>
+      <p class="contact-sub">Working together to achieve greatness</p>
+      <div class="email-row">
+          <span class="email-address">nicolasbarbosa.us@gmail.com</span>
+          <button class="btn copy-btn" type="button" data-copy="nicolasbarbosa.us@gmail.com" aria-label="Copy email address">
+            <span class="when-idle"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-copy"/></svg> Copy</span>
+            <span class="when-done"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Copied</span>
+          </button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      <div class="sheet-actions">
+        <a class="btn btn--sun btn--lg" href="mailto:nicolasbarbosa.us@gmail.com">Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+        <a class="btn btn--line btn--lg" href="../assets/cv/NMB%202025%20CV%20EN%20v3.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span> <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+      </div>
+      <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/nicolasmb" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://www.behance.net/NicolasMB" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a></li>
+        </ul>
+    </div>
+  </dialog>
+
+  <main style="--client: #e5b100; --client-ink: #7a5a00">
+    <section class="case-hero chapter-cover is-night tone-night">
+      <div class="wrap">
+        <a class="back-link" href="../#work"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-back"/></svg> WORK</a>
+        <h1 class="title-lg">
+          <span class="sky"><svg class="cover-shape dtr-shape" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="arc arc--sun" d="M15.6 50.1A46 46 0 0 1 71.9 17.6M63.4 6.8L71.9 17.6L59.1 22.7"/><path class="arc" d="M92.5 29.5A46 46 0 0 1 97.7 88.4M110.7 84.1L97.7 88.4L97.2 74.6"/><path class="arc" d="M71.9 106.4A46 46 0 0 1 15.6 73.9M10.4 86.7L15.6 73.9L26.4 82.4"/><text class="a" x="60" y="80" text-anchor="middle" font-size="54">A</text></svg><span class="rise">Deck Text Randomizer</span></span>
+        </h1>
+        <span class="horizon horizon--sun" aria-hidden="true"></span>
+        <p class="case-desc">A macOS app that changes all the text in a PowerPoint deck without moving the layout. Designers can show their work in a portfolio without breaking an NDA.</p>
+        
+        <dl class="facts">
+          <div><dt>YEAR</dt><dd>2026</dd></div>
+          <div><dt>COMPANY</dt><dd>Own product</dd></div>
+          <div><dt>ROLE</dt><dd>Product design and direction, AI-assisted code</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="cover-stage cover-stage--dtr is-night tone-night"><div class="wrap cover-wrap"><figure class="cover-shot"><img src="../assets/img/dtr-still-1005.webp" srcset="../assets/img/dtr-still-640.webp 640w, ../assets/img/dtr-still-1005.webp 1005w, ../assets/img/dtr-still-1600.webp 1600w, ../assets/img/dtr-still-2010.webp 2010w" sizes="(max-width: 760px) 100vw, 92vw" width="2010" height="1132" alt="Close-up of the Deck Text Randomizer app: the mode bar in focus, with Bacon ipsum selected" fetchpriority="high" decoding="async"></figure></div></div>
+
+    <section class="case-section" aria-labelledby="dtr-problem">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-problem" class="rise chapter-title">The problem</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+          <p class="statement-text">A lot of designers have their best work in decks under NDA. To show them in a portfolio, the information has to be hidden, and by hand that means copying Lorem Ipsum, pasting it slide by slide and trimming it until it fits each text box. Asking an AI doesn’t solve it either: besides the text, it often changes the fonts, the margins and the elements on the slide. I ran into this problem while putting together my own portfolio, and that’s where I saw the opportunity for a tool.</p>
+          <ol class="objectives">
+            <li class="objective"><h3>Who it’s for</h3><p>Designers and anyone who builds decks and needs to show their work without the client’s data.</p></li>
+            <li class="objective"><h3>What it had to respect</h3><p>The fonts, sizes, colors and the length of every line. If the layout moves, the deck is no longer useful for a portfolio.</p></li>
+            <li class="objective"><h3>What it had to protect</h3><p>Words, figures and names. The original file is never modified, and nothing leaves the computer.</p></li>
+          </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="dtr-why">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-why" class="rise chapter-title">Why not a website or an AI?</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <p class="statement-text">A website or an AI tool would have been easier to build. But a deck under NDA is exactly the file nobody wants to upload to a server without knowing what information it keeps or if it can be trusted, and a lot of AI tools train on what they receive. That’s why Deck Text Randomizer runs on the user’s own computer.</p>
+          <ol class="objectives">
+            <li class="objective"><h3>Not a website</h3><p>Uploading the file means trusting a server you can’t see, without knowing what it keeps or for how long.</p></li>
+            <li class="objective"><h3>Not an AI chat</h3><p>Besides the privacy risk, an AI tends to change more than it’s asked to: fonts, margins and elements.</p></li>
+            <li class="objective"><h3>An offline app</h3><p>It only connects to verify the purchase. After that it works without internet, and the information stays on the Mac.</p></li>
+          </ol>
+      </div>
+    </section>
+    <section class="case-section dtr-film" data-film aria-label="The app, part by part">
+      <div class="wrap film-grid">
+        <figure class="film-frame">
+          <span class="film-grain" aria-hidden="true"></span>
+          <div class="film-view"><div class="film-cam"><div class="film-app" aria-hidden="true">
+              <div class="fl fl-body" data-l="body"></div>
+              <div class="fl fl-bar" data-l="bar"><i></i><i></i><i></i>Deck Text Randomizer</div>
+              <div class="fl fl-drop" data-l="drop"><b>LOADED</b><span>Northwind-Q3.pptx</span><svg viewBox="0 0 44 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 14V5a2 2 0 0 1 2-2h9M3 24v8M3 42v3a2 2 0 0 0 2 2h7M20 47h8M36 47h3a2 2 0 0 0 2-2v-6M41 31v-8M41 16 28 3h-6"/><path d="M28 3v11a2 2 0 0 0 2 2h11"/></svg></div>
+              <div class="fl fl-modes" data-l="modes"><span><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.1,24.1h-12.7c0-.1-2.6,7.3-2.6,7.3-.1.6.4,1,.9,1.1l2.9.6c.4.1.6,2.2,0,2.2H.2c-.3-.7-.2-1.6,0-2.3.9-.3,2.4-.4,3.1-1.2.9-1.3,11.6-28.4,11.6-28.4l.3-1.7,4.2-1.1c.3.2,11.2,27.5,11.2,27.5,1.3,3.2,1.2,4.4,5,4.9.3.2.7,2,.1,2.3h-13c-.9,0-.6-1.9-.4-2.1,1.2-.7,2.6,0,3.6-1.5l-2.9-7.7h0ZM21.8,21.1l-5.2-13.4-5.2,13.4h10.4Z"/></svg></span><span><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.8,22.8c-.3-1-.4-2.1-.6-3.1,0-.3,0-.8.1-1.1.1-.3.5-.3.8-.3.9.2.6,1.3.8,1.9.7-1.5,1.3-3.4,1.2-5.1,0-1.8-.5-3.6-1.3-5.2-.9-1.9-2.6-3.7-4.4-4.7-.4-.2-.8-.5-1.2-.7-.3-.1-.4-.6-.3-.9.1-.3.5-.7.9-.5l1.5.8c2,1.1,3.7,2.8,4.8,4.9,1.1,2.1,1.6,4.3,1.5,6.7,0,2.4-.5,3.4-1.4,5.6.5,0,1.5-.9,2,0,.2.3,0,.8-.3,1-1,.5-1.9.7-2.9,1.1-.4.1-1,.1-1.2-.4h0Z"/> <path d="M20.4,24.4c.3-.2.8,0,.9.2.2.3.2.7,0,1-.4.4-.9.6-1.4.9-.6.4-1.1.5-1.7.8-2.4.8-5,1-7.5.4-.8-.2-1.5-.4-2.2-.7-2.5-1.1-4.2-2.8-5.8-5.1-.5.2,0,1.3-1,1.6-.2,0-1-.3-.8-1.3l.7-2.9c0-.2.2-.5.4-.6.2-.1.5-.1.8,0,1.1.4,2.1.8,3.1,1.3.3.1.4.3.4.6,0,.7-.9.8-1,.8-.4,0-.6-.5-1.1-.5,2.5,4.4,7.4,6.3,12.2,5.3,1.3-.3,3.2-.9,4.3-1.8h0Z"/> <path d="M2.2,15.6c0,.5-.2.8-.6.9-.4,0-.7,0-.9-.4-.1-.3,0-.6,0-.9,0-1.3.2-2.5.6-3.7.4-1.4,1-2.7,2-3.9,1.1-1.4,2.1-2.4,3.7-3.4,1.3-.8,4.5-1.9,6.1-1.8-.4-.4-.8-.6-1.1-1-.3-.4-.2-.8.2-1.1.8-.6,1.2.6,2.6,1.6.4.3.9.7,1,1.2,0,.3-.2.6-.4.8l-2.3,2c-.3.2-.6.4-1,.2-.2-.1-.6-.6-.4-.9l1.1-1.2c-1,0-2,.1-2.9.4-4.9,1.7-7.9,6-7.8,11.3Z"/> <path d="M20.4,12c0-.2-.3-.4-.6-.4h0c-.3,0-.5.2-.6.4l-2.2,5.3c0,.2,0,.4,0,.6.1.2.3.3.5.3.3,0,.6-.2.6-.5l.5-1.2h2.2l.5,1.2c0,.3.3.5.6.5s.4-.1.5-.3c.1-.2.1-.4,0-.6l-2.2-5.3h0ZM19.2,15.2l.6-1.4.6,1.4h-1.2Z"/> <path d="M15.9,14.7c.3-.3.4-.7.4-1.2,0-1-.9-1.9-1.9-1.9h-1.9c-.4,0-.7.3-.7.7v5.2c0,.4.3.7.7.7h2.2c1,0,1.9-.9,1.9-1.9v-.2c0-.6-.2-1.1-.6-1.4ZM15,13.5c0,.4-.3.7-.7.7h-1.4v-1.3h1.4c.4,0,.7.3.7.7ZM15.2,16.3c0,.4-.3.7-.7.7h-1.6v-1.5h1.6c.4,0,.7.3.7.7v.2Z"/> <path d="M10.2,15.5c-.3-.1-.7,0-.8.4-.3.7-.8,1.2-1.4,1.2-.8,0-1.6-1-1.6-2.1s.7-2.1,1.6-2.1,1.1.5,1.4,1.2c.1.3.5.5.8.4.3-.1.5-.5.4-.8-.5-1.2-1.5-1.9-2.5-1.9s-1.5.4-2,1c-.5.6-.8,1.5-.8,2.3s.3,1.7.8,2.3c.5.7,1.2,1,2,1,1.1,0,2.1-.8,2.5-2,.1-.3,0-.7-.4-.8h0Z"/></svg></span><span class=on><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21,29.9c-3.3,1.1-7.4.4-9.4-2.6-.9-1.3-1-3.2-.4-4.6,1.7-3.8,6.9-4.9,10.5-3.1,2.4,1.3,4,3.7,3.2,6.4-.2.7-.4,1.2-.9,1.7-.9.9-1.9,1.5-3,2.1h0ZM22,26.7c.8-.5.9-1.5.9-2.3,0-.7-.2-1.2-.7-1.7-1.3-1.4-3.3-1.9-5.1-1.7-1.8.2-3.5,1.2-4.2,2.9-.6,1.5.9,3.3,2.1,3.8,1.7.7,3.4.7,5.1.3.7-.2,1.3-.5,1.8-1.2h0Z"/> <path d="M27.1,18.5c-.7.9-1.8.7-2.5,0-.4-.4-.4-1-.3-1.6.2-.5.6-.9,1.2-1,.8,0,1.6.5,1.8,1.3,0,.4,0,1-.3,1.3h0Z"/> <path d="M10.2,19.1c.8,0,1.5-.7,1.5-1.5s-.7-1.5-1.5-1.5-1.5.7-1.5,1.5.7,1.5,1.5,1.5Z"/> <path d="M3,15.6c-1.3-.9-2-2.9-2.1-4.3,0-.6-.6-3.7-.7-4.4,0-.3-.1-1,.2-1.2.9-.6,2-.7,3.1-.6,2-.2,5.2.5,6.6,2.2,2.6-1.5,5.3-2,8.2-2,1.9,0,3.7.2,5.5,1,.7.3,1.4.5,2,.9.3.2.5-.3.7-.4,1.4-1.1,3.2-1.7,5-1.8,1.2,0,2.4,0,3.6.3.3.1,1,.5.9.9l-1.1,6c-.2,1.3-.9,2.4-1.9,3.3,1.6,4.1,1.7,7.1,0,11.1-.8,1.9-2.2,3.3-3.7,4.6-1.4,1.1-2.8,1.8-4.4,2.4-5.2,1.8-9,1.5-14.1-.1-1.4-.5-2.6-1.2-3.8-2.1-3-2.2-5-5.5-5.3-9.2-.2-2.4.1-4.7,1.3-6.8h0ZM4.1,18c-.7,2.6-.6,5.5.7,7.8,1.5,2.7,3.9,4.6,6.6,5.7,1.9.8,3.7,1.2,5.7,1.3,2.6,0,5.1-.2,7.5-1.3,1.1-.5,2.1-.9,3-1.6,1.8-1.3,3.2-3,4-5.1,1-2.5.8-5.8-.4-8.3-.2-.5-.6-1-.6-1.6.8-1.2,1.9-1.3,2.3-3.4l.8-4.6c-1.5,0-4.3.1-5.2.9l-2.1,1.8c-.2.2-.7,0-1-.2-1.4-.7-2.7-1.4-4.2-1.7-3.1-.7-6.2-.3-9.1.9-1.1.5-1.6,1.5-2.7.6-2.5-2.2-3.5-2.1-7-2.1.4,1.8.6,3.4.9,5.1.3,1.9,2.4,2.2,2.1,3.1-.4,1.1-1,1.9-1.2,2.7h0Z"/> <path d="M21,25.6c0,.5-.5.8-.9.8-.4,0-.9-.3-1-.8-.2-.7,0-1.6,0-2.3,0-.8,1.3-.8,1.6-.6.4.3.3,2.1.3,2.9h0Z"/> <path d="M16.8,23.4c.1.9.4,2.9-.8,3-1.4,0-1.2-2-1.1-2.9,0-.5.4-.8.9-.9.4,0,1,.2,1,.7h0Z"/></svg></span><span><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.1,17.9c-.7.5-1.3.7-2.1.7-1.6,0-3-.9-3.2-2.6-.2-1.1.1-2.1,1-2.8.6-.6,2.1-.4,2.4-.4,1.4.2,2.7.8,3.1,2.3.3,1.1-.2,2.2-1.1,2.8Z"/> <path d="M11.8,20.9c-.3-.6-.5.4-1,.5-.3,0-.7,0-.8-.2-.5-.7.5-2.1,1.1-2.7.2-.2.4-.3.7-.3.3,0,.4.2.6.5.3.4,1.4,1.9.9,2.5-.4.4-1.1.3-1.4-.3h0Z"/> <path d="M22.6,15.3c-.4.3-.2.9-.5,1.3-.2.3-.5.5-.2.9.3.6.5,1.4.4,2.1-.1,1.2-.5,2.1-1.5,2.8-.6.4-1.2.7-2,.6-1-.1-.4,1.3-.8,2.2-.3.8-1.1,1.3-1.9,1.6-3,1.1-7.2,1.3-10-.4-1.7-1-.7-2.9-1.3-3.2-.4-.2-1,0-1.5-.2-1.3-.4-2.3-1.5-2.5-2.8-.3-1.8.9-2.5.3-3.3C.4,16,0,13.4,0,12.3c0-1.6.3-3.1.8-4.6.4-1.2,1.1-2.1,1.9-3.1,1.7-2.1,4-3.4,6.6-3.9,1.4-.3,2.7-.3,4,0,.7.1,1.3.2,1.9.5,2.2.9,4,2,5.3,3.9.6.9,1.2,1.8,1.6,2.9,0,.2,0,.7.3.8.3.1.7.2.9.4,3.6-1.4,6.2-.8,3.3,3.7,1.2,5.2-.5,5-4.2,2.4h0ZM14.7,6.9c.4-1,1.9-.2,2.7,0,.6.2,2.7,1.2,3.2,1.4-.1-.7-.6-1.2-.9-1.7-.7-1.1-1.7-2-2.8-2.7-1.2-.8-2.4-1.3-3.8-1.5-2.3-.3-4.1,0-6.1,1-2.2,1.1-3.7,2.9-4.6,5.2-.3.7-.7,1.3-.4,2.1,2.7-1.5,7.7-2,10.6-1.9,2.8.1,5.5.9,8.3,1.7-1.5-2.2-6.8-2.1-6.1-3.6h0ZM25.6,10.2c-.2,0-.4.2-.4.4,0,.2,0,.6.2.6,1.7,0,1.9-1.6.2-1ZM21.1,14.1c0-.7.2-1.2.2-1.8,0,0-6.4-1.7-11.7-1.7,0,0,8.2,3.1,11.5,3.5ZM14.2,23.3c.3,0,.6,0,.8.2.5.6,0,1.1.3,1.8.4,0,.8-.3,1.1-.5.3-.8,0-1.6.3-2.4.2-.5,1.1-1,1.6-1,.8,0,1.7,0,2.2-.9.7-1.4-.4-2.6-.3-3.1l.4-1.7c-.4,0-.8-.1-1.2,0,0,2-1.3,3.4-3.3,3.4-.4,0-.8-.1-1.2-.3-1.2-.4-1.9-1.5-2.2-2.7-.2-.8,0-1.6,0-2.4-.8-.4-1.6-.5-2.3-.9-.9-.4-1.8-.7-2.7-1.2-.5-.2-.9-.6-1.5-.4l-2.4.6c-.6.2-1.4.4-1.9.7-.3,1.3.5,3.3,1.1,4.5.2.4.1.8-.1,1.2-.2.4-.3.9-.4,1.3-.3,1,.8,1.9,1.5,1.9.9,0,1.9.3,2.4,1.1.6,1-.2,2.8,1,2.8.2,0,.3.1.5.3.4-.7-.3-1.7.4-2,.5-.3,1.3,0,1.3.5v1.8c.4.1.8.1,1.2,0,.2-.8-.4-2.5.9-2.5,1.1,0,.5,1.8.8,2.4,2.4.7.2-2.2,1.8-2.4h0ZM23,12.6c.4,0,.5-.1.7-.2.1,0,.1-.4,0-.6,0-.2-.1-.4-.3-.5-.2-.1-.4,0-.4.2,0,.5-.3.9,0,1h0ZM24.5,13.9s0,0,0,0c-.2,0-.3.4-.1.6,1.6,1.9,2.1,1.5,1-.3-.2-.3-.6-.4-.9-.3h0Z"/></svg></span><span><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M30.6,5.3C27.2,2,22.7.1,18,.1h-.2c-4.7,0-9.3,2-12.6,5.3C1.9,8.8,0,13.4,0,18.1,0,25.6,4.6,31.8,12,34.4c.8.3,1.7.4,2.6.3.9-.1,1.7-.5,2.4-1,.7-.5,1.3-1.2,1.7-2,.4-.8.6-1.7.6-2.5,0-.7.3-1.4.8-2,.5-.5,1.2-.8,2-.8h8c1.3,0,2.5-.4,3.5-1.2,1-.8,1.7-1.9,1.9-3.1.3-1.4.5-2.8.4-4.2,0-2.4-.5-4.7-1.4-6.9-.9-2.2-2.3-4.1-4-5.8ZM32.8,21.5c-.1.6-.5,1.2-1,1.5-.5.4-1.1.6-1.7.6h-8c-1.5,0-2.9.6-3.9,1.6-1,1-1.6,2.4-1.6,3.9,0,.4-.1.9-.3,1.3-.2.4-.5.7-.9,1-.4.3-.8.4-1.2.5-.4,0-.9,0-1.3-.1-6.3-2.2-10.2-7.5-10.2-13.7,0-4,1.6-7.9,4.4-10.7,2.8-2.9,6.7-4.5,10.7-4.5h.2c4,0,7.9,1.6,10.7,4.4,2.8,2.8,4.5,6.7,4.5,10.7,0,1.2-.1,2.4-.4,3.5h0ZM20.1,9.1c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9.3-.2.7-.4,1.2-.4s1.1.2,1.5.6c.4.4.6.9.6,1.5ZM12.5,13.3c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5ZM12.5,23c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6s-.5-.7-.6-1.1c0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5ZM27.7,13.3c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5Z"/></svg></span><span><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M28.5,28.7c-1.8.8-3-.2-2.8,1.1.1,1.7-.3,3.3-1.4,4.5-1.2,1.2-2.7,1.7-4.3,1.7h-7.6c-3.4,0-5.8.5-7.9-2-.8-.9-1.2-2-1.2-3.2V13.2c0-.7.4-1,1-1h10.5c0,0,5.9,0,5.9,0,1.5,0,3,0,4.5,0,.7.4.5,2.3.5,3.1.5.2,1,0,1.6.1,2.1.2,3.8,1.4,4.7,3.3,1.2,2.4,1,5.2-.4,7.4-.7,1.1-1.8,1.9-3,2.4h0ZM23.6,30.8V14.5s-9.2,0-9.2,0H5.3c0,0,0,15.8,0,15.8,0,1.1.3,2,1.1,2.7.6.5,1.2.9,2.1.9h12c1.7,0,3.1-1.4,3.1-3h0ZM30.6,23.1c.3-1.8-.2-3.6-1.6-4.7-.9-.8-2.2-.9-3.4-.7v9.2c.9.2,1.7,0,2.5-.4,1.3-.7,2.2-1.8,2.4-3.4h0Z"/> <path d="M10.4,10.3c-.9-1.4-.8-3.5,0-4.7l1.2-1.8c.4-.7,0-1.6-.4-2.2-.2-.3-.3-.5-.3-.8,0-.2.2-.4.5-.6.5-.3,1-.2,1.3.2,1.2,1.6,1.2,3.7,0,5.3-1.4,1.8-1.3,2.2-.7,4.1.1.4-.2.8-.5.9-.4.1-1,0-1.2-.4h0Z"/> <path d="M17.8,8.5l.4,1.4c.1.4-.4.8-.7.8-.5.1-.9,0-1.2-.5-.9-1.8-.7-3.9.7-5.5,2-2.2-.9-3.4.5-4.5.4-.3,1.1-.3,1.4.2.6.9,1,2.1.8,3.2-.4,2.2-2.4,3-1.9,4.8h0Z"/></svg></span></div>
+              <div class="fl fl-preview" data-l="preview"><p>Bacon ipsum dolor amet pork belly flank ribeye salami ham hock sausage beef brisket meatloaf sirloin strip steak t-bone short ribs. 2732, 6285.</p><p>1. item one &nbsp; 2. item two &nbsp; 3. item three</p><b>BACON IPSUM</b><em>A sizzle of ‘meat-filled’ text, definitely not for vegetarians.</em></div>
+              <div class="fl fl-tiles" data-l="tiles"><span><strong>a → A</strong>Force capitalize<br>first letter</span><span class="on"><strong>3 → 8</strong>Randomize<br>numbers</span><span class="on"><strong>1 - 1</strong>Preserve single<br>digits</span></div>
+              <div class="fl fl-chart" data-l="chart">Randomize charts number (this will likely break your charts)<i></i></div>
+              <div class="fl fl-run" data-l="run">BACONIZE</div>
+            </div></div></div>
+        </figure>
+        <div class="film-side">
+          <p class="film-intro">It changes every word in the deck and leaves everything else where it was.</p>
+          <ol class="film-steps" data-film-steps>
+            <li data-shot="1"><b>Drop</b><span>Drag the .pptx into the window or click to browse. The file never leaves your Mac.</span></li>
+            <li data-shot="2"><b>Choose</b><span>Six word banks: Lorem Ipsum, Scramble, Bacon, Pirate, Happy Painter and Corpo.</span></li>
+            <li data-shot="3"><b>Preview</b><span>A sample shows how the text is going to look before you run it.</span></li>
+            <li data-shot="4"><b>Tune</b><span>Capitals, random figures, and list numbers that stay in order. Charts are off by default because changing them will likely break them.</span></li>
+            <li data-shot="5"><b>Run</b><span>The button changes with the mode, like Baconize or Latinize. The new file is saved in the same folder as the original.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="dtr-how">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-how" class="rise chapter-title">How it works</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <p class="statement-text">Each word is swapped for another one of about the same length, so every line keeps its length and the slide layout doesn’t move. What takes hours by hand, the app does in seconds. Try it below: start with the original slide and pick a mode.</p>
+          <div class="dtr-demo" data-dtr>
+            <script type="application/json" data-dtr-banks>{"lorem": "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo aspernatur aut odit fugit consequuntur magni dolores eos ratione sequi nesciunt neque porro quisquam modi tempora magnam aliquam quaerat minima nostrum ullam corporis suscipit laboriosam aliquid commodi autem vel eum iure quam nihil molestiae illum quo voluptas at vero accusamus iusto odio dignissimos ducimus blanditiis praesentium deleniti atque corrupti quos quas molestias excepturi similique mollitia animi dolorum fuga", "bacon": "ox lb go in it to up fat oil rub cut raw dry hot pig cow ham rib tip fry pan wok mug jar jam pie egg tea bacon pork belly flank ribeye salami hock sausage beef brisket meatloaf sirloin strip steak t-bone short ribs jowl prosciutto chicken turkey drumstick venison andouille capicola fatback filet mignon kielbasa pancetta pastrami chop shank spare tail tongue tri-tip alcatra ball bresaola chuck corned cupim doner frankfurter ground round hamburger jerky landjaeger leberkas picanha porchetta shoulder swine buffalo biltong meatball turducken shankle spam loin boudin", "pirate": "yo ho ye go we be in to at me rum sea map aye arr keg dog run log rig fog red gun war law bow tar bar ahoy matey booty plank sail ship treasure gold doubloons parrot captain ocean kraken scallywag buccaneer hook pegleg skull bones deck mast nest anchor starboard port stern mutiny jolly roger cutlass cannon gunpowder loot plunder pillage schooner galleon frigate brigantine sloop privateer corsair marooned island shiver timbers walk dead men tell tales davy jones locker avast bilge blimey chantey grog hardtack heave keelhaul lad lass landlubber lookout parley quarterdeck scurvy shark spyglass swab swashbuckler yardarm broadside careen fathom flotsam jetsam ketch league logbook longboat mariner prow rigging rudder scuttle", "painter": "go do be in at to is of ok sky mix fan oil joy see use bit sun mud air wet dry hue red sea log hut happy little tree cloud mountain stream river bush friend paint canvas brush titanium white phthalo blue green sunset mist accident whisper nature peaceful calm water reflection cabin snow winter forest evergreen lake pond waterfall rocks stones path palette knife blend color shade shadow light highlight texture layer soft gentle breeze world creation imagination freedom painting alizarin crimson cadmium yellow midnight black sienna ochre bright prussian liquid clear gesso magic almighty decision power creative stroke thin sticks thick wash clean easel landscape seascape portrait technique illusion distance foreground background detail liner blender oval clouds floating dancing living right here", "corpo": "ai hr pr hq it vp gm cx ux ui fy okr kpi roi seo cta crm api saas ytd yoy eod sla usp rfp net gross tax bid buy sell pay due biz win synergy leverage bandwidth circle back touch base paradigm shift disrupt innovate value add game changer holistic approach strategy roadmap milestone deliverable agile scrum sprint pipeline funnel conversion metric dashboard analytics insight optimization scalability ecosystem platform solution vertical horizontal integration stakeholder alignment consensus actionable item fruit wheelhouse ballpark elevator pitch core competency best practice benchmark standard compliance deep dive drill down foot view big picture granularity robust seamless experience journey touchpoint pain point friction workflow automation efficiency productivity collaboration silo break onboarding retention churn growth hacking pivot iteration mvp beta launch traction unicorn technology machine learning cloud native hybrid remote work culture bottom line top revenue stream monetization exit acquisition merger quarterly review", "cliches": "lorem ipsum dolor sit amet culpa porro dolore dolores error"}</script>
+            <figure class="dtr-slide" data-l-orig="Original text" data-l-rand="Randomized">
+              <figcaption class="dtr-slide-cap"><span class="dtr-chip" data-dtr-state>Original text</span><span class="dtr-hint" data-dtr-hint hidden>Pick a mode to randomize it</span></figcaption>
+              <div class="dtr-slide-page">
+                <p class="dtr-slide-kicker" data-p>Q3 Business Review · Northwind Retail</p>
+                <p class="dtr-slide-title" data-p>Online sales grew faster than any other channel</p>
+                <div class="dtr-slide-body">
+                  <div class="dtr-slide-text">
+                    <p class="dtr-slide-para" data-p>Mobile orders drove most of the growth. Customers who joined through the app spent 24% more per order, and repeat purchases doubled after the August update.</p>
+                    <ul class="dtr-slide-points"><li data-p>Revenue reached $4.2M, up 38% year over year</li><li data-p>12,400 new customers across 9 regions</li><li data-p>Delivery time down to 48 hours in 5 cities</li></ul>
+                  </div>
+                  <div class="dtr-slide-chart">
+                    <p class="dtr-chart-title" data-p>Online revenue by quarter</p>
+                    <ol class="dtr-bars" aria-hidden="true"><li style="--v: 0.569"><span class="dtr-bar-val">$<span data-p data-num>2.9</span>M</span><i></i><span class="dtr-bar-cat">Q1</span></li><li style="--v: 0.647"><span class="dtr-bar-val">$<span data-p data-num>3.3</span>M</span><i></i><span class="dtr-bar-cat">Q2</span></li><li style="--v: 0.824"><span class="dtr-bar-val">$<span data-p data-num>4.2</span>M</span><i></i><span class="dtr-bar-cat">Q3</span></li><li style="--v: 1.000"><span class="dtr-bar-val">$<span data-p data-num>5.1</span>M</span><i></i><span class="dtr-bar-cat">Q4*</span></li></ol>
+                    <p class="dtr-chart-note">* Forecast</p>
+                  </div>
+                </div>
+                <p class="dtr-slide-foot" data-p>Source: Northwind sales report, September 2025 · Confidential</p>
+              </div>
+            </figure>
+            <div class="dtr-app" data-dtr-controls hidden>
+              <p class="dtr-label" id="dtr-mode-label">Mode</p>
+              <div class="dtr-modes" role="radiogroup" aria-labelledby="dtr-mode-label">
+                <button type="button" class="dtr-mode" role="radio" aria-checked="true" tabindex="0" data-mode="lorem" data-title="Lorem Ipsum" data-blurb="The ‘Old Reliable’: classic, classy, and confusing since the 1500s." data-btn="Latinize" title="Lorem Ipsum"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.1,24.1h-12.7c0-.1-2.6,7.3-2.6,7.3-.1.6.4,1,.9,1.1l2.9.6c.4.1.6,2.2,0,2.2H.2c-.3-.7-.2-1.6,0-2.3.9-.3,2.4-.4,3.1-1.2.9-1.3,11.6-28.4,11.6-28.4l.3-1.7,4.2-1.1c.3.2,11.2,27.5,11.2,27.5,1.3,3.2,1.2,4.4,5,4.9.3.2.7,2,.1,2.3h-13c-.9,0-.6-1.9-.4-2.1,1.2-.7,2.6,0,3.6-1.5l-2.9-7.7h0ZM21.8,21.1l-5.2-13.4-5.2,13.4h10.4Z"/></svg><span class="sr-only">Lorem Ipsum</span></button>
+                <button type="button" class="dtr-mode" role="radio" aria-checked="false" tabindex="-1" data-mode="scramble" data-title="Scramble" data-blurb="Don’t randomize the text, just the letters." data-btn="Shuffle it" title="Scramble"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.8,22.8c-.3-1-.4-2.1-.6-3.1,0-.3,0-.8.1-1.1.1-.3.5-.3.8-.3.9.2.6,1.3.8,1.9.7-1.5,1.3-3.4,1.2-5.1,0-1.8-.5-3.6-1.3-5.2-.9-1.9-2.6-3.7-4.4-4.7-.4-.2-.8-.5-1.2-.7-.3-.1-.4-.6-.3-.9.1-.3.5-.7.9-.5l1.5.8c2,1.1,3.7,2.8,4.8,4.9,1.1,2.1,1.6,4.3,1.5,6.7,0,2.4-.5,3.4-1.4,5.6.5,0,1.5-.9,2,0,.2.3,0,.8-.3,1-1,.5-1.9.7-2.9,1.1-.4.1-1,.1-1.2-.4h0Z"/> <path d="M20.4,24.4c.3-.2.8,0,.9.2.2.3.2.7,0,1-.4.4-.9.6-1.4.9-.6.4-1.1.5-1.7.8-2.4.8-5,1-7.5.4-.8-.2-1.5-.4-2.2-.7-2.5-1.1-4.2-2.8-5.8-5.1-.5.2,0,1.3-1,1.6-.2,0-1-.3-.8-1.3l.7-2.9c0-.2.2-.5.4-.6.2-.1.5-.1.8,0,1.1.4,2.1.8,3.1,1.3.3.1.4.3.4.6,0,.7-.9.8-1,.8-.4,0-.6-.5-1.1-.5,2.5,4.4,7.4,6.3,12.2,5.3,1.3-.3,3.2-.9,4.3-1.8h0Z"/> <path d="M2.2,15.6c0,.5-.2.8-.6.9-.4,0-.7,0-.9-.4-.1-.3,0-.6,0-.9,0-1.3.2-2.5.6-3.7.4-1.4,1-2.7,2-3.9,1.1-1.4,2.1-2.4,3.7-3.4,1.3-.8,4.5-1.9,6.1-1.8-.4-.4-.8-.6-1.1-1-.3-.4-.2-.8.2-1.1.8-.6,1.2.6,2.6,1.6.4.3.9.7,1,1.2,0,.3-.2.6-.4.8l-2.3,2c-.3.2-.6.4-1,.2-.2-.1-.6-.6-.4-.9l1.1-1.2c-1,0-2,.1-2.9.4-4.9,1.7-7.9,6-7.8,11.3Z"/> <path d="M20.4,12c0-.2-.3-.4-.6-.4h0c-.3,0-.5.2-.6.4l-2.2,5.3c0,.2,0,.4,0,.6.1.2.3.3.5.3.3,0,.6-.2.6-.5l.5-1.2h2.2l.5,1.2c0,.3.3.5.6.5s.4-.1.5-.3c.1-.2.1-.4,0-.6l-2.2-5.3h0ZM19.2,15.2l.6-1.4.6,1.4h-1.2Z"/> <path d="M15.9,14.7c.3-.3.4-.7.4-1.2,0-1-.9-1.9-1.9-1.9h-1.9c-.4,0-.7.3-.7.7v5.2c0,.4.3.7.7.7h2.2c1,0,1.9-.9,1.9-1.9v-.2c0-.6-.2-1.1-.6-1.4ZM15,13.5c0,.4-.3.7-.7.7h-1.4v-1.3h1.4c.4,0,.7.3.7.7ZM15.2,16.3c0,.4-.3.7-.7.7h-1.6v-1.5h1.6c.4,0,.7.3.7.7v.2Z"/> <path d="M10.2,15.5c-.3-.1-.7,0-.8.4-.3.7-.8,1.2-1.4,1.2-.8,0-1.6-1-1.6-2.1s.7-2.1,1.6-2.1,1.1.5,1.4,1.2c.1.3.5.5.8.4.3-.1.5-.5.4-.8-.5-1.2-1.5-1.9-2.5-1.9s-1.5.4-2,1c-.5.6-.8,1.5-.8,2.3s.3,1.7.8,2.3c.5.7,1.2,1,2,1,1.1,0,2.1-.8,2.5-2,.1-.3,0-.7-.4-.8h0Z"/></svg><span class="sr-only">Scramble</span></button>
+                <button type="button" class="dtr-mode" role="radio" aria-checked="false" tabindex="-1" data-mode="bacon" data-title="Bacon Ipsum" data-blurb="A sizzle of ‘meat-filled’ text, definitely not for vegetarians." data-btn="Baconize" title="Bacon Ipsum"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21,29.9c-3.3,1.1-7.4.4-9.4-2.6-.9-1.3-1-3.2-.4-4.6,1.7-3.8,6.9-4.9,10.5-3.1,2.4,1.3,4,3.7,3.2,6.4-.2.7-.4,1.2-.9,1.7-.9.9-1.9,1.5-3,2.1h0ZM22,26.7c.8-.5.9-1.5.9-2.3,0-.7-.2-1.2-.7-1.7-1.3-1.4-3.3-1.9-5.1-1.7-1.8.2-3.5,1.2-4.2,2.9-.6,1.5.9,3.3,2.1,3.8,1.7.7,3.4.7,5.1.3.7-.2,1.3-.5,1.8-1.2h0Z"/> <path d="M27.1,18.5c-.7.9-1.8.7-2.5,0-.4-.4-.4-1-.3-1.6.2-.5.6-.9,1.2-1,.8,0,1.6.5,1.8,1.3,0,.4,0,1-.3,1.3h0Z"/> <path d="M10.2,19.1c.8,0,1.5-.7,1.5-1.5s-.7-1.5-1.5-1.5-1.5.7-1.5,1.5.7,1.5,1.5,1.5Z"/> <path d="M3,15.6c-1.3-.9-2-2.9-2.1-4.3,0-.6-.6-3.7-.7-4.4,0-.3-.1-1,.2-1.2.9-.6,2-.7,3.1-.6,2-.2,5.2.5,6.6,2.2,2.6-1.5,5.3-2,8.2-2,1.9,0,3.7.2,5.5,1,.7.3,1.4.5,2,.9.3.2.5-.3.7-.4,1.4-1.1,3.2-1.7,5-1.8,1.2,0,2.4,0,3.6.3.3.1,1,.5.9.9l-1.1,6c-.2,1.3-.9,2.4-1.9,3.3,1.6,4.1,1.7,7.1,0,11.1-.8,1.9-2.2,3.3-3.7,4.6-1.4,1.1-2.8,1.8-4.4,2.4-5.2,1.8-9,1.5-14.1-.1-1.4-.5-2.6-1.2-3.8-2.1-3-2.2-5-5.5-5.3-9.2-.2-2.4.1-4.7,1.3-6.8h0ZM4.1,18c-.7,2.6-.6,5.5.7,7.8,1.5,2.7,3.9,4.6,6.6,5.7,1.9.8,3.7,1.2,5.7,1.3,2.6,0,5.1-.2,7.5-1.3,1.1-.5,2.1-.9,3-1.6,1.8-1.3,3.2-3,4-5.1,1-2.5.8-5.8-.4-8.3-.2-.5-.6-1-.6-1.6.8-1.2,1.9-1.3,2.3-3.4l.8-4.6c-1.5,0-4.3.1-5.2.9l-2.1,1.8c-.2.2-.7,0-1-.2-1.4-.7-2.7-1.4-4.2-1.7-3.1-.7-6.2-.3-9.1.9-1.1.5-1.6,1.5-2.7.6-2.5-2.2-3.5-2.1-7-2.1.4,1.8.6,3.4.9,5.1.3,1.9,2.4,2.2,2.1,3.1-.4,1.1-1,1.9-1.2,2.7h0Z"/> <path d="M21,25.6c0,.5-.5.8-.9.8-.4,0-.9-.3-1-.8-.2-.7,0-1.6,0-2.3,0-.8,1.3-.8,1.6-.6.4.3.3,2.1.3,2.9h0Z"/> <path d="M16.8,23.4c.1.9.4,2.9-.8,3-1.4,0-1.2-2-1.1-2.9,0-.5.4-.8.9-.9.4,0,1,.2,1,.7h0Z"/></svg><span class="sr-only">Bacon Ipsum</span></button>
+                <button type="button" class="dtr-mode" role="radio" aria-checked="false" tabindex="-1" data-mode="pirate" data-title="Pirate Ipsum" data-blurb="‘Arrr, matey!’, perfect for nautical-themed projects." data-btn="Set sail!" title="Pirate Ipsum"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.1,17.9c-.7.5-1.3.7-2.1.7-1.6,0-3-.9-3.2-2.6-.2-1.1.1-2.1,1-2.8.6-.6,2.1-.4,2.4-.4,1.4.2,2.7.8,3.1,2.3.3,1.1-.2,2.2-1.1,2.8Z"/> <path d="M11.8,20.9c-.3-.6-.5.4-1,.5-.3,0-.7,0-.8-.2-.5-.7.5-2.1,1.1-2.7.2-.2.4-.3.7-.3.3,0,.4.2.6.5.3.4,1.4,1.9.9,2.5-.4.4-1.1.3-1.4-.3h0Z"/> <path d="M22.6,15.3c-.4.3-.2.9-.5,1.3-.2.3-.5.5-.2.9.3.6.5,1.4.4,2.1-.1,1.2-.5,2.1-1.5,2.8-.6.4-1.2.7-2,.6-1-.1-.4,1.3-.8,2.2-.3.8-1.1,1.3-1.9,1.6-3,1.1-7.2,1.3-10-.4-1.7-1-.7-2.9-1.3-3.2-.4-.2-1,0-1.5-.2-1.3-.4-2.3-1.5-2.5-2.8-.3-1.8.9-2.5.3-3.3C.4,16,0,13.4,0,12.3c0-1.6.3-3.1.8-4.6.4-1.2,1.1-2.1,1.9-3.1,1.7-2.1,4-3.4,6.6-3.9,1.4-.3,2.7-.3,4,0,.7.1,1.3.2,1.9.5,2.2.9,4,2,5.3,3.9.6.9,1.2,1.8,1.6,2.9,0,.2,0,.7.3.8.3.1.7.2.9.4,3.6-1.4,6.2-.8,3.3,3.7,1.2,5.2-.5,5-4.2,2.4h0ZM14.7,6.9c.4-1,1.9-.2,2.7,0,.6.2,2.7,1.2,3.2,1.4-.1-.7-.6-1.2-.9-1.7-.7-1.1-1.7-2-2.8-2.7-1.2-.8-2.4-1.3-3.8-1.5-2.3-.3-4.1,0-6.1,1-2.2,1.1-3.7,2.9-4.6,5.2-.3.7-.7,1.3-.4,2.1,2.7-1.5,7.7-2,10.6-1.9,2.8.1,5.5.9,8.3,1.7-1.5-2.2-6.8-2.1-6.1-3.6h0ZM25.6,10.2c-.2,0-.4.2-.4.4,0,.2,0,.6.2.6,1.7,0,1.9-1.6.2-1ZM21.1,14.1c0-.7.2-1.2.2-1.8,0,0-6.4-1.7-11.7-1.7,0,0,8.2,3.1,11.5,3.5ZM14.2,23.3c.3,0,.6,0,.8.2.5.6,0,1.1.3,1.8.4,0,.8-.3,1.1-.5.3-.8,0-1.6.3-2.4.2-.5,1.1-1,1.6-1,.8,0,1.7,0,2.2-.9.7-1.4-.4-2.6-.3-3.1l.4-1.7c-.4,0-.8-.1-1.2,0,0,2-1.3,3.4-3.3,3.4-.4,0-.8-.1-1.2-.3-1.2-.4-1.9-1.5-2.2-2.7-.2-.8,0-1.6,0-2.4-.8-.4-1.6-.5-2.3-.9-.9-.4-1.8-.7-2.7-1.2-.5-.2-.9-.6-1.5-.4l-2.4.6c-.6.2-1.4.4-1.9.7-.3,1.3.5,3.3,1.1,4.5.2.4.1.8-.1,1.2-.2.4-.3.9-.4,1.3-.3,1,.8,1.9,1.5,1.9.9,0,1.9.3,2.4,1.1.6,1-.2,2.8,1,2.8.2,0,.3.1.5.3.4-.7-.3-1.7.4-2,.5-.3,1.3,0,1.3.5v1.8c.4.1.8.1,1.2,0,.2-.8-.4-2.5.9-2.5,1.1,0,.5,1.8.8,2.4,2.4.7.2-2.2,1.8-2.4h0ZM23,12.6c.4,0,.5-.1.7-.2.1,0,.1-.4,0-.6,0-.2-.1-.4-.3-.5-.2-.1-.4,0-.4.2,0,.5-.3.9,0,1h0ZM24.5,13.9s0,0,0,0c-.2,0-.3.4-.1.6,1.6,1.9,2.1,1.5,1-.3-.2-.3-.6-.4-.9-.3h0Z"/></svg><span class="sr-only">Pirate Ipsum</span></button>
+                <button type="button" class="dtr-mode" role="radio" aria-checked="false" tabindex="-1" data-mode="painter" data-title="Happy Painter" data-blurb="A soothing landscape of ‘happy little words’ and friendly trees." data-btn="Add happy trees" title="Happy Painter"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M30.6,5.3C27.2,2,22.7.1,18,.1h-.2c-4.7,0-9.3,2-12.6,5.3C1.9,8.8,0,13.4,0,18.1,0,25.6,4.6,31.8,12,34.4c.8.3,1.7.4,2.6.3.9-.1,1.7-.5,2.4-1,.7-.5,1.3-1.2,1.7-2,.4-.8.6-1.7.6-2.5,0-.7.3-1.4.8-2,.5-.5,1.2-.8,2-.8h8c1.3,0,2.5-.4,3.5-1.2,1-.8,1.7-1.9,1.9-3.1.3-1.4.5-2.8.4-4.2,0-2.4-.5-4.7-1.4-6.9-.9-2.2-2.3-4.1-4-5.8ZM32.8,21.5c-.1.6-.5,1.2-1,1.5-.5.4-1.1.6-1.7.6h-8c-1.5,0-2.9.6-3.9,1.6-1,1-1.6,2.4-1.6,3.9,0,.4-.1.9-.3,1.3-.2.4-.5.7-.9,1-.4.3-.8.4-1.2.5-.4,0-.9,0-1.3-.1-6.3-2.2-10.2-7.5-10.2-13.7,0-4,1.6-7.9,4.4-10.7,2.8-2.9,6.7-4.5,10.7-4.5h.2c4,0,7.9,1.6,10.7,4.4,2.8,2.8,4.5,6.7,4.5,10.7,0,1.2-.1,2.4-.4,3.5h0ZM20.1,9.1c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9.3-.2.7-.4,1.2-.4s1.1.2,1.5.6c.4.4.6.9.6,1.5ZM12.5,13.3c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5ZM12.5,23c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6s-.5-.7-.6-1.1c0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5ZM27.7,13.3c0,.4-.1.8-.4,1.2s-.6.6-.9.8c-.4.2-.8.2-1.2.1-.4,0-.8-.3-1.1-.6-.3-.3-.5-.7-.6-1.1,0-.4,0-.8.1-1.2.2-.4.4-.7.8-.9s.7-.4,1.2-.4,1.1.2,1.5.6c.4.4.6.9.6,1.5Z"/></svg><span class="sr-only">Happy Painter</span></button>
+                <button type="button" class="dtr-mode" role="radio" aria-checked="false" tabindex="-1" data-mode="corpo" data-title="Corpo Ipsum" data-blurb="Office buzzwords like ‘synergy’, ‘paradigm shift’ and ‘deliverables’." data-btn="Disrupt" title="Corpo Ipsum"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M28.5,28.7c-1.8.8-3-.2-2.8,1.1.1,1.7-.3,3.3-1.4,4.5-1.2,1.2-2.7,1.7-4.3,1.7h-7.6c-3.4,0-5.8.5-7.9-2-.8-.9-1.2-2-1.2-3.2V13.2c0-.7.4-1,1-1h10.5c0,0,5.9,0,5.9,0,1.5,0,3,0,4.5,0,.7.4.5,2.3.5,3.1.5.2,1,0,1.6.1,2.1.2,3.8,1.4,4.7,3.3,1.2,2.4,1,5.2-.4,7.4-.7,1.1-1.8,1.9-3,2.4h0ZM23.6,30.8V14.5s-9.2,0-9.2,0H5.3c0,0,0,15.8,0,15.8,0,1.1.3,2,1.1,2.7.6.5,1.2.9,2.1.9h12c1.7,0,3.1-1.4,3.1-3h0ZM30.6,23.1c.3-1.8-.2-3.6-1.6-4.7-.9-.8-2.2-.9-3.4-.7v9.2c.9.2,1.7,0,2.5-.4,1.3-.7,2.2-1.8,2.4-3.4h0Z"/> <path d="M10.4,10.3c-.9-1.4-.8-3.5,0-4.7l1.2-1.8c.4-.7,0-1.6-.4-2.2-.2-.3-.3-.5-.3-.8,0-.2.2-.4.5-.6.5-.3,1-.2,1.3.2,1.2,1.6,1.2,3.7,0,5.3-1.4,1.8-1.3,2.2-.7,4.1.1.4-.2.8-.5.9-.4.1-1,0-1.2-.4h0Z"/> <path d="M17.8,8.5l.4,1.4c.1.4-.4.8-.7.8-.5.1-.9,0-1.2-.5-.9-1.8-.7-3.9.7-5.5,2-2.2-.9-3.4.5-4.5.4-.3,1.1-.3,1.4.2.6.9,1,2.1.8,3.2-.4,2.2-2.4,3-1.9,4.8h0Z"/></svg><span class="sr-only">Corpo Ipsum</span></button>
+              </div>
+              <div class="dtr-mode-info">
+                <p class="dtr-mode-title" data-dtr-title>Lorem Ipsum</p>
+                <p class="dtr-mode-blurb" data-dtr-blurb>The ‘Old Reliable’: classic, classy, and confusing since the 1500s.</p>
+              </div>
+              <p class="dtr-label">Options</p>
+              <div class="dtr-opts">
+                <button type="button" class="dtr-opt dtr-opt--caps" data-opt="caps" aria-pressed="false"><span class="dtr-opt-glyph" aria-hidden="true">a → A</span><span class="dtr-opt-label">Force capitalize first letter</span></button>
+                <button type="button" class="dtr-opt dtr-opt--nums" data-opt="nums" aria-pressed="false"><span class="dtr-opt-glyph" aria-hidden="true">3 → 8</span><span class="dtr-opt-label">Randomize numbers</span></button>
+                <button type="button" class="dtr-opt dtr-opt--single" data-opt="single" aria-pressed="true"><span class="dtr-opt-glyph" aria-hidden="true">1 - 1</span><span class="dtr-opt-label">Preserve single digits</span></button>
+                <button type="button" class="dtr-opt dtr-opt--cliche" data-opt="cliche" aria-pressed="false" data-lorem-only><span class="dtr-opt-label">Avoid clichés (lorem, ipsum, sit, amet…)</span><span class="dtr-opt-note">Only in Lorem Ipsum</span></button>
+              </div>
+              <div class="dtr-actions">
+                <button type="button" class="dtr-go" data-dtr-go>Latinize</button>
+                <button type="button" class="dtr-reset" data-dtr-reset>Original</button>
+              </div>
+              <p class="dtr-note">Runs in your browser, with a sample of the app’s own word banks.</p>
+              <p class="sr-only" aria-live="polite" data-dtr-live></p>
+            </div>
+          </div>
+          <ol class="objectives">
+            <li class="objective"><h3>About the same length</h3><p>Each word is swapped for one of a similar length from the bank you picked, so lines break in the same place.</p></li>
+            <li class="objective"><h3>Capitals and punctuation</h3><p>If the original word starts with a capital or is all caps, the new one does too. Commas, periods and brackets stay where they were.</p></li>
+            <li class="objective"><h3>Numbers</h3><p>Figures get shuffled or replaced digit by digit. Single digits, like the ones in a numbered list, can stay the same so your list doesn’t turn into 8, 4, 9.</p></li>
+          </ol>
+      </div>
+    </section>
+
+    <section class="case-section is-night tone-night" aria-labelledby="dtr-path">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-path" class="rise chapter-title">From the first sketch to the final app</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <p class="statement-text">The first version in Figma was basically a form. Each version tried to make the tool clearer and more enjoyable to use for a designer.</p>
+          <ol class="dtr-steps" tabindex="0" aria-label="From the first sketch to the final app">
+            <li>
+              <figure><img src="../assets/img/dtr-step-wire-402.webp" srcset="../assets/img/dtr-step-wire-402.webp 402w" sizes="(max-width: 760px) 62vw, 240px" width="402" height="874" alt="First wireframe: a blue drop zone, a grid of randomize strategies and a Process File button" loading="lazy" decoding="async"></figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">01</span> Wireframe</h3>
+              <p>A drop zone and a list of strategies. It worked, but it looked like a settings page.</p>
+            </li>
+            <li>
+              <figure><img src="../assets/img/dtr-step-bw-402.webp" srcset="../assets/img/dtr-step-bw-402.webp 402w" sizes="(max-width: 760px) 62vw, 240px" width="402" height="874" alt="Black and white iteration: “Drag your deck here” on black, a single Scramble card below" loading="lazy" decoding="async"></figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">02</span> Black and white</h3>
+              <p>The drop zone took over the whole top of the screen, and the modes showed up one at a time with a one-line description.</p>
+            </li>
+            <li>
+              <figure><img src="../assets/img/dtr-step-lime-402.webp" srcset="../assets/img/dtr-step-lime-402.webp 402w" sizes="(max-width: 760px) 62vw, 240px" width="402" height="874" alt="Iteration with a lime accent: a grid of six modes with icons and a “Bacconize!” button" loading="lazy" decoding="async"></figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">03</span> A voice</h3>
+              <p>Lorem Ipsum is the standard, but the design community has been making up filler text for fun for years. Each mode got a word bank around a popular topic, its own icon and its own button, like “Bacconize!”.</p>
+            </li>
+            <li>
+              <figure><img src="../assets/img/dtr-step-loaded-402.webp" srcset="../assets/img/dtr-step-loaded-402.webp 402w" sizes="(max-width: 760px) 62vw, 240px" width="402" height="874" alt="Loaded state: “LOADED example.pptx”, a row of mode icons, Scramble selected and a “Shuffle it” button" loading="lazy" decoding="async"></figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">04</span> Loaded</h3>
+              <p>A state that confirms the file is in before you pick the strategy.</p>
+            </li>
+            <li>
+              <figure><img src="../assets/img/dtr-step-final-402.webp" srcset="../assets/img/dtr-step-final-402.webp 402w" sizes="(max-width: 760px) 62vw, 240px" width="402" height="874" alt="Final design: yellow LOADED header, a preview of Lorem Ipsum text, three tiles for capitals and numbers, and a Latinize button" loading="lazy" decoding="async"></figure>
+              <h3><span class="dtr-step-no" aria-hidden="true">05</span> Final</h3>
+              <p>Black, gray and yellow, a live preview, and three switches for figures and capitals.</p>
+            </li>
+          </ol>
+          <div class="dtr-icon-block">
+            <div class="dtr-icon-text"><h3>The icon</h3><p>A serif “A” inside arrows that turn around it, like text that changes but stays in its place. The yellow arrow is the one that marks the change.</p></div>
+            <ul class="dtr-icon-row">
+            <li><img src="../assets/img/dtr-icon-study-1-600.webp" srcset="../assets/img/dtr-icon-study-1-300.webp 300w, ../assets/img/dtr-icon-study-1-600.webp 600w" sizes="(max-width: 760px) 40vw, 220px" width="600" height="600" alt="Icon study: a serif A inside three circular arrows, one of them yellow" loading="lazy" decoding="async"></li>
+            <li><img src="../assets/img/dtr-icon-study-2-600.webp" srcset="../assets/img/dtr-icon-study-2-300.webp 300w, ../assets/img/dtr-icon-study-2-600.webp 600w" sizes="(max-width: 760px) 40vw, 220px" width="600" height="600" alt="Icon study: the A on a yellow circle inside white arrows" loading="lazy" decoding="async"></li>
+            <li><img src="../assets/img/dtr-icon-study-3-600.webp" srcset="../assets/img/dtr-icon-study-3-300.webp 300w, ../assets/img/dtr-icon-study-3-600.webp 600w" sizes="(max-width: 760px) 40vw, 220px" width="600" height="600" alt="Icon study: the letters A, B and C inside circular arrows" loading="lazy" decoding="async"></li>
+            <li class="is-final"><img src="../assets/img/dtr-app-icon-600.webp" srcset="../assets/img/dtr-app-icon-300.webp 300w, ../assets/img/dtr-app-icon-600.webp 600w" sizes="(max-width: 760px) 40vw, 220px" width="600" height="600" alt="Final app icon: a serif A inside circular arrows, with one yellow arrow" loading="lazy" decoding="async"></li>
+          </ul>
+          </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="dtr-ship">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-ship" class="rise chapter-title">Shipping it</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <p class="statement-text">It started as a Python script for personal use, coded with AI. Turning it into a product took more: a macOS app with drag and drop and license activation through Gumroad. It’s on Gumroad, pay what you want from $12.</p>
+          <ol class="objectives">
+            <li class="objective"><h3>Drag and drop</h3><p>Drop the .pptx on the window, pick a mode and that’s it.</p></li>
+            <li class="objective"><h3>Your original stays safe</h3><p>Every run saves a new copy next to the original, for example MyDeck_RANDOMIZED.pptx.</p></li>
+            <li class="objective"><h3>What it doesn’t do</h3><p>Charts were the hardest part. PowerPoint keeps their data in an embedded Excel sheet that works with its own rules, and changing it gave unpredictable results. So the app only changes text boxes, doesn’t touch charts or text inside images, and the Gumroad page says so.</p></li>
+          </ol>
+          <a class="btn btn--sun btn--lg dtr-buy" href="https://icol.gumroad.com/l/decktxt" target="_blank" rel="noopener">See it on Gumroad<span class="sr-only"> (opens in a new tab)</span> <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+      </div>
+    </section>
+
+    <section class="case-section case-section--last" aria-labelledby="dtr-ref">
+      <div class="wrap">
+        <header class="dot-head">
+          <div class="sky"><h2 id="dtr-ref" class="rise chapter-title">Reflection</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </header>
+        <div class="chapter-body grid">
+            <p class="reflect-lede">The tool came from a need of my own. I defined the problem, designed the interface and directed each iteration, and AI wrote most of the code. The product work was thinking about the people who would use it and buy it: the interface, the icon, the license and the store page.</p>
+            <ul class="reflect-list">
+              <li><h3>What I contributed</h3><p>The idea, the interaction design, the visual system and the icon, plus the direction of the code: I prototyped in Figma, tested each version and told the AI what to change, from the first script to the packaged app.</p></li>
+              <li><h3>What I take away</h3><p>That with AI, a designer with a clear problem can go from a prototype to a working product. And that fun adds something: the modes with personality give the tool its character, and they were the part I enjoyed designing the most.</p></li>
+            </ul>
+          </div>
+      </div>
+    </section>
+    <section class="other-work is-night" aria-labelledby="other-title">
+      <div class="wrap">
+        <div class="titled">
+          <div class="sky"><h2 id="other-title" class="rise display-2" style="padding-bottom:.16em">Other work</h2></div>
+          <span class="horizon" aria-hidden="true"></span>
+        </div>
+        <ul class="grid projects">
+          <li class="project ">
+            <a class="project-link" href="../radio-a-domicilio/">
+              <div class="project-media" data-lottie="../assets/lottie/LzoOJsiAnZTMUyRsHiyCzTp4XY.json"><img class="poster" src="../assets/img/rad-brand-960.webp" srcset="../assets/img/rad-brand-480.webp 480w, ../assets/img/rad-brand-960.webp 960w, ../assets/img/rad-brand-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="933" alt="" loading="lazy" decoding="async"><span class="card-go"><span class="go go--sun" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></span></div>
+              <div class="project-meta">
+                <h3 class="project-title">Radio a Domicilio</h3>
+                <p class="project-role">Brand, web and campaigns · 2023–2024</p>
+              </div>
+            </a>
+          </li>
+          <li class="project ">
+            <a class="project-link" href="../invest-in-bogota/">
+              <div class="project-media" data-lottie="../assets/lottie/xMkFo0SEeC5T5e9mvolD6PBvXW8.json"><img class="poster" src="../assets/img/iib-social-grid-960.webp" srcset="../assets/img/iib-social-grid-480.webp 480w, ../assets/img/iib-social-grid-960.webp 960w, ../assets/img/iib-social-grid-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="1600" height="940" alt="" loading="lazy" decoding="async"><span class="card-go"><span class="go go--sun" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></span></div>
+              <div class="project-meta">
+                <h3 class="project-title">Invest in Bogotá</h3>
+                <p class="project-role">Campaigns, presentations and web · 2025</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact is-night">
+    <div class="wrap">
+      <div class="sky"><h2 class="rise contact-title">Let’s make magic!</h2></div>
+      <span class="horizon" aria-hidden="true"></span>
+      <p class="contact-sub">Working together to achieve greatness</p>
+      <p class="contact-facts">GMT−5 · English and Spanish · Open to full-time roles and freelance projects</p>
+      <div class="email-row">
+          <span class="email-address">nicolasbarbosa.us@gmail.com</span>
+          <button class="btn copy-btn" type="button" data-copy="nicolasbarbosa.us@gmail.com" aria-label="Copy email address">
+            <span class="when-idle"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-copy"/></svg> Copy</span>
+            <span class="when-done"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Copied</span>
+          </button>
+          <span class="sr-only" role="status" data-copy-status></span>
+        </div>
+      <div class="contact-actions">
+        <div class="cta-group">
+          <a class="btn btn--sun btn--lg" href="mailto:nicolasbarbosa.us@gmail.com">Let’s talk <span class="go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 40 40" focusable="false"><circle cx="20" cy="20" r="18.6" pathLength="1"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-go"/></svg></span></a>
+          <a class="btn btn--line btn--lg" href="../assets/cv/NMB%202025%20CV%20EN%20v3.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in a new tab)</span> <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-download"/></svg></a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/nicolasmb" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://www.behance.net/NicolasMB" target="_blank" rel="noopener" aria-label="Behance (opens in a new tab)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer-bar">
+        <p>Created with passion, love, and design <span class="heart">♥</span></p>
+        <div class="footer-end">
+          <a class="lang-switch" href="../es/deck-randomizer/" hreflang="es" lang="es" data-lang-switch>Español</a>
+          <a href="https://www.be.net/nicolasmb">© 2026 Nicolás Mogollón Barbosa</a>
+        </div>
+      </div>
+    </div>
+    <div class="end-mark" aria-hidden="true" data-reveal><svg class="end-logo" viewBox="0 0 119.912 22" focusable="false"><path style="--i: 0" d="M18.221 22 C 17.145 22 16.154 21.367 15.764 20.374 C 14.93 18.258 12.853 16.757 10.427 16.757 C 8.002 16.757 5.924 18.258 5.09 20.374 C 4.699 21.367 3.709 22 2.634 22 C 0.771 22 -0.499 20.137 0.19 18.42 C 1.806 14.383 5.785 11.522 10.427 11.522 C 15.07 11.522 19.049 14.383 20.665 18.42 C 21.351 20.135 20.084 22 18.221 22 Z"/><path style="--i: 1" d="M24.384 19.382 C 24.384 17.945 25.561 16.779 27.012 16.779 C 28.463 16.779 29.639 17.945 29.639 19.382 C 29.639 20.82 28.463 21.986 27.012 21.986 C 25.561 21.986 24.384 20.82 24.384 19.382 Z"/><path style="--i: 2" d="M35.346 22 L 35.45 22 C 36.575 22 37.549 21.27 37.908 20.214 C 38.672 17.967 40.818 16.346 43.337 16.346 L 46.13 16.346 C 46.161 16.346 46.192 16.346 46.223 16.345 C 47.639 16.295 48.771 15.144 48.771 13.729 C 48.771 12.314 47.639 11.162 46.223 11.113 C 46.192 11.111 46.161 11.111 46.13 11.111 L 43.337 11.111 C 38.452 11.111 34.3 14.28 32.864 18.653 C 32.322 20.306 33.59 22 35.346 22 Z"/><path style="--i: 3" d="M70.547 22 L 70.438 22 C 69.307 22 68.328 21.267 67.968 20.205 C 67.2 17.941 65.039 16.308 62.5 16.308 C 59.961 16.308 57.802 17.941 57.034 20.205 C 56.674 21.267 55.695 22 54.564 22 L 54.455 22 C 52.707 22 51.445 20.314 51.983 18.665 C 53.417 14.264 57.589 11.073 62.5 11.073 C 67.411 11.073 71.585 14.264 73.017 18.665 C 73.555 20.314 72.293 22 70.545 22 Z"/><path style="--i: 4" d="M81.572 2.687 L 81.572 19.382 C 81.572 20.828 80.39 22 78.931 22 C 77.472 22 76.289 20.828 76.289 19.382 L 76.289 2.618 C 76.289 1.189 77.444 0.028 78.879 0 C 80.36 -0.027 81.572 1.218 81.572 2.686 Z"/><path style="--i: 5" d="M98.143 22 L 98.038 22 C 96.914 22 95.939 21.27 95.58 20.214 C 94.816 17.967 92.67 16.346 90.152 16.346 L 87.358 16.346 C 87.327 16.346 87.296 16.346 87.265 16.345 C 85.849 16.295 84.717 15.144 84.717 13.729 C 84.717 12.314 85.849 11.162 87.265 11.113 C 87.296 11.111 87.327 11.111 87.358 11.111 L 90.152 11.111 C 95.037 11.111 99.188 14.28 100.624 18.653 C 101.166 20.306 99.898 22 98.143 22 Z"/><path style="--i: 6" d="M106.486 22 L 106.59 22 C 107.715 22 108.689 21.27 109.048 20.214 C 109.813 17.967 111.958 16.346 114.477 16.346 L 117.27 16.346 C 117.301 16.346 117.333 16.346 117.364 16.345 C 118.779 16.295 119.912 15.144 119.912 13.729 C 119.912 12.314 118.779 11.162 117.364 11.113 C 117.333 11.111 117.301 11.111 117.27 11.111 L 114.477 11.111 C 109.592 11.111 105.44 14.28 104.005 18.653 C 103.462 20.306 104.73 22 106.486 22 Z"/></svg></div>
+  </footer>
+  <div class="vt-horizon" aria-hidden="true"></div>
+</body>
+</html>
