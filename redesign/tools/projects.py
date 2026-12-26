@@ -604,3 +604,14 @@ MIR = {
   reflect=[('Back up before you get curious', 'Rooting from memory meant every risky experiment had a way back.'), ('Check what you take for granted', 'Two things I believed were wrong: the camera was USB, not on the board, and WebGL was blocked by a setting, not the hardware. Checking them changed the architecture.'), ('Keep the old version running', 'Having the old and the new version side by side let me decide by looking at both, without relying on memory.'), ('Take back what doesn’t work', 'Gestures, the music dock and three proposals that were already merged came out because they made the mirror worse. The proposals are kept under a tag in the code, in case one is useful again.')],
  ),
 }
+
+# ------------------------------------------------------------------ Illustrator scripts (own products, cards only: they open on Gumroad)
+# Facts from the product pages (icol.gumroad.com), read 2026-12-25. V19: texts approved by the owner, 2026-12-25.
+SCRIPTS = [
+ dict(img='script-grid', url='https://icol.gumroad.com/l/ultimategrid', title='Ultimate Grid',
+      es='Arma la retícula de una mesa de trabajo, o de todas a la vez, desde una sola ventana: márgenes, columnas, filas y medianiles.',
+      en='Sets up the grid of one artboard, or all of them at once, from a single window: margins, columns, rows and gutters.'),
+ dict(img='script-facebook', url='https://icol.gumroad.com/l/faceb2025', title='Artboard Toolkit for Facebook',
+      es='Agrega al documento mesas de trabajo con los tamaños de Facebook, y con guías para que nada importante quede cortado.',
+      en='Adds artboards in Facebook’s sizes to your document, with guides so nothing important gets cropped.')]
+SCRIPT_KIND = {'es': 'Script para Illustrator 2025 · Gumroad', 'en': 'Script for Illustrator 2025 · Gumroad'}

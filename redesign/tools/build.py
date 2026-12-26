@@ -21,6 +21,7 @@ PARTS = HERE / 'parts'
 OUT = HERE.parent / 'a-v3'   # a-v2 is frozen (see redesign/a-v2 and branch backup/a-v2-2026-11-17)
 REPO_FROM_SITE = '../../'
 ABS_ROOT = None   # set to '/' once promoted: the 404 is served at any URL, so it needs root-absolute paths
+SHOW_MIRROR = False  # MirrorOS is hidden (owner, 25-dic): no card, no links, not in the sitemap. Its pages are still built, unlinked and noindex, to work on them here. True brings it all back.
 LINK_INDEX = True  # prototype previews (raw.githack, file://) cannot open folders: link to .../index.html. False on Netlify.
 BASE = 'https://nicolasmb.com/'
 ASSET_V = hashlib.sha1((OUT / 'assets' / 'site.css').read_bytes() + (OUT / 'assets' / 'site.js').read_bytes()).hexdigest()[:10]
@@ -95,7 +96,7 @@ T = {
   clients='Organizations that trust my work', career='Career path',
   roles=[
    ('Jan 2026 - Current', 'Graphic Designer, Creative', 'ReloQuest', [
-      'Redesigned the interface of ReloQuest’s main website.',
+      'Redesigned the interface of ReloQuest’s B2C website.',
       'Produce brand videos and now integrate AI video tools into the production workflow.',
       'Design social media graphics as well as digital and print collateral.',
       'Create print pieces such as backdrops, plus mockups that show each design in context.'], None),
@@ -188,7 +189,7 @@ T = {
   clients='Organizaciones que confían en mi trabajo', career='Trayectoria',
   roles=[
    ('Ene 2026 - Actual', 'Diseñador gráfico, creativo', 'ReloQuest', [
-      'Rediseñé la interfaz del sitio web principal de ReloQuest.',
+      'Rediseñé la interfaz del sitio web B2C de ReloQuest.',
       'Produzco videos de marca y ahora integro herramientas de video con IA en el flujo de producción.',
       'Diseño piezas gráficas para redes sociales, así como material publicitario digital e impreso.',
       'Creo piezas impresas como <i>backdrops</i>, además de <i>mockups</i> que muestran cada diseño en contexto.'], None),
@@ -570,7 +571,7 @@ def work_tiles(t, home):
 
 
 from review import REVIEW, APPLIED
-from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_BANKS, DTR_LOREM_CLICHES, MIR
+from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_BANKS, DTR_LOREM_CLICHES, MIR, SCRIPTS, SCRIPT_KIND
 
 
 def mark_review(html):
@@ -787,11 +788,11 @@ def case_cover(t, h, title, shape, desc, facts, media, sun=False, stage=''):
 
 
 # "Other work" links to the next two projects in this order, so every project appears exactly twice.
-WORK_ORDER = ['radio-a-domicilio', 'invest-in-bogota', 'vende-digital', 'infinited', 'col40-2018', 'pro-surge-ja', 'deck-randomizer', 'mirror-os']
+WORK_ORDER = ['radio-a-domicilio', 'invest-in-bogota', 'vende-digital', 'infinited', 'col40-2018', 'pro-surge-ja', 'deck-randomizer'] + (['mirror-os'] if SHOW_MIRROR else [])
 
 
 def other_work(t, h, slug):
-    i = WORK_ORDER.index(slug)
+    i = WORK_ORDER.index(slug) if slug in WORK_ORDER else -1
     nxt = [WORK_ORDER[(i + k) % len(WORK_ORDER)] for k in (1, 2)]
     others = ''.join(project(t, h, s, 'project--square' if s in ('infinited', 'col40-2018') else '', '(max-width: 760px) 100vw, 50vw', small=True) for s in nxt)
     return f'''
@@ -807,7 +808,7 @@ def other_work(t, h, slug):
     </section>'''
 
 
-def case_shell(lang, slug, meta, client, client_ink, main_html, own=None):
+def case_shell(lang, slug, meta, client, client_ink, main_html, own=None, robots=None):
     """`own`: name of the stylesheet and script that only this case loads (assets/<own>.css and .js)."""
     t = dict(T[lang], _lang=lang)
     depth = 1 if lang == 'en' else 2
@@ -827,7 +828,7 @@ def case_shell(lang, slug, meta, client, client_ink, main_html, own=None):
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': t['work_title'], 'item': BASE + ('' if lang == 'en' else 'es/')},
             {'@type': 'ListItem', 'position': 2, 'name': PJ[slug]['title'], 'item': url}]}]}, ensure_ascii=False)
-    html = page(lang, depth, body, meta(t)[0], meta(t)[1], alts, 'page-chapters')
+    html = page(lang, depth, body, meta(t)[0], meta(t)[1], alts, 'page-chapters', robots=robots)
     if own:
         up = '../' * depth + 'assets/'
         v = lambda f: hashlib.sha1((OUT / 'assets' / f).read_bytes()).hexdigest()[:10]
@@ -1414,8 +1415,32 @@ PRODUCTS_LEDE = {'en': 'My own products, each one born from a real problem. I de
                  'es': 'Productos propios que nacen de un problema real. Los diseño y los construyo.'}
 
 
+def script_cards(lang, t):
+    """Small products without a case study: a card that opens their Gumroad page."""
+    return ''.join(f'''
+          <li class="project project--script">
+            <a class="project-link" href="{s['url']}" target="_blank" rel="noopener">
+              <div class="project-media">{pic(s['img'], '(max-width: 760px) 100vw, 50vw')}<span class="card-go">{go("go--sun")}</span></div>
+              <div class="project-meta">
+                <h3 class="project-title">{s['title']}</h3>
+                <p class="project-role">{SCRIPT_KIND[lang]}<span class="sr-only"> {t['new_tab']}</span></p>
+              </div>
+            </a>
+            <p class="product-desc">{s[lang]}</p>
+          </li>''' for s in SCRIPTS)
+
+
 def products_section(lang, t, h):
     c = DTR[lang]
+    mirror = f'''        {P.format('MirrorOS (V18): tarjeta nueva en "Product design" con su frase')}
+        <div class="product-feature product-feature--flip grid">
+          <ul class="grid projects">{project(t, h, 'mirror-os', 'project--feature', '(max-width: 760px) 100vw, 58vw')}
+          </ul>
+          <div class="product-side">
+            <p class="product-desc">{MIR[lang]['side']}</p>
+          </div>
+        </div>
+''' if SHOW_MIRROR else ''
     icons = ''.join(f'<li title="{title}">{dtr_icon(icon)}<span class="sr-only">{title}</span></li>' for _, icon, title, _, _ in DTR_MODES)
     return f'''<section id="products" class="products" aria-labelledby="products-title">
       <div class="wrap">
@@ -1433,14 +1458,8 @@ def products_section(lang, t, h):
             <ul class="dtr-icons" aria-label="{c['demo_mode']}">{icons}</ul>
           </div>
         </div>
-        {P.format('MirrorOS (V18): tarjeta nueva en "Product design" con su frase')}
-        <div class="product-feature product-feature--flip grid">
-          <ul class="grid projects">{project(t, h, 'mirror-os', 'project--feature', '(max-width: 760px) 100vw, 58vw')}
-          </ul>
-          <div class="product-side">
-            <p class="product-desc">{MIR[lang]['side']}</p>
-          </div>
-        </div>
+{mirror}        <ul class="grid projects scripts">{script_cards(lang, t)}
+        </ul>
       </div>
     </section>'''
 
@@ -1722,7 +1741,7 @@ def mir_main(t, h):
 
 
 def case_mir(lang):
-    return case_shell(lang, 'mirror-os', lambda t: (MIR[lang]['title'], MIR[lang]['meta']), '#ff7a45', '#b23f14', mir_main)
+    return case_shell(lang, 'mirror-os', lambda t: (MIR[lang]['title'], MIR[lang]['meta']), '#ff7a45', '#b23f14', mir_main, robots=None if SHOW_MIRROR else 'noindex')
 
 
 # ------------------------------------------------------------------ 404 (one file, both languages)
@@ -1784,7 +1803,7 @@ for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surg
 write('404.html', lost())
 print('built', ASSET_V, sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*.html')))
 
-SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/', 'deck-randomizer/', 'mirror-os/']
+SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/', 'deck-randomizer/'] + (['mirror-os/'] if SHOW_MIRROR else [])
 urls = ''.join(f'''
   <url><loc>{BASE}{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>
   <url><loc>{BASE}es/{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>''' for sl in SLUGS)

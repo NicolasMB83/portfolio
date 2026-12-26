@@ -1390,5 +1390,25 @@
    800,
    1200
   ]
+ },
+ "local:script-grid": {
+  "name": "script-grid",
+  "w": 1281,
+  "h": 721,
+  "sizes": [
+   640,
+   960,
+   1281
+  ]
+ },
+ "local:script-facebook": {
+  "name": "script-facebook",
+  "w": 1281,
+  "h": 721,
+  "sizes": [
+   640,
+   960,
+   1281
+  ]
  }
 }

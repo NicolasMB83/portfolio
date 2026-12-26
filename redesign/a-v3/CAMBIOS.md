@@ -188,6 +188,12 @@ Colombia 4.0, apertura (25-dic, pedido del dueño): los momentos 2 y 3 son uno s
 
 Colombia 4.0, fondo (25-dic, pedido del dueño): el naranja se vuelve el azul de la página entre el momento 1 y el 2, no después. El naranja se recoge hacia el post como una luz que baja (`.cx-field`, un degradado radial que se encoge) y los bordes pasan por el magenta de la campaña oscurecido, para que el medio no quede café ni ladrillo. Sale el campo naranja de borde duro que se cerraba antes del momento 3.
 
+MirrorOS, oculto (25-dic, pedido del dueño; solo local, sin commit ni push): fuera del inicio, de "Otros trabajos" y del sitemap, en los dos idiomas. Las páginas se siguen generando, sin enlaces y con `noindex`, para trabajar en ellas. Todo vuelve con `SHOW_MIRROR = True` en `build.py`. Antes de publicar con MirrorOS oculto, no subir `mirror-os/` ni `es/mirror-os/`.
+
+Scripts de Illustrator (25-dic; V19, textos aprobados por el dueño; solo local): "Ultimate Grid" y "Artboard Toolkit for Facebook" entran en "Diseño de producto" como tarjetas pequeñas bajo Deck Text Randomizer. Abren su página de Gumroad en otra pestaña; sin caso de estudio (el dueño: no lo necesitan). El dueño eligió sus portadas de Gumroad (opción B) sobre las dibujadas (A, en `proto-mockups/prod-cards.html`). Datos en `SCRIPTS` (`projects.py`), `script_cards()` en `build.py`, `.scripts` en `site.css`, imágenes con `tools/script_images.py`. No se muestran precios ni ventas.
+
+Experiencia, ReloQuest (25-dic, pedido del dueño; solo local): "ReloQuest’s main website" pasa a "ReloQuest’s B2C website"; en español, "del sitio web principal" pasa a "del sitio web B2C".
+
 Infinited (25-dic, aprobado e integrado en EN y ES): el muro sin fin. `inf_main()` e `INF_ROWS` en `build.py`, `assets/inf.css`, `assets/inf.js` (`own='inf'`). Maqueta de origen: `proto-mockups/inf-wall.html` (no volver a correr `inf_wall_build.py`, `inf_build.py` ni `inf_options.py`: recortan de la página anterior). La versión de los anillos (`proto-mockups/inf.html`) queda como registro, no elegida.
 - Orden: apertura (0,6 pantallas) → Proceso, con las tres fases en la misma línea → galería sin `inf-overview` y con redes sociales compacta (`.posts-grid`) → cierre (0,6 pantallas) con "Yo escalo con Infinited" encendida junto a los resultados.
 - Textos: los publicados, sin cambios. El título "Results" / "Resultados" queda como nombre accesible del cierre.
