@@ -38,7 +38,7 @@
 .is-live :is(.vp-dim, .vp-pink, .vp-shade) { position: absolute; inset: 0; pointer-events: none; }
 .vp-pink { background: var(--pink); }
 .is-live .vp-logo { width: 489px; max-width: none; height: 231px; overflow: visible; }
-.vp-logo g { fill: var(--bl); stroke: var(--ol); stroke-width: 20; stroke-linejoin: round; paint-order: stroke; } .vp-logo .f { fill: var(--fu); }
+.vp-logo g { fill: var(--bl); } .vp-logo .in { fill: var(--ol); } .vp-logo .o { stroke: var(--ol); stroke-width: 23; stroke-linejoin: round; }   /* as in the original: one white outline behind the whole logo, never over a letter */ .vp-logo .f { fill: var(--fu); }
 .vp-shade { opacity: 0; background: linear-gradient(transparent var(--a), var(--dk) var(--b)); }
 .is-live .vp-copy { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: clamp(26px, 4.2svh, 46px); }
 .is-live .vp-say { position: absolute; inset: 0 0 auto; margin-inline: auto; opacity: 0; }
