@@ -13,7 +13,7 @@ Paths inside the markup use tokens that page() resolves for each page's depth:
     @R/  -> the root of the repository    (files that live outside a-v2: CV, video, banners)
 When the site is promoted to the repository root, set REPO_FROM_SITE = ''.
 """
-import re, json, hashlib, pathlib, sys
+import re, json, hashlib, os, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -22,8 +22,11 @@ OUT = HERE.parent / 'a-v3'   # a-v2 is frozen (see redesign/a-v2 and branch back
 REPO_FROM_SITE = '../../'
 ABS_ROOT = None   # set to '/' once promoted: the 404 is served at any URL, so it needs root-absolute paths
 SHOW_MIRROR = False  # MirrorOS is hidden (owner, 25-dic): no card, no links, not in the sitemap. Its pages are still built, unlinked and noindex, to work on them here. True brings it all back.
+PUBLISH = os.environ.get('PUBLISH_TO')   # set by tools/publish.py: write the live site there, with real addresses, no notes in the HTML and no hidden pages
 LINK_INDEX = True  # prototype previews (raw.githack, file://) cannot open folders: link to .../index.html. False on Netlify.
 BASE = 'https://nicolasmb.com/'
+if PUBLISH:
+    OUT, REPO_FROM_SITE, ABS_ROOT, LINK_INDEX = pathlib.Path(PUBLISH), '', '/', False
 ASSET_V = hashlib.sha1((OUT / 'assets' / 'site.css').read_bytes() + (OUT / 'assets' / 'site.js').read_bytes()).hexdigest()[:10]
 MANIFEST = {v['name']: v for v in json.loads((PARTS / 'img-manifest.json').read_text()).values()}
 
@@ -69,7 +72,7 @@ SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 EMAIL = 'nicolasbarbosa.us@gmail.com'
 CV = '@R/assets/cv/NMB%202025%20CV%20EN%20v3.pdf'
 FIGMA = 'https://www.figma.com/deck/A2FLZyFCZUkYItYyTG2Tgn/Portfolio-indepth-aug-25--Copy-?node-id=1-2107&amp;t=LsYBkuOOnqmHxrCe-1'
-LOTTIE = 'https://framerusercontent.com/assets/{}.json'   # the only remaining Framer dependency (see PROPUESTAS.md)
+LOTTIE = '@A/lottie/{}.json'   # the three cover animations, self-hosted (25-dic): nothing on the site loads from Framer
 P = '<!-- PROPUESTA DE TEXTO: {} -->'
 ES_DRAFT = '<!-- Español: traducción fiel del inglés (aprobada la terminología del punto D) -->'
 
@@ -606,6 +609,8 @@ def page(lang, depth, body, title, desc, alternates, body_cls='', robots=None, a
     html = mark_review(html)
     if LINK_INDEX:
         html = re.sub(r'href="(\.\.?/(?:[^"#:]*/)?)(#[^"]*)?"', lambda m: f'href="{m.group(1)}index.html{m.group(2) or ""}"', html)
+    if PUBLISH:   # the notes for the owner stay in the repository
+        html = re.sub(r'[ \t]*<!--(?!\[if).*?-->[ \t]*\n?', lambda m: '\n' if m[0].endswith('\n') and not m[0].startswith((' ', '\t')) else '', html, flags=re.S)
     return html
 
 
@@ -1798,6 +1803,7 @@ write('es/invest-in-bogota/index.html', case_iib('es'))
 write('radio-a-domicilio/index.html', case_rad('en'))
 write('es/radio-a-domicilio/index.html', case_rad('es'))
 for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surge-ja', case_ps), ('col40-2018', case_col), ('deck-randomizer', case_dtr), ('mirror-os', case_mir)):
+    if PUBLISH and slug == 'mirror-os' and not SHOW_MIRROR: continue
     write(f'{slug}/index.html', fn('en'))
     write(f'es/{slug}/index.html', fn('es'))
 write('404.html', lost())
@@ -1809,9 +1815,15 @@ urls = ''.join(f'''
   <url><loc>{BASE}es/{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>''' for sl in SLUGS)
 write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-write('_headers', '''# Netlify headers. Assets never change under the same URL: the .css and .js files carry ?v=<hash>;
-# an image or font that changes must get a new file name.
-/assets/*
+write('_headers', '''# Netlify headers. These never change under the same URL: an image, font or animation that changes must get a new file name.
+# The .css and .js files are left out (Netlify's default: always checked), and so is the CV, which keeps its name.
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/lottie/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*
@@ -1821,5 +1833,5 @@ write('_headers', '''# Netlify headers. Assets never change under the same URL: 
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000
   # Report-only until it is checked on the live site (it cannot be tested before publishing):
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.giphy.com; media-src 'self' https://*.giphy.com; connect-src 'self' https://api.giphy.com https://framerusercontent.com; frame-src 'self'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.giphy.com; media-src 'self' https://*.giphy.com; connect-src 'self' https://api.giphy.com; frame-src 'self'; base-uri 'self'; form-action 'none'
 ''')
