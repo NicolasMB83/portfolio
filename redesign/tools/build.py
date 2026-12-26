@@ -1177,7 +1177,7 @@ def vd_main(t, h):
     closing = f'''
     <section class="vp vp--end" aria-label="{t['ch_res']}"><div class="vp-pin">
       {pic('vd-billboard', '(max-aspect-ratio: 9/10) 130vw, 100vw', a['billboard'], 'vp-photo')}<span class="vp-pink" aria-hidden="true"></span>
-      <svg class="vp-logo" viewBox="0 0 489 231" aria-hidden="true" focusable="false"><g>{logo}</g></svg>
+      <svg class="vp-logo" viewBox="0 0 489 231" aria-hidden="true" focusable="false"><use class="o" href="#vd-logo"/><path class="in" d="M285.5 97H345.2L351.6 57.6L276.6 57.5ZM285 126H348V144H285ZM243 110H263V129H243ZM225 153H239V175H225Z"/><g id="vd-logo">{logo}</g></svg>
       <span class="vp-shade" aria-hidden="true"></span><div class="vp-say wrap"><p class="results lede">{c['results']}</p></div>
     </div></section>'''
     change = f'''{P.format('Vende Digital en cuatro actos (2026-11-26): textos nuevos de El cambio, Qué conservé y qué cambié, y el comparador')}
