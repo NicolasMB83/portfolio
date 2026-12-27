@@ -1,0 +1,101 @@
+/* Colombia Tech Week & AI Summit: both brands are built from one pixel square. Only this case loads this file. */
+.page-chapters:not(.is-past-opening) { background: #000; }   /* behind the iPhone's clock */
+.tw { --lime: #96e631; position: relative; }
+.tw--open, .tw--end { color: #fff; background: #000; }
+.tw-pin { position: relative; }
+.tw-number path { fill: var(--lime); }
+.tw-canvas { display: none; }
+.tw-pc { position: relative; display: block; } .tw-pc img { position: relative; display: block; width: 100%; height: auto; max-width: none; border-radius: 6px; }
+.tw-pc::after { content: ""; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }   /* a hairline, so the black pieces keep their edge on black */
+.tw-pc i { position: absolute; inset: 0; border-radius: 6px; opacity: 0; box-shadow: 0 1.9vw 2.6vw rgb(0 0 0 / .6); }   /* the shadow is a layer of its own: it fades as the piece comes down */
+
+.tw-copy { position: relative; }
+.tw-in { container-type: inline-size; width: min(100%, 47%); }
+.tw-copy a { width: max-content; color: inherit; margin: 0; }
+.tw-copy h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.022em; line-height: .92; font-size: min(17cqw, 15svh); margin: 14px 0 clamp(18px, 3.4svh, 34px) -.04em; }
+.tw-copy h1 span { display: block; white-space: nowrap; }
+.tw-copy .case-desc { color: inherit; margin: 0; font-weight: 500; font-size: clamp(1rem, .9rem + .25vw, 1.125rem); line-height: 1.4; max-width: 520px; text-wrap: pretty; }
+.tw-nb { white-space: nowrap; }
+.tw-copy .facts { margin: clamp(18px, 3.2svh, 32px) 0 0; border-top: 0; grid-template-columns: .8fr 1.3fr 1.4fr; column-gap: 16px; max-width: 560px; }
+.tw-copy .facts > div { display: block; border: 0; padding: 0; }
+.tw-copy .facts dt { color: inherit; } .tw-copy .facts dd { font-size: .875rem; line-height: 1.3; font-weight: 600; margin-top: 3px; }
+
+.tw-number { display: block; width: min(100%, calc(46svh * 40 / 11)); height: auto; overflow: visible; }
+.tw-say { max-width: 680px; margin-top: clamp(20px, 4svh, 44px); }
+.tw-count { font-family: var(--font-display); word-spacing: var(--ws-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1.1; }
+.tw-say .results.lede { color: inherit; font-weight: 500; font-size: var(--fs-lead); line-height: 1.4; margin: 14px 0 0; padding: 0; border: 0; max-width: none; }
+
+/* static version: no script, or reduced motion */
+.tw--open:not(.is-live) .tw-pin { min-height: 100svh; display: flex; align-items: center; }
+.tw--open:not(.is-live) .tw-copy { padding-block: 104px 40px; }
+.tw--open:not(.is-live) .tw-pin { position: relative; overflow: clip; }
+.tw--open:not(.is-live) .tw-plane { position: absolute; left: 56%; top: 50%; display: flex; gap: .9vw; transform: translateY(-50%) rotate(-18deg); }
+.tw--open:not(.is-live) .tw-col { display: flex; flex-direction: column; gap: .9vw; width: 15vw; } .tw--open:not(.is-live) .tw-col:nth-child(even) { margin-top: -5vw; }
+.tw--end:not(.is-live) .tw-last { padding-block: var(--section-sm); }
+
+/* live version: one canvas per scene, always sharp */
+.tw.is-live .tw-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.is-live .tw-plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; } .is-live .tw-col { display: contents; }
+.is-live .tw-pc { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.is-live .tw-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .tw-copy { position: absolute; inset: 0; margin-inline: auto; display: flex; align-items: center; padding-top: 56px; }
+.is-live .tw-last { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; }
+.is-live .tw-number { visibility: hidden; }
+.is-live .tw-say { opacity: 0; }
+
+/* the chapters sit above the opening, on their own paper */
+.tw--open ~ section { position: relative; z-index: 1; }
+.tw--open ~ .case-section:not(.is-night) { background: var(--paper); }
+.tw-week.is-night { margin-bottom: 0; } .tw--open ~ .tw-summit.case-section { padding-bottom: var(--section-sm); background: #f4f5f7; }   /* AI Summit's own light grey: its pieces are mostly black */
+.tw-deck li { box-shadow: 0 0 0 1px rgb(13 8 150 / .14); }
+.tw--open ~ .case-section .step-stem { border-radius: 0; }
+
+/* blocks of pieces: a small head and the work, in rows whose parts share one height */
+.tw-stack { display: grid; row-gap: clamp(40px, 5vw, 72px); margin-top: clamp(28px, 3.4vw, 48px); }
+.tw-block { min-width: 0; }
+.tw-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; }
+.tw-head h3 { font-family: var(--font-display); word-spacing: var(--ws-display); font-weight: 600; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.2; }
+.tw-head--text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; margin-bottom: 20px; }
+.tw-head--text h3 { grid-column: 1 / span 5; } .tw-head--text p { grid-column: 6 / span 7; max-width: 62ch; color: var(--on-night-2); }
+.tw-row { display: grid; column-gap: var(--col-gap); row-gap: clamp(32px, 4vw, 56px); align-items: start; }
+.tw-row--week { grid-template-columns: .7068fr 2.4fr; }   /* the widths follow each piece's proportions, so every row ends on one line */
+.tw-row--mail { grid-template-columns: 5fr 7fr; } .tw-row--posts { grid-template-columns: .7068fr 1.6fr 1.6fr; }
+.tw-pair { display: grid; row-gap: clamp(24px, 3vw, 40px); min-width: 0; }
+.tw-block figure, .tw-deck li { overflow: clip; border-radius: var(--radius); }
+.tw-block figure img, .tw-deck img { display: block; width: 100%; height: auto; }
+.tw-mails { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 16px); align-items: start; }
+.tw-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); }
+
+/* carousels, as they are swiped: the drawing runs from one slide into the next, so there is no gap */
+.tw-arrows { display: flex; gap: 8px; } .tw-arrows[hidden] { display: none; }
+.tw-arrows button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.tw-arrows button:last-child .icon { rotate: 180deg; }
+.tw-arrows button:hover { background: var(--ink); color: var(--paper); } .is-night .tw-arrows button:hover { background: var(--on-night); color: var(--night); }
+.tw-arrows button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.tw-slides, .tw-wrapped, .tw-deck { list-style: none; margin: 0; padding: 0; }
+.tw-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--radius); scrollbar-width: none; }
+.tw-slides::-webkit-scrollbar { display: none; }   /* the arrows and the cut slide say there is more */
+.tw-slides li { flex: 0 0 50%; scroll-snap-align: start; } .tw-row--week .tw-slides li { flex-basis: calc(100% / 3); }
+.tw-slides img, .tw-wrapped img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.tw-wrapped { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.tw-wrapped li:first-child { grid-column: span 2; grid-row: span 2; }
+.tw-wrapped img { height: 100%; object-fit: cover; border-radius: var(--radius); }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .tw-in { width: 100%; }
+  .tw-copy h1 { font-size: min(15cqw, 9.5svh); margin: 6px 0 clamp(12px, 2svh, 22px) -.04em; }
+  .tw-copy .case-desc { max-width: 560px; }
+  .is-live .tw-copy { align-items: flex-end; padding: 0 0 clamp(26px, 4.4svh, 46px); }
+  .tw--open:not(.is-live) .tw-pin { flex-direction: column; align-items: stretch; } .tw--open:not(.is-live) .tw-pin { padding-top: 40svh; } .tw--open:not(.is-live) .tw-plane { left: 8%; top: 17svh; gap: 6px; } .tw--open:not(.is-live) .tw-col { width: 21vw; gap: 6px; }
+  .tw-veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(0 0 0 / 0) calc(var(--to, 44%) - 100px), #000 calc(var(--to, 44%) - 6px)); } .tw--open:not(.is-live) .tw-veil { background: linear-gradient(rgb(0 0 0 / 0) 26svh, #000 40svh); } .tw--open:not(.is-live) .tw-copy { padding-block: 24px 40px; }
+}
+@media (max-width: 760px) {
+  .tw-copy .case-desc { font-size: 1rem; line-height: 1.35; } .tw-copy .facts dd { font-size: .8125rem; }   .tw-say .results.lede { font-size: 1.0625rem; }
+  .tw-row--week, .tw-row--mail, .tw-row--posts { grid-template-columns: minmax(0, 1fr); }
+  .tw-slides li, .tw-row--week .tw-slides li { flex-basis: 74%; }
+  .tw-head--text { display: block; } .tw-head--text p { margin-top: 10px; }
+  .tw-deck { grid-template-columns: 1fr 1fr; }
+  .tw-wrapped { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .4) transparent; } .tw-wrapped li { flex: 0 0 74%; scroll-snap-align: start; }
+}
+@media (max-width: 760px) and (max-height: 720px) { .tw-copy .case-desc { font-size: .9375rem; } }
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) { .tw-copy h1 { margin: 4px 0 10px -.04em; } .tw-copy .case-desc { font-size: .8125rem; line-height: 1.3; } .tw-copy .facts { margin-top: 10px; } .tw-copy .facts dd { font-size: .75rem; margin-top: 0; } 

@@ -295,6 +295,7 @@ p, li { text-wrap: pretty; }
 .projects { row-gap: clamp(48px, 6vw, 88px); }
 .project { grid-column: span 7; }
 .project--narrow { grid-column: span 5; }
+.project--third { grid-column: span 4; }
 .project-link { display: block; }
 .project-media {
   position: relative; overflow: clip; isolation: isolate;
@@ -639,7 +640,7 @@ p, li { text-wrap: pretty; }
   .hero { --sun-x: 0px; --sun-r: 48px; }
   .hero .sky .rise { position: relative; z-index: 1; }
   .hero-lead { grid-column: 1 / -1; }
-  .project, .project--narrow { grid-column: 1 / -1; }
+  .project, .project--narrow, .project--third { grid-column: 1 / -1; }
   .project-media { height: auto; aspect-ratio: 4 / 3; }
   .project--square .project-media { aspect-ratio: 1; }
   .client-list { justify-content: flex-start; gap: 28px 36px; }
