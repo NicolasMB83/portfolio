@@ -315,7 +315,7 @@ COL = {
 }
 
 # Colombia Tech Week & AI Summit (27-dic-2026): text from slides 35 to 42 of the owner's Figma deck, V19 (to approve).
-# 20,604 is the figure printed in the Wrapped; Forbes Colombia (11-sep-2025) reports more than 20,000.
+# 20,604 is the figure printed in the Wrapped. Events, cities, investors and countries: Forbes Colombia, 11-sep-2025.
 CTW = {
  'en': dict(
   title='Colombia Tech Week & AI Summit - Nicolas MB',
@@ -326,7 +326,7 @@ CTW = {
   work='Social media, presentations and merch',
   approach='My approach',
   phases=[('Discovery Phase', 'Style research', 'I inherited the visual language of Colombia Tech Week and received the brand manual of AI Summit, both created by the studio LaValentina. The challenge was to adapt both styles and also understand what each one could communicate.'),
-          ('Design and Development', 'Audience and style analysis', 'The audience is tech enthusiasts, so the language had to stay consistent with the brand guidelines. The 2026 editions also needed a more modern approach, for the decks and the promotional packages that look for investment for the next editions.'),
+          ('Design and Development', 'Audience and style analysis', 'The audience is tech enthusiasts, so the language had to stay consistent with the brand guidelines. It also needed a more modern approach, for the decks and the promotional packages that look for investment for the next editions.'),
           ('Testing', 'Design testing', 'I shared the pieces in weekly meetings and got daily feedback from people who worked on previous editions. That way the sales team had enough material to close deals with potential investors with confidence.')],
   onepager='One-pager', deck='Presentation template', mail='Mailings', job='Job opening',
   ais=['5 things to consider before choosing an AI platform', 'RAG, fine-tuning and prompt engineering', 'AI in sales', 'Who the event is for'], prev='Previous', next='Next',
@@ -334,7 +334,7 @@ CTW = {
   wrapped_text='A summary of the year for the companies that invested and took part in the 2025 edition. The idea was to build loyalty with investors, reach a new audience and keep up the interest in an event that broke records and was coming back for more.',
   merch='Merch',
   number='20,604', attendees='attendees in 2025',
-  results='It is the first figure in the Wrapped. The one-pagers presented Colombia Tech Week 2026 and the first AI Summit, held in Bogotá on May 7 and 8.',
+  results='That was 263 events in five cities, with 420 investors and delegations from more than 47 countries. The Wrapped took those results to the companies that took part, and to people who didn’t know the event yet.',
   alts=dict(
     one=['Colombia Tech Week 2026 one-pager: the opportunity, the program and the expected impact', 'AI Summit 2026 one-pager: the opportunity, what you will find and the topics'],
     deck=['Cover with the AI Summit logo and the date', 'Slide for a title and four figures', 'Light slide with six numbered cards', 'Route with four stops on a ribbon', 'Slide for four elements with a strip of photos', 'Closing slide'],
@@ -357,7 +357,7 @@ CTW = {
   work='Redes sociales, presentaciones y merch',
   approach='Mi enfoque',
   phases=[('Fase de descubrimiento', 'Investigación de estilo', 'Heredé el lenguaje visual de Colombia Tech Week y recibí el manual de marca de AI Summit, los dos creados por el estudio LaValentina. El reto era adaptar los dos estilos y también entender qué podía comunicar cada uno.'),
-          ('Diseño y desarrollo', 'Análisis de audiencia y estilo', 'El público es gente entusiasta de la tecnología, así que el lenguaje tenía que ser consistente con los manuales de marca. Las ediciones de 2026 también pedían un enfoque más moderno, para las presentaciones y los paquetes promocionales con los que se busca inversión para las próximas ediciones.'),
+          ('Diseño y desarrollo', 'Análisis de audiencia y estilo', 'El público es gente entusiasta de la tecnología, así que el lenguaje tenía que ser consistente con los manuales de marca. También hacía falta un enfoque más moderno, para las presentaciones y los paquetes promocionales con los que se busca inversión para las próximas ediciones.'),
           ('Pruebas', 'Pruebas de diseño', 'Compartí las piezas en reuniones semanales y recibí comentarios a diario de personas que trabajaron en ediciones anteriores. Así el equipo de ventas tenía suficiente material para cerrar acuerdos con posibles inversionistas con confianza.')],
   onepager='One-pager', deck='Plantilla de presentación', mail='Correos', job='Vacante',
   ais=['5 cosas a tener en cuenta antes de elegir una plataforma de IA', 'RAG, fine-tuning y prompt engineering', 'IA en ventas', 'Para quién es el evento'], prev='Anterior', next='Siguiente',
@@ -365,7 +365,7 @@ CTW = {
   wrapped_text='Un resumen del año para las empresas que invirtieron y participaron en la edición 2025. La idea era fidelizar a los inversionistas, llegar a un público nuevo y mantener el interés en un evento que rompió récords y volvía por más.',
   merch='Merch',
   number='20.604', attendees='asistentes en 2025',
-  results='Es la primera cifra del Wrapped. Los one-pagers presentaron Colombia Tech Week 2026 y el primer AI Summit, que fue en Bogotá el 7 y 8 de mayo.',
+  results='Fueron 263 eventos en cinco ciudades, con 420 inversionistas y delegaciones de más de 47 países. El Wrapped llevó esos resultados a las empresas que participaron y a quienes todavía no conocían el evento.',
   alts=dict(
     one=['One-pager de Colombia Tech Week 2026: la oportunidad, el programa y el impacto esperado', 'One-pager de AI Summit 2026: la oportunidad, qué encontrarás y los temas'],
     deck=['Portada con el logo de AI Summit y la fecha', 'Diapositiva para un título y cuatro cifras', 'Diapositiva clara con seis tarjetas numeradas', 'Ruta con cuatro paradas sobre una cinta', 'Diapositiva para cuatro elementos con una franja de fotos', 'Diapositiva de cierre'],
