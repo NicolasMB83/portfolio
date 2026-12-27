@@ -33,7 +33,7 @@
 .page-chapters:not(.is-past-opening):has(.dk--open:not(.is-live)) { background: #e5b100; }
 .dk--open:not(.is-live) .dk-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ye); padding-bottom: clamp(26px, 4.4svh, 46px); }
 .dk--open:not(.is-live) .dk-app { display: none; }
-.dk--open:not(.is-live) .dk-mark { position: absolute; right: var(--gutter); top: 13svh; width: min(24vw, 34svh); }
+.dk--open:not(.is-live) .dk-mark { position: absolute; right: var(--gutter); top: 15svh; width: min(20vw, 28svh); overflow: visible; }
 .dk--open:not(.is-live) .dk-copy h1 { margin-block: 14px clamp(18px, 3.4svh, 34px); }
 .dk--end:not(.is-live) .dk-pin { display: grid; grid-template-columns: 5fr 6fr; align-items: center; padding-block: var(--section-sm); }
 .dk--end:not(.is-live) .dk-icon { width: min(80%, 60svh); justify-self: center; } .dk--end:not(.is-live) .dk-last { display: block; } .dk--end:not(.is-live) .dk-spot { display: none; }

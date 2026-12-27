@@ -1622,7 +1622,7 @@ def dtr_main(t, h):
     opening = f'''
     <section class="dk dk--open"><script type="application/json" data-dk>{scene}</script><div class="dk-pin">
       <div class="dk-slide">
-        <svg class="dk-mark" viewBox="50 50 924 924" aria-hidden="true" focusable="false"><g class="dk-turn">{DTR_ARROWS}</g>{dtr_letter('A')}</svg>
+        <svg class="dk-mark" viewBox="186.5 176.5 650 650" aria-hidden="true" focusable="false"><g class="dk-turn">{DTR_ARROWS}</g>{dtr_letter('A')}</svg>
         <div class="dk-copy wrap">
           <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
           <h1><span>Deck Text</span> <span>Randomizer</span></h1>
