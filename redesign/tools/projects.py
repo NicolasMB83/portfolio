@@ -314,6 +314,74 @@ COL = {
  ),
 }
 
+# Colombia Tech Week & AI Summit (27-dic-2026): text from slides 35 to 42 of the owner's Figma deck, V19 (to approve).
+# 20,604 is the figure printed in the Wrapped; Forbes Colombia (11-sep-2025) reports more than 20,000.
+CTW = {
+ 'en': dict(
+  title='Colombia Tech Week & AI Summit - Nicolas MB',
+  meta='Colombia Tech Week and AI Summit: social media, presentations, mailings and merch for two technology events.',
+  h1=('Colombia', 'Tech Week', '&amp; AI Summit'),
+  desc='Colombia Tech Week fills one week with hundreds of events for startups, investors and companies, hosted by the community. AI Summit is its artificial intelligence event, created with Truora. I designed social media and one-pagers for both, the AI Summit deck and mailings, and the merch.',
+  year='2025', company='Colombia Tech Week',
+  work='Social media, presentations and merch',
+  approach='My approach',
+  phases=[('Discovery Phase', 'Style research', 'I inherited the visual language of Colombia Tech Week and received the brand manual of AI Summit, both created by the studio LaValentina. The challenge was to adapt both styles and also understand what each one could communicate.'),
+          ('Design and Development', 'Audience and style analysis', 'The audience is tech enthusiasts, so the language had to stay consistent with the brand guidelines. The 2026 editions also needed a more modern approach, for the decks and the promotional packages that look for investment for the next editions.'),
+          ('Testing', 'Design testing', 'I shared the pieces in weekly meetings and got daily feedback from people who worked on previous editions. That way the sales team had enough material to close deals with potential investors with confidence.')],
+  onepager='One-pager', deck='Presentation template', mail='Mailings', job='Job opening',
+  ais=['5 things to consider before choosing an AI platform', 'RAG, fine-tuning and prompt engineering', 'AI in sales', 'Who the event is for'], prev='Previous', next='Next',
+  wrapped='Special “Wrapped” edition 2025',
+  wrapped_text='A summary of the year for the companies that invested and took part in the 2025 edition. The idea was to build loyalty with investors, reach a new audience and keep up the interest in an event that broke records and was coming back for more.',
+  merch='Merch',
+  number='20,604', attendees='attendees in 2025',
+  results='It is the first figure in the Wrapped. The one-pagers presented Colombia Tech Week 2026 and the first AI Summit, held in Bogotá on May 7 and 8.',
+  alts=dict(
+    one=['Colombia Tech Week 2026 one-pager: the opportunity, the program and the expected impact', 'AI Summit 2026 one-pager: the opportunity, what you will find and the topics'],
+    deck=['Cover with the AI Summit logo and the date', 'Slide for a title and four figures', 'Light slide with six numbered cards', 'Route with four stops on a ribbon', 'Slide for four elements with a strip of photos', 'Closing slide'],
+    mail=['AI Summit mailing: what the event offers and the pre-sale list', 'AI Summit mailing: 48 hours to take a pilot to production, with a pre-registration button'],
+    basics=['RAG vs. fine-tuning vs. prompt engineering, explained for leaders', 'Three approaches to get the most out of a model', 'Fine-tuning', 'Prompt engineering', 'RAG', 'Comparison table of the three', 'When to use each one', 'AI Summit, May 7 and 8, 2026, Bogotá'],
+    revenue=['AI is changing revenue strategies', '96% of revenue leaders expect their teams to use AI in 2026', 'Productivity is the new engine of growth', 'Specialized AI vs. general use of AI', 'Results that speak for themselves', 'Invitation to AI Summit'],
+    profiles=['The profiles that will get the most out of AI Summit', 'Roles and key sectors', 'Technology providers and consultants', 'Policymakers', 'There is room for everyone'],
+    ais=['5 things to consider before choosing an AI platform for your company', 'Ease of integration', 'Scalability', 'Capacity for customization', 'Cost and return on investment', 'Ease of use', 'Choosing the right AI platform, with the AI Summit date'],
+    job=['Job opening: GTM Automation and B2B Sales Ops Associate', 'About the role', 'Training during the first two months, no previous experience needed'],
+    wrapped=['Cover of the Colombia Tech Week 2025 Wrapped', '20,604 attendees, 3 thousand of them international', 'Top 5 universities', 'Top 5 companies by number of employees at the events', 'Countries that traveled the farthest: Peru, Mexico, Ecuador, Chile and Argentina',
+             'Best represented sectors', '93 events by or led by women', 'Top 5 events', 'Top 5 workshops', 'The most talked about mistakes', 'The host with the most events: Pygma'],
+    merch=['The printed jersey, seen from the front', 'Mockup: the back of the jersey, with a name and the number 02', 'Mockup: the Playbook 2026 notebook, black with a green woven pattern', 'Mockup: tote bag with the line Keep building the future']),
+ ),
+ 'es': dict(
+  title='Colombia Tech Week y AI Summit - Nicolas MB',
+  meta='Colombia Tech Week y AI Summit: redes sociales, presentaciones, correos y merch para dos eventos de tecnología.',
+  h1=('Colombia', 'Tech Week', '&amp; AI Summit'),
+  desc='Colombia Tech Week llena una semana con cientos de eventos para startups, inversionistas y empresas, organizados por la comunidad. AI Summit es su evento de inteligencia artificial, creado con Truora. Diseñé redes sociales y one-pagers para los dos, la presentación y los correos de AI Summit, y el merch.',
+  year='2025', company='Colombia Tech Week',
+  work='Redes sociales, presentaciones y merch',
+  approach='Mi enfoque',
+  phases=[('Fase de descubrimiento', 'Investigación de estilo', 'Heredé el lenguaje visual de Colombia Tech Week y recibí el manual de marca de AI Summit, los dos creados por el estudio LaValentina. El reto era adaptar los dos estilos y también entender qué podía comunicar cada uno.'),
+          ('Diseño y desarrollo', 'Análisis de audiencia y estilo', 'El público es gente entusiasta de la tecnología, así que el lenguaje tenía que ser consistente con los manuales de marca. Las ediciones de 2026 también pedían un enfoque más moderno, para las presentaciones y los paquetes promocionales con los que se busca inversión para las próximas ediciones.'),
+          ('Pruebas', 'Pruebas de diseño', 'Compartí las piezas en reuniones semanales y recibí comentarios a diario de personas que trabajaron en ediciones anteriores. Así el equipo de ventas tenía suficiente material para cerrar acuerdos con posibles inversionistas con confianza.')],
+  onepager='One-pager', deck='Plantilla de presentación', mail='Correos', job='Vacante',
+  ais=['5 cosas a tener en cuenta antes de elegir una plataforma de IA', 'RAG, fine-tuning y prompt engineering', 'IA en ventas', 'Para quién es el evento'], prev='Anterior', next='Siguiente',
+  wrapped='Edición especial «Wrapped» 2025',
+  wrapped_text='Un resumen del año para las empresas que invirtieron y participaron en la edición 2025. La idea era fidelizar a los inversionistas, llegar a un público nuevo y mantener el interés en un evento que rompió récords y volvía por más.',
+  merch='Merch',
+  number='20.604', attendees='asistentes en 2025',
+  results='Es la primera cifra del Wrapped. Los one-pagers presentaron Colombia Tech Week 2026 y el primer AI Summit, que fue en Bogotá el 7 y 8 de mayo.',
+  alts=dict(
+    one=['One-pager de Colombia Tech Week 2026: la oportunidad, el programa y el impacto esperado', 'One-pager de AI Summit 2026: la oportunidad, qué encontrarás y los temas'],
+    deck=['Portada con el logo de AI Summit y la fecha', 'Diapositiva para un título y cuatro cifras', 'Diapositiva clara con seis tarjetas numeradas', 'Ruta con cuatro paradas sobre una cinta', 'Diapositiva para cuatro elementos con una franja de fotos', 'Diapositiva de cierre'],
+    mail=['Correo de AI Summit: qué ofrece el evento y la lista de preventa', 'Correo de AI Summit: 48 horas para llevar un piloto a producción, con botón de preregistro'],
+    basics=['RAG vs. fine-tuning vs. prompt engineering, explicado para líderes', 'Tres enfoques para aprovechar mejor un modelo', 'Fine-tuning', 'Prompt engineering', 'RAG', 'Tabla comparativa de los tres', 'Cuándo usar cada uno', 'AI Summit, 7 y 8 de mayo de 2026, Bogotá'],
+    revenue=['La IA está cambiando las estrategias de revenue', 'El 96 % de los líderes de revenue esperan que sus equipos usen IA en 2026', 'La productividad es el nuevo motor de crecimiento', 'IA especializada vs. uso general de la IA', 'Resultados que hablan por sí solos', 'Invitación a AI Summit'],
+    profiles=['Los perfiles que más le sacarán provecho a AI Summit', 'Cargos y sectores clave', 'Proveedores de tecnología y consultoría', 'Policymakers', 'Acá cabemos todos'],
+    ais=['5 cosas a tener en cuenta antes de elegir una plataforma de IA para tu empresa', 'Facilidad de integración', 'Escalabilidad', 'Capacidad de personalización', 'Costo y retorno de inversión', 'Facilidad de uso', 'Elegir correctamente la plataforma de IA, con la fecha de AI Summit'],
+    job=['Vacante: GTM Automation y B2B Sales Ops Associate', 'Sobre el rol', 'Entrenamiento durante los primeros dos meses, sin experiencia previa'],
+    wrapped=['Portada del Wrapped de Colombia Tech Week 2025', '20.604 asistentes, 3 mil de ellos internacionales', 'Top 5 de universidades', 'Top 5 de empresas por número de empleados en los eventos', 'Países que más kilómetros recorrieron: Perú, México, Ecuador, Chile y Argentina',
+             'Sectores mejor representados', '93 eventos de mujeres o liderados por mujeres', 'Top 5 de eventos', 'Top 5 de workshops', 'Los errores más comentados', 'El host que hizo más eventos: Pygma'],
+    merch=['La camiseta impresa, vista de frente', 'Mockup: la espalda de la camiseta, con un nombre y el número 02', 'Mockup: la libreta Playbook 2026, negra con un patrón tejido verde', 'Mockup: tote bag con la frase Keep building the future']),
+ ),
+}
+
+
 # ------------------------------------------------------------------ Deck Text Randomizer (own product, 2026)
 # All texts are proposals pending the owner's approval (V17 in a-v3/CAMBIOS.md). Facts come from the app's
 # README, its Gumroad listing (icol.gumroad.com/l/decktxt), its source code and the Figma file "Randomizer".

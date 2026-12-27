@@ -276,6 +276,7 @@ PROJECTS = [
 ]
 PJ = {p['slug']: p for p in PROJECTS}
 # Own products live in their own home section ("Product design"), not in the client grid.
+PJ['colombia-tech-week'] = dict(slug='colombia-tech-week', title='Colombia Tech Week & AI Summit', role='r_vai', img='ctw-cover', client='#96e631', shape='square')
 PJ['deck-randomizer'] = dict(slug='deck-randomizer', title='Deck Text Randomizer', img='dtr-still', client='#e5b100')
 PJ['mirror-os'] = dict(slug='mirror-os', title='MirrorOS', img='mir-card-sky', img_small='mir-card-duo', client='#ff7a45')
 
@@ -460,6 +461,7 @@ CARD_SHAPES = {   # projects with a case study (the shapes are kept for referenc
     'pro-surge-ja': ('#ff4848', '<path d="M54 120L118 0H158L94 120Z"/><path d="M124 120L188 0H228L164 120Z"/>'),
     'deck-randomizer': ('#e5b100', ''),
     'mirror-os': ('#ff7a45', ''),
+    'colombia-tech-week': ('#96e631', ''),
     'col40-2018': ('#ff66f0', '<path d="M36 120A84 84 0 0 1 204 120H168A48 48 0 0 0 72 120Z"/><circle cx="120" cy="104" r="16"/>'),
 }
 
@@ -470,7 +472,7 @@ def card_kind(t, slug):
     return {'radio-a-domicilio': f"{t['work_rad']} · 2023–2024", 'invest-in-bogota': f"{t['work_iib']} · 2025",
             'vende-digital': f"{VD[lang]['work']} · 2022", 'infinited': f"{INF[lang]['work']} · 2021–2022",
             'pro-surge-ja': f"{PS[lang]['work']} · 2023", 'col40-2018': f"{COL[lang]['work']} · 2018",
-            'deck-randomizer': DTR[lang]['card'], 'mirror-os': MIR[lang]['card']}[slug]
+            'colombia-tech-week': f"{CTW[lang]['work']} · {CTW[lang]['year']}", 'deck-randomizer': DTR[lang]['card'], 'mirror-os': MIR[lang]['card']}[slug]
 
 
 def project(t, home, slug, cls='', sizes='(max-width: 760px) 100vw, 58vw', small=False):
@@ -494,13 +496,16 @@ def project(t, home, slug, cls='', sizes='(max-width: 760px) 100vw, 58vw', small
 
 
 def work_grid(t, home):
-    return f'''<ul class="grid projects">''' + \
+    """Seven projects in three rows: 7+5, 5+7 and three thirds (owner, 27-dic)."""
+    narrow, third = '(max-width: 760px) 100vw, 42vw', '(max-width: 760px) 100vw, 34vw'
+    return '<ul class="grid projects">' + \
         project(t, home, 'radio-a-domicilio') + \
-        project(t, home, 'invest-in-bogota', 'project--narrow', '(max-width: 760px) 100vw, 42vw') + \
+        project(t, home, 'invest-in-bogota', 'project--narrow', narrow) + \
+        project(t, home, 'colombia-tech-week', 'project--narrow', '(max-width: 760px) 100vw, 50vw') + \
         project(t, home, 'vende-digital') + \
-        project(t, home, 'infinited', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw') + \
-        project(t, home, 'col40-2018', 'project--narrow project--square', '(max-width: 760px) 100vw, 42vw') + \
-        project(t, home, 'pro-surge-ja') + '''
+        project(t, home, 'infinited', 'project--third project--square', third) + \
+        project(t, home, 'col40-2018', 'project--third project--square', third) + \
+        project(t, home, 'pro-surge-ja', 'project--third', '(max-width: 760px) 100vw, 50vw') + '''
         </ul>'''
 
 
@@ -574,7 +579,7 @@ def work_tiles(t, home):
 
 
 from review import REVIEW, APPLIED
-from projects import VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_PREVIEW, DTR_TITLES, DTR_BANKS, DTR_LOREM_CLICHES, MIR, SCRIPTS, SCRIPT_KIND
+from projects import CTW, VD, INF, PS, COL, VD_DATA, VD_CHART, VD_SOURCE_URL, DTR, DTR_URL, DTR_MODES, DTR_PREVIEW, DTR_TITLES, DTR_BANKS, DTR_LOREM_CLICHES, MIR, SCRIPTS, SCRIPT_KIND
 
 
 def mark_review(html):
@@ -793,7 +798,7 @@ def case_cover(t, h, title, shape, desc, facts, media, sun=False, stage=''):
 
 
 # "Other work" links to the next two projects in this order, so every project appears exactly twice.
-WORK_ORDER = ['radio-a-domicilio', 'invest-in-bogota', 'vende-digital', 'infinited', 'col40-2018', 'pro-surge-ja', 'deck-randomizer'] + (['mirror-os'] if SHOW_MIRROR else [])
+WORK_ORDER = ['radio-a-domicilio', 'invest-in-bogota', 'colombia-tech-week', 'vende-digital', 'infinited', 'col40-2018', 'pro-surge-ja', 'deck-randomizer'] + (['mirror-os'] if SHOW_MIRROR else [])
 
 
 def other_work(t, h, slug):
@@ -1799,6 +1804,124 @@ def case_mir(lang):
     return case_shell(lang, 'mirror-os', lambda t: (MIR[lang]['title'], MIR[lang]['meta']), '#ff7a45', '#b23f14', mir_main, robots=None if SHOW_MIRROR else 'noindex')
 
 
+# ---------- Colombia Tech Week & AI Summit: both brands are built from one pixel square
+# The brand's strip, square by square, as in its pattern file and the owner's posts: a rhombus with a cross, two chevrons and an X. It repeats every 24 squares.
+CTW_BAND = """....#.###.###...#.......
+...###.###.###...#.....#
+..#####.###.###...#...#.
+.###.###.###.###...#.#..
+###...###.###.###...#...
+.###.###.###.###...#.#..
+..#####.###.###...#...#.
+...###.###.###...#.....#
+....#.###.###...#.......""".split()
+CTW_PIECES = [[('ais-revenue-1', '00'), ('wrapped-10', '20'), ('ais-basics-3', '01'), ('job-2', '12'), ('ais-post-3', '00')], [('wrapped-6', '11'), ('ais-one-pager-1', '00'), ('wrapped-2', '00'), ('ais-post-7', '20'), ('job-1', '01')],
+              [('ais-post-1', '00'), ('one-pager-1', '02'), ('ais-basics-1', '20'), ('wrapped-1', '00'), ('ais-post-4', '10')], [('wrapped-4', '00'), ('ais-mail-2', '10'), ('jersey-close', '01'), ('ais-revenue-2', '00'), ('wrapped-5', '22')],
+              [('ais-basics-5', '20'), ('job-3', '02'), ('ais-profiles-2', '00'), ('wrapped-3', '11'), ('ais-post-6', '00')], [('wrapped-11', '02'), ('ais-basics-7', '00'), ('agenda', '10'), ('ais-revenue-6', '01'), ('wrapped-9', '00')]]
+CTW_DIGITS = {'0': '111111 111111 110011 110011 110011 110011 110011 110011 111111 111111', '2': '111111 111111 000011 000011 111111 111111 110000 110000 111111 111111',
+              '4': '110011 110011 110011 110011 111111 111111 000011 000011 000011 000011', '6': '111111 111111 110000 110000 111111 111111 110011 110011 111111 111111',
+              '.': '00 00 00 00 00 00 00 00 11 11', ',': '00 00 00 00 00 00 00 00 11 11 01'}
+
+
+def ctw_number(n):
+    """The figure on the pattern's grid, one square per cell. Returns the cells, the columns and the rows."""
+    cells, x = [], 0
+    for i, ch in enumerate(n):
+        rows = CTW_DIGITS[ch].split()
+        cells += [(x + c, r) for r, row in enumerate(rows) for c, v in enumerate(row) if v == '1']
+        x += len(rows[0]) + (1 if ch in '.,' or n[i + 1:i + 2] in ('.', ',') else 2)
+    return cells, x - 2, 11
+
+
+def ctw_main(t, h):
+    """Own structure (owner, 27-dic): the pieces of both events on a tilted surface, some of them raised, that turns straight; approach; one section per event; and the first figure of the Wrapped, woven too."""
+    c = CTW[t['_lang']]; a = c['alts']
+    steps = '<ol class="steps">' + ''.join(f'''
+            <li class="step">
+              <span class="step-stem" aria-hidden="true"></span>
+              <h3 class="phase-title">{ph}</h3>
+              <h4>{ih}</h4>
+              <p>{ip}</p>
+            </li>''' for ph, ih, ip in c['phases']) + '\n          </ol>'
+
+    def strip(pre, label, alts, vw):
+        slides = ''.join(f'<li>{pic(f"{pre}-{i}", f"(max-width: 760px) 74vw, {vw}vw", alt)}</li>' for i, alt in enumerate(alts, 1))
+        return f'''<div class="tw-block" data-strip>
+              <div class="tw-head"><h3>{label}</h3><span class="tw-arrows" hidden><button type="button" data-go="-1" aria-label="{c['prev']}: {label}">{ic('i-back')}</button><button type="button" data-go="1" aria-label="{c['next']}: {label}">{ic('i-back')}</button></span></div>
+              <ul class="tw-slides" tabindex="0" aria-label="{label}">{slides}</ul>
+            </div>'''
+
+    def block(label, inner, cls=''):
+        return f'''<div class="tw-block{(" " + cls) if cls else ""}">
+              <div class="tw-head"><h3>{label}</h3></div>
+              {inner}
+            </div>'''
+    wrapped = ''.join(f'<li>{pic(f"ctw-wrapped-{i}", "(max-width: 760px) 74vw, 29vw" if i == 1 else "(max-width: 760px) 74vw, 15vw", alt)}</li>' for i, alt in enumerate(a['wrapped'], 1))
+    week = f'''<div class="tw-stack">
+            <div class="tw-row tw-row--week">
+              {block(c['onepager'], fig('ctw-one-pager-1', '', '(max-width: 760px) 100vw, 22vw', a['one'][0]))}
+              {strip('ctw-job', c['job'], a['job'], 23)}
+            </div>
+            <div class="tw-block">
+              <div class="tw-head tw-head--text"><h3>{c['wrapped']}</h3><p>{c['wrapped_text']}</p></div>
+              <ul class="tw-wrapped" tabindex="0" aria-label="{c['wrapped']}">{wrapped}</ul>
+            </div>
+            {block(c['merch'], jrow(list(zip(('ctw-jersey-close', 'ctw-jersey-back', 'ctw-agenda', 'ctw-tote'), a['merch']))))}
+          </div>'''
+    deck = ''.join(f'<li>{pic(f"ctw-ais-deck-{i}", "(max-width: 760px) 50vw, 32vw", alt)}</li>' for i, alt in enumerate(a['deck'], 1))
+    summit = f'''<div class="tw-stack">
+            {block(c['deck'], f'<ul class="tw-deck">{deck}</ul>')}
+            <div class="tw-row tw-row--mail">
+              {block(c['mail'], '<div class="tw-mails">' + ''.join(fig(f'ctw-ais-mail-{i}', '', '(max-width: 760px) 50vw, 20vw', alt) for i, alt in enumerate(a['mail'], 1)) + '</div>')}
+              <div class="tw-pair">{strip('ctw-ais-post', c['ais'][0], a['ais'], 28)}{strip('ctw-ais-basics', c['ais'][1], a['basics'], 28)}</div>
+            </div>
+            <div class="tw-row tw-row--posts">
+              {block(c['onepager'], fig('ctw-ais-one-pager-1', '', '(max-width: 760px) 100vw, 18vw', a['one'][1]))}
+              {strip('ctw-ais-revenue', c['ais'][2], a['revenue'], 20)}
+              {strip('ctw-ais-profiles', c['ais'][3], a['profiles'], 20)}
+            </div>
+          </div>'''
+    # the opening's pieces, by column; the second number is how far a piece rises off the surface (0, 1 or 2) in each of its two turns
+    def raised(n, up):
+        img = pic(f'ctw-{n}', '(max-aspect-ratio: 9/10) 17vh, 17vw').replace('loading="lazy"', 'fetchpriority="low"')
+        return f'<span class="tw-pc" data-up="{up}"><i></i>{img}</span>'
+    cols = ''.join('<span class="tw-col">' + ''.join(raised(n, up) for n, up in col) + '</span>' for col in CTW_PIECES)
+    opening = f'''
+    <section class="tw tw--open"><div class="tw-pin">
+      <div class="tw-plane" aria-hidden="true">{cols}</div><span class="tw-veil" aria-hidden="true"></span>
+      <div class="tw-copy wrap"><div class="tw-in">
+        <a class="back-link" href="{h}#work">{ic('i-back')} {t['work']}</a>
+        <h1>{' '.join(f'<span>{w}</span>' for w in c['h1'])}</h1>
+        <p class="case-desc">{c['desc'].replace('one-pagers', '<span class="tw-nb">one-pagers</span>')}</p>
+        <dl class="facts">
+          <div><dt>{t['c_year']}</dt><dd>{c['year']}</dd></div>
+          <div><dt>{t['c_company']}</dt><dd>{c['company']}</dd></div>
+          <div><dt>{t['c_role']}</dt><dd>{t['r_vai']}</dd></div>
+        </dl>
+      </div></div>
+    </div></section>'''
+    cells, cols, rows = ctw_number(c['number'])
+    d = ''.join(f'M{x} {y}h1v1h-1z' for x, y in cells)
+    closing = f'''
+    <section class="tw tw--end" aria-label="{t['ch_res']}" data-band="{'/'.join(CTW_BAND)}" data-cells="{' '.join(f'{x},{y}' for x, y in cells)}" data-cols="{cols}"><div class="tw-pin">
+      <canvas class="tw-canvas" aria-hidden="true"></canvas>
+      <div class="tw-last wrap">
+        <svg class="tw-number" viewBox="0 0 {cols} {rows}" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="{d}"/></svg>
+        <div class="tw-say"><p class="tw-count"><span class="sr-only">{c['number']} </span>{c['attendees']}</p><p class="results lede">{c['results']}</p></div>
+      </div>
+    </div></section>'''
+    return P.format('V19: textos de Colombia Tech Week y AI Summit, tomados de las diapositivas 35 a 42 del deck') + opening + \
+        section('', 'tw-approach', mark_head(c['approach'], 'tw-approach', ''), steps) + \
+        section('tw-week is-night tone-night', 'tw-week', mark_head('Colombia Tech Week', 'tw-week', ''), week) + \
+        section('tw-summit', 'tw-summit', mark_head('AI Summit', 'tw-summit', ''), summit) + \
+        closing + \
+        other_work(t, h, 'colombia-tech-week')
+
+
+def case_ctw(lang):
+    return case_shell(lang, 'colombia-tech-week', lambda t: (CTW[lang]['title'], CTW[lang]['meta']), '#96e631', '#00702f', ctw_main, own='ctw')
+
+
 # ------------------------------------------------------------------ 404 (one file, both languages)
 def lost():
     en = T['en']
@@ -1852,14 +1975,14 @@ write('invest-in-bogota/index.html', case_iib('en'))
 write('es/invest-in-bogota/index.html', case_iib('es'))
 write('radio-a-domicilio/index.html', case_rad('en'))
 write('es/radio-a-domicilio/index.html', case_rad('es'))
-for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surge-ja', case_ps), ('col40-2018', case_col), ('deck-randomizer', case_dtr), ('mirror-os', case_mir)):
+for slug, fn in (('vende-digital', case_vd), ('infinited', case_inf), ('pro-surge-ja', case_ps), ('col40-2018', case_col), ('deck-randomizer', case_dtr), ('mirror-os', case_mir), ('colombia-tech-week', case_ctw)):
     if PUBLISH and slug == 'mirror-os' and not SHOW_MIRROR: continue
     write(f'{slug}/index.html', fn('en'))
     write(f'es/{slug}/index.html', fn('es'))
 write('404.html', lost())
 print('built', ASSET_V, sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*.html')))
 
-SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/', 'deck-randomizer/'] + (['mirror-os/'] if SHOW_MIRROR else [])
+SLUGS = ['', 'invest-in-bogota/', 'radio-a-domicilio/', 'vende-digital/', 'infinited/', 'pro-surge-ja/', 'col40-2018/', 'colombia-tech-week/', 'deck-randomizer/'] + (['mirror-os/'] if SHOW_MIRROR else [])
 urls = ''.join(f'''
   <url><loc>{BASE}{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>
   <url><loc>{BASE}es/{sl}</loc><xhtml:link rel="alternate" hreflang="en" href="{BASE}{sl}"/><xhtml:link rel="alternate" hreflang="es" href="{BASE}es/{sl}"/></url>''' for sl in SLUGS)

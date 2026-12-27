@@ -1410,5 +1410,513 @@
    960,
    1281
   ]
+ },
+ "local:ctw-jersey-close": {
+  "name": "ctw-jersey-close",
+  "w": 1400,
+  "h": 1867,
+  "sizes": [
+   480,
+   960,
+   1400
+  ]
+ },
+ "local:ctw-jersey-back": {
+  "name": "ctw-jersey-back",
+  "w": 1400,
+  "h": 1875,
+  "sizes": [
+   480,
+   960,
+   1400
+  ]
+ },
+ "local:ctw-agenda": {
+  "name": "ctw-agenda",
+  "w": 1400,
+  "h": 1996,
+  "sizes": [
+   480,
+   960,
+   1400
+  ]
+ },
+ "local:ctw-tote": {
+  "name": "ctw-tote",
+  "w": 1600,
+  "h": 1414,
+  "sizes": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "local:ctw-one-pager-1": {
+  "name": "ctw-one-pager-1",
+  "w": 1547,
+  "h": 2189,
+  "sizes": [
+   480,
+   960,
+   1547
+  ]
+ },
+ "local:ctw-ais-one-pager-1": {
+  "name": "ctw-ais-one-pager-1",
+  "w": 595,
+  "h": 842,
+  "sizes": [
+   480,
+   595
+  ]
+ },
+ "local:ctw-job-1": {
+  "name": "ctw-job-1",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-job-2": {
+  "name": "ctw-job-2",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-job-3": {
+  "name": "ctw-job-3",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-1": {
+  "name": "ctw-ais-post-1",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-2": {
+  "name": "ctw-ais-post-2",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-3": {
+  "name": "ctw-ais-post-3",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-4": {
+  "name": "ctw-ais-post-4",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-5": {
+  "name": "ctw-ais-post-5",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-6": {
+  "name": "ctw-ais-post-6",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-post-7": {
+  "name": "ctw-ais-post-7",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-1": {
+  "name": "ctw-ais-basics-1",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-2": {
+  "name": "ctw-ais-basics-2",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-3": {
+  "name": "ctw-ais-basics-3",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-4": {
+  "name": "ctw-ais-basics-4",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-5": {
+  "name": "ctw-ais-basics-5",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-6": {
+  "name": "ctw-ais-basics-6",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-7": {
+  "name": "ctw-ais-basics-7",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-basics-8": {
+  "name": "ctw-ais-basics-8",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-1": {
+  "name": "ctw-ais-revenue-1",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-2": {
+  "name": "ctw-ais-revenue-2",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-3": {
+  "name": "ctw-ais-revenue-3",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-4": {
+  "name": "ctw-ais-revenue-4",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-5": {
+  "name": "ctw-ais-revenue-5",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-revenue-6": {
+  "name": "ctw-ais-revenue-6",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-profiles-1": {
+  "name": "ctw-ais-profiles-1",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-profiles-2": {
+  "name": "ctw-ais-profiles-2",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-profiles-3": {
+  "name": "ctw-ais-profiles-3",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-profiles-4": {
+  "name": "ctw-ais-profiles-4",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-ais-profiles-5": {
+  "name": "ctw-ais-profiles-5",
+  "w": 960,
+  "h": 1200,
+  "sizes": [
+   480,
+   960
+  ]
+ },
+ "local:ctw-wrapped-1": {
+  "name": "ctw-wrapped-1",
+  "w": 1440,
+  "h": 1800,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-wrapped-2": {
+  "name": "ctw-wrapped-2",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-3": {
+  "name": "ctw-wrapped-3",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-4": {
+  "name": "ctw-wrapped-4",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-5": {
+  "name": "ctw-wrapped-5",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-6": {
+  "name": "ctw-wrapped-6",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-7": {
+  "name": "ctw-wrapped-7",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-8": {
+  "name": "ctw-wrapped-8",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-9": {
+  "name": "ctw-wrapped-9",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-10": {
+  "name": "ctw-wrapped-10",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-wrapped-11": {
+  "name": "ctw-wrapped-11",
+  "w": 800,
+  "h": 1000,
+  "sizes": [
+   400,
+   800
+  ]
+ },
+ "local:ctw-ais-mail-1": {
+  "name": "ctw-ais-mail-1",
+  "w": 600,
+  "h": 2418,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "local:ctw-ais-mail-2": {
+  "name": "ctw-ais-mail-2",
+  "w": 600,
+  "h": 1766,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "local:ctw-ais-deck-1": {
+  "name": "ctw-ais-deck-1",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-ais-deck-2": {
+  "name": "ctw-ais-deck-2",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-ais-deck-3": {
+  "name": "ctw-ais-deck-3",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-ais-deck-4": {
+  "name": "ctw-ais-deck-4",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-ais-deck-5": {
+  "name": "ctw-ais-deck-5",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-ais-deck-6": {
+  "name": "ctw-ais-deck-6",
+  "w": 1440,
+  "h": 810,
+  "sizes": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "local:ctw-cover": {
+  "name": "ctw-cover",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   640,
+   960,
+   1600
+  ]
  }
 }
