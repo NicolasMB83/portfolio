@@ -50,7 +50,7 @@
     $$("br", under).forEach((x) => x.remove()); under.classList.remove("is-set"); words.forEach((w) => { w.e.textContent = w.set[0]; });
     const uh = under.offsetHeight, floor = M ? sh - Math.max(26, gx * .7) : H - pad - uh - clamp(H * .038, 16, 36), hh = h1.offsetHeight;
     h1.style.left = gx + "px"; h1.style.top = floor - hh + "px"; back.style.left = gx + "px"; back.style.top = (M ? Math.max(16, gx * .7) : Math.max(head + 4, floor - hh - 48)) + "px";
-    const ms = M ? Math.min(sw * .27, floor - hh - 26) : Math.min(W * .24, floor - hh - head - 34); mark.style.display = ms < 60 ? "none" : ""; mark.style.width = ms + "px"; mark.style.left = (M ? Math.min(W - gx, sw - gx) - ms : gx + wide - ms) + "px"; mark.style.top = (M ? 18 : head + 14) + "px";
+    const ms = M ? Math.min(sw * .22, floor - hh - 44) : Math.min(W * .2, floor - hh - head - 62); mark.style.display = ms < 44 ? "none" : ""; mark.style.width = ms + "px"; mark.style.left = (M ? Math.min(W - gx, sw - gx) - ms : gx + wide - ms) + "px"; mark.style.top = (M ? 24 : head + 22) + "px";
     const ux = gx, uy = M ? y0 + sh + clamp(H * .026, 16, 26) : H - pad - uh;
     // where everything ends: the slide beside the app (above it on a phone)
     const as = M ? Math.min((W - 2 * gx) / 402, 1.1) : Math.min(H * .88 / 902, W * .27 / 402), aw = 402 * as, ah = 902 * as;
